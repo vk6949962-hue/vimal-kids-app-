@@ -1,0 +1,10 @@
+{
+  "name": "Bimal Kumar Nursery Kids App",
+  "short_name": "Bimal Kids App",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fff5e6",
+  "theme_color": "#ff6b6b",
+  "orientation": "portrait"
+}
