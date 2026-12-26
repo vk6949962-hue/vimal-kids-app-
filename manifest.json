@@ -1,10 +1,18 @@
 {
   "name": "Bimal Kumar Nursery Kids App",
   "short_name": "Bimal Kids App",
+  "description": "Nursery kids learning app for counting, Hindi varnamala, ABCD, and quiz.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "background_color": "#fff5e6",
   "theme_color": "#ff6b6b",
-  "orientation": "portrait"
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "https://vk6949962-hue.github.io/vimal-kids-app-/favicon.ico",
+      "sizes": "48x48",
+      "type": "image/x-icon"
+    }
+  ]
 }
