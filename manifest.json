@@ -1,5 +1,4 @@
-{
-  "name": "विमल नर्सरी कैंट्स ऐप",
+name": "विमल नर्सरी कैंट्स ऐप",
   "short_name": "विमल कैंट्स ऐप",
   "description": "Nursery kids learning app in Indian languages.",
   "start_url": "./index.html",
