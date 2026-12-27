@@ -1,17 +1,19 @@
-name": "विमल नर्सरी कैंट्स ऐप",
+{
+  "name": "विमल नर्सरी कैंट्स ऐप",
   "short_name": "विमल कैंट्स ऐप",
   "description": "Nursery kids learning app in Indian languages.",
-  "start_url": "./index.html",
-  "scope": "./",
+  "start_url": "https://vk6949962-hue.github.io/vimal-kids-app-/index.html",
+  "scope": "https://vk6949962-hue.github.io/vimal-kids-app-/",
   "display": "standalone",
   "background_color": "#fff5e6",
   "theme_color": "#ff6b6b",
   "orientation": "portrait",
   "icons": [
     {
-      "src": "./icon-512.png",
+      "src": "https://vk6949962-hue.github.io/vimal-kids-app-/icon-512.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     }
   ]
 }
