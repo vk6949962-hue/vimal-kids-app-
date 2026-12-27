@@ -85,6 +85,23 @@
     .btn-voice { background: #eff6ff; color: #1d4ed8; border: 1px solid #93c5fd; }
     .btn-soft { background: #f3f4f6; color: #1f2937; padding: 8px 12px; font-size: 13px; }
     .voice-panel-title { font-size: 13px; font-weight: 800; color: #374151; text-align: center; margin-bottom: 8px; }
+    .phone-voice-bar {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    select#phone-voice-select {
+      flex: 1;
+      min-width: 220px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      font-size: 13px;
+      background: #fff;
+      color: #111827;
+    }
     .voice-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; margin-bottom: 14px; }
     .voice-pill {
       background: #f3f4f6;
@@ -201,7 +218,13 @@
 
   <main>
     <div class="card">
-      <div class="voice-panel-title">10 आवाज़ फंक्शन (टैप करके सुनें और चुनें)</div>
+      <div class="voice-panel-title">फ़ोन की आवाज़ें + 10 आवाज़ फंक्शन</div>
+      <div class="phone-voice-bar">
+        <select id="phone-voice-select" aria-label="फ़ोन की आवाज़ चुनें">
+          <option value="">ऑटो (10 फंक्शन के हिसाब से)</option>
+        </select>
+        <button id="refresh-voices-btn" type="button" class="btn-soft">🔄 आवाज़ें रीफ़्रेश</button>
+      </div>
       <div class="voice-grid">
         <button type="button" class="voice-pill active" data-fn="sweetTeacher">1. 👩‍🏫 मीठी टीचर</button>
         <button type="button" class="voice-pill" data-fn="playfulKid">2. 🧒 नटखट बच्चा</button>
@@ -309,7 +332,15 @@
     const CHILD_KEY = "vimal_kids_child_name";
     const FATHER_KEY = "vimal_kids_father_name";
     const VOICE_KEY = "vimal_kids_voice_fn";
+    const PHONE_VOICE_KEY = "vimal_kids_phone_voice";
     const CREATOR_MESSAGE = "यह ऐप विमल द्वारा बनाया गया है, उनका कांटेक्ट नंबर 6 3 7 7 5 9 3 8 5 0 है। अगर ऐप में कोई कमी लगे तो इस WhatsApp नंबर पर टेक्स्ट करके लिख दें कि इस ऐप में यह कमी है, ताकि उसे सुधारा जाए।";
+
+    const AUDIO_MAP = {
+      creator: "audio/creator.mp3",
+      welcome: "audio/welcome.mp3",
+      correct: "audio/correct.mp3",
+      encourage: "audio/encourage.mp3"
+    };
 
     const PALETTE = [
       ["#fee2e2","#dc2626"],["#fef3c7","#d97706"],["#dcfce7","#16a34a"],
@@ -357,7 +388,7 @@
       vyanjan: VYANJAN.map(x => x[0])
     };
 
-    let qIndex = 0, wrongCount = 0, locked = false, audioCtx = null;
+    let qIndex = 0, wrongCount = 0, locked = false, audioCtx = null, currentAudio = null;
     let traceMode = "numbers", traceIndex = 0, drawing = false;
 
     function svgIcon(kind, color) {
@@ -386,7 +417,31 @@
       return `<svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true">${body}</svg>`;
     }
 
-    function getVoicesList() { return window.speechSynthesis.getVoices() || []; }
+    function getVoicesList() { return ("speechSynthesis" in window) ? (window.speechSynthesis.getVoices() || []) : []; }
+
+    function loadPhoneVoices() {
+      const sel = document.getElementById("phone-voice-select");
+      if (!sel) return;
+      const voices = getVoicesList();
+      const saved = localStorage.getItem(PHONE_VOICE_KEY) || "";
+      sel.innerHTML = `<option value="">ऑटो (10 फंक्शन के हिसाब से)</option>`;
+      voices.forEach((v) => {
+        const opt = document.createElement("option");
+        opt.value = v.voiceURI || v.name;
+        opt.textContent = `${v.name} (${v.lang})`;
+        if (saved && (v.voiceURI === saved || v.name === saved)) opt.selected = true;
+        sel.appendChild(opt);
+      });
+    }
+
+    function getSelectedPhoneVoice() {
+      const sel = document.getElementById("phone-voice-select");
+      const chosen = sel ? sel.value : localStorage.getItem(PHONE_VOICE_KEY);
+      if (!chosen) return null;
+      const voices = getVoicesList();
+      return voices.find((v) => (v.voiceURI || v.name) === chosen || v.name === chosen) || null;
+    }
+
     function pickVoice(preferMale) {
       const voices = getVoicesList();
       const hi = voices.filter(v => (v.lang || "").toLowerCase().startsWith("hi"));
@@ -396,11 +451,12 @@
         ? (pool.find(v => /male|ravi|hemant|prabhat|david/i.test(v.name)) || pool[0])
         : (pool.find(v => /female|kalpana|swara|heera|lekha|priya|zira|samantha/i.test(v.name)) || pool[0]);
     }
+
     function runUtterance(text, cfg) {
       if (!("speechSynthesis" in window)) return;
       window.speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(text);
-      const v = pickVoice(cfg.male);
+      const v = getSelectedPhoneVoice() || pickVoice(cfg.male);
       if (v) u.voice = v;
       u.lang = v ? v.lang : "hi-IN";
       u.pitch = cfg.pitch; u.rate = cfg.rate; u.volume = cfg.volume;
@@ -422,7 +478,22 @@
 
     let activeVoiceFn = localStorage.getItem(VOICE_KEY) || "sweetTeacher";
     if (!VOICE_FUNCTIONS[activeVoiceFn]) activeVoiceFn = "sweetTeacher";
-    function speak(text) { (VOICE_FUNCTIONS[activeVoiceFn] || VOICE_FUNCTIONS.sweetTeacher)(text); }
+
+    function speak(text) {
+      (VOICE_FUNCTIONS[activeVoiceFn] || VOICE_FUNCTIONS.sweetTeacher)(text);
+    }
+
+    function speakWithAudio(audioKey, text) {
+      const src = AUDIO_MAP[audioKey];
+      if (!src) return speak(text);
+      try {
+        if (currentAudio) { currentAudio.pause(); currentAudio.currentTime = 0; }
+        window.speechSynthesis.cancel();
+        currentAudio = new Audio(src);
+        currentAudio.play().catch(() => speak(text));
+      } catch (e) { speak(text); }
+    }
+
     function getChildName() { return (localStorage.getItem(CHILD_KEY) || "").trim(); }
     function getFatherName() { return (localStorage.getItem(FATHER_KEY) || "").trim() || "विमल"; }
 
@@ -471,7 +542,7 @@
 
     function renderQuestion() {
       locked = false; wrongCount = 0;
-      const name = getChildName() || "बेटा", father = getFatherName(), q = QUESTIONS[qIndex];
+      const name = getChildName() || "बेटा", q = QUESTIONS[qIndex];
       const prompt = `${name} बेटा, छांट के बताओ इसमें ${q.speakTarget} कौन सा है?`;
       document.getElementById("quiz-question").textContent = prompt;
       document.getElementById("quiz-feedback").textContent = "";
@@ -487,15 +558,13 @@
             locked = true; btn.classList.add("opt-ok");
             const msg = `शाबाश ${name} बेटा! यह ${spokenOpt} है।`;
             document.getElementById("quiz-feedback").textContent = msg;
-            playTone("ok"); speak(msg);
+            playTone("ok"); speakWithAudio("correct", msg);
             setTimeout(() => { qIndex = (qIndex + 1) % QUESTIONS.length; renderQuestion(); }, 1800);
           } else {
             wrongCount += 1; btn.classList.add("opt-err");
-            const msg = wrongCount >= 2
-              ? `${name} बेटा आप गलत कर रहे हो, आपके पापा ${father} भी डांटेंगे और आपकी टीचर भी डांटेगी। ${q.speakTarget} ढूँढो।`
-              : `${name} बेटा, आप गलत बोल रहे हो। यह ${spokenOpt} है, ${q.speakTarget} ढूँढो।`;
+            const msg = `${name} बेटा, आप गलत बोल रहे हो, आप और भी अच्छा कर सकते हो, आप पहचान सकते हो, आप में काबिलियत है! ${q.speakTarget} ढूँढो।`;
             document.getElementById("quiz-feedback").textContent = msg;
-            playTone("err"); speak(msg);
+            playTone("err"); speakWithAudio("encourage", msg);
           }
         };
         optEl.appendChild(btn);
@@ -503,7 +572,6 @@
       speak(prompt);
     }
 
-    // ट्रेसिंग (1–9, ABCD, स्वर, व्यंजन)
     const canvas = document.getElementById("trace-canvas");
     const ctx = canvas.getContext("2d");
 
@@ -602,7 +670,7 @@
       document.getElementById("app-screen").style.display = "none";
       document.getElementById("child-name-input").value = getChildName();
       document.getElementById("father-name-input").value = localStorage.getItem(FATHER_KEY) || "";
-      speak("बेटा आपका नाम क्या है, और आपके पापा का नाम क्या है? " + CREATOR_MESSAGE);
+      speakWithAudio("creator", "बेटा आपका नाम क्या है, और आपके पापा का नाम क्या है? " + CREATOR_MESSAGE);
     }
 
     function startApp() {
@@ -617,7 +685,7 @@
       renderGrid("grid-swar", SWAR, "varnamala");
       renderGrid("grid-vyanjan", VYANJAN, "varnamala");
       switchTab("abcd");
-      speak(`स्वागत है ${name} बेटा। पहले एबीसीडी, गिनती, अनार से ज्ञानी सीखो, फिर क्विज़ और ट्रेसिंग खेलो।`);
+      speakWithAudio("welcome", `स्वागत है ${name} बेटा। पहले एबीसीडी, गिनती, अनार से ज्ञानी सीखो, फिर क्विज़ और ट्रेसिंग खेलो।`);
     }
 
     function listenForInput(inputId, stripPattern) {
@@ -631,6 +699,16 @@
       rec.start();
     }
 
+    document.getElementById("phone-voice-select").addEventListener("change", (e) => {
+      localStorage.setItem(PHONE_VOICE_KEY, e.target.value);
+      speak("नमस्ते बेटा, अब यह फ़ोन की आवाज़ चुनी गई है।");
+    });
+
+    document.getElementById("refresh-voices-btn").addEventListener("click", () => {
+      loadPhoneVoices();
+      speak("फ़ोन की आवाज़ें रीफ़्रेश हो गई हैं।");
+    });
+
     document.querySelectorAll(".voice-pill").forEach(btn => {
       btn.classList.toggle("active", btn.dataset.fn === activeVoiceFn);
       btn.onclick = () => {
@@ -641,7 +719,7 @@
       };
     });
 
-    document.getElementById("speak-info-btn").onclick = () => speak(CREATOR_MESSAGE);
+    document.getElementById("speak-info-btn").onclick = () => speakWithAudio("creator", CREATOR_MESSAGE);
     document.querySelectorAll(".tab-btn").forEach(btn => { btn.onclick = () => switchTab(btn.dataset.tab); });
     document.getElementById("voice-child-btn").onclick = () => listenForInput("child-name-input", /मेरा नाम|है|बेटा/gi);
     document.getElementById("voice-father-btn").onclick = () => listenForInput("father-name-input", /मेरे पापा का नाम|पापा का नाम|है|जी/gi);
@@ -661,7 +739,10 @@
       speak(`${name} बेटा, छांट के बताओ इसमें ${q.speakTarget} कौन सा है?`);
     };
 
-    if ("speechSynthesis" in window) window.speechSynthesis.onvoiceschanged = () => {};
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.onvoiceschanged = loadPhoneVoices;
+      loadPhoneVoices();
+    }
     if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
 
     localStorage.removeItem(CHILD_KEY); localStorage.removeItem(FATHER_KEY);
