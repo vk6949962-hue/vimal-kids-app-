@@ -1,595 +1,337 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="hi" dir="ltr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <!-- Mobile Web App / PWA Meta Tags -->
-  <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="Bimal Kumar Nursery Kids App" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>विमल नर्सरी कैंट्स ऐप</title>
+  <link rel="manifest" href="./manifest.json" />
   <meta name="theme-color" content="#ff6b6b" />
-  <title>Bimal Kumar Nursery Kids App — बिमल कुमार नर्सरी किड्स ऐप</title>
-<link rel="manifest" href="./manifest.json" />
-  
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts for friendly Hindi & English typography -->
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Noto+Sans+Devanagari:wght@600;700;800&display=swap" rel="stylesheet" />
-  <!-- Canvas Confetti for joyful celebrations -->
-  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
-
   <style>
+    :root {
+      --bg: #fff5e6;
+      --card: #ffffff;
+      --accent: #ff6b6b;
+      --accent-2: #2b8a3e;
+      --text: #1f2937;
+      --border: #ffd8a8;
+    }
+    * { box-sizing: border-box; }
     body {
-      font-family: 'Fredoka', 'Noto Sans Devanagari', system-ui, sans-serif;
-      background: linear-gradient(135deg, #fff5e6 0%, #e0f7fa 50%, #fdf2f8 100%);
-      -webkit-tap-highlight-color: transparent;
-      user-select: none;
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 16px;
     }
-
-    @keyframes joyfulBounce {
-      0% { transform: scale(1); }
-      30% { transform: scale(1.08) rotate(-2deg); }
-      60% { transform: scale(0.95) rotate(2deg); }
-      85% { transform: scale(1.03); }
-      100% { transform: scale(1); }
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
     }
-    .card-bounce {
-      animation: joyfulBounce 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    header {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
     }
-
-    @keyframes gentleShake {
-      0%, 100% { transform: translateX(0); }
-      20% { transform: translateX(-8px); }
-      40% { transform: translateX(8px); }
-      60% { transform: translateX(-5px); }
-      80% { transform: translateX(5px); }
+    h1 {
+      margin: 0 0 10px;
+      font-size: 24px;
     }
-    .card-shake {
-      animation: gentleShake 0.4s ease-in-out;
+    .lang-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      background: #fff9f0;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
     }
-
-    @keyframes popIn {
-      0% { transform: scale(0.65); opacity: 0; }
-      100% { transform: scale(1); opacity: 1; }
+    select, button {
+      font-size: 15px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid #d1d5db;
+      background: #fff;
+      cursor: pointer;
     }
-    .modal-pop {
-      animation: popIn 0.28s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    button.primary {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      font-weight: 600;
     }
-
-    .learning-card {
-      transition: transform 0.12s ease, box-shadow 0.2s ease;
-      touch-action: manipulation;
+    button.secondary {
+      background: var(--accent-2);
+      color: #fff;
+      border: none;
+      font-weight: 600;
     }
-    .learning-card:active {
-      transform: scale(0.93);
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
     }
-
-    .tab-active {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18);
-      border-color: #ffffff !important;
-      opacity: 1 !important;
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+      gap: 10px;
     }
-
-    .active-glow {
-      box-shadow: 0 0 22px rgba(251, 191, 36, 0.9), 0 6px 16px rgba(0, 0, 0, 0.14) !important;
+    .tile {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 10px;
+      text-align: center;
+      font-size: 22px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .panel {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-top: 14px;
+    }
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-box {
+      background: #fff;
+      border-radius: 18px;
+      padding: 24px;
+      max-width: 420px;
+      width: 100%;
+      text-align: center;
+    }
+    .modal-char {
+      font-size: 64px;
+      font-weight: 800;
+      margin: 8px 0;
+    }
+    .footer-links {
+      margin-top: 18px;
+      font-size: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: space-between;
+      align-items: center;
+    }
+    [dir="rtl"] body,
+    [dir="rtl"] .lang-bar,
+    [dir="rtl"] .panel,
+    [dir="rtl"] .modal-box {
+      direction: rtl;
+      text-align: right;
+    }
+    [dir="rtl"] .modal-box {
+      text-align: center;
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col items-center p-2.5 sm:p-4">
-
-  <div class="w-full max-w-4xl mx-auto flex flex-col gap-3 sm:gap-4 flex-1">
-
-    <!-- BRANDED HEADER -->
-    <header class="bg-gradient-to-r from-rose-500 via-orange-400 to-amber-400 text-white rounded-3xl p-4 sm:p-5 shadow-lg border-4 border-white text-center">
-      <div class="inline-block bg-white/25 backdrop-blur-sm text-white text-[11px] sm:text-xs font-bold px-3 py-1 rounded-full mb-1.5 tracking-wide">
-        ✨ बिमल कुमार नर्सरी किड्स ऐप
+<body>
+  <div class="container">
+    <header>
+      <h1 id="appTitle">विमल नर्सरी कैंट्स ऐप</h1>
+      <div class="lang-bar">
+        <label for="indiaLang" id="langLabel">भाषा चुनें / Language:</label>
+        <select id="indiaLang" aria-label="Language switcher"></select>
+        <button class="secondary" id="downloadBtn" onclick="downloadHTML()">HTML डाउनलोड</button>
       </div>
-      <h1 class="text-2xl sm:text-4xl font-extrabold tracking-wide drop-shadow-sm">
-        Bimal Kumar Nursery Kids App
-      </h1>
-      <p class="text-xs sm:text-base font-bold mt-1 opacity-95">
-        ABCD • हिंदी वर्णमाला • गिनती (1-10)
-      </p>
-      <p class="text-[11px] sm:text-xs opacity-90 mt-0.5">
-        by Bimal Kumar / Vimal Kumar
-      </p>
     </header>
 
-    <!-- PWA HOME SCREEN TIP BANNER -->
-    <div class="bg-emerald-50 border-2 border-emerald-300 rounded-2xl px-3.5 py-2 text-center text-xs sm:text-sm font-semibold text-emerald-900 shadow-sm">
-      📱 <strong>फ़ोन में ऐप की तरह सेव करें:</strong> Android Chrome में ऊपर दाईं ओर <strong>(⋮)</strong> दबाएँ → <strong>"Add to Home screen" (होम स्क्रीन पर जोड़ें)</strong> चुनें।
+    <div class="tabs">
+      <button class="primary" id="tabAbc" onclick="switchTab('abc')">ABCD</button>
+      <button id="tabHindi" onclick="switchTab('hindi')">क ख ग</button>
+      <button id="tabNum" onclick="switchTab('num')">1 2 3</button>
+      <button id="tabQuiz" onclick="switchTab('quiz')">क्विज़</button>
     </div>
 
-    <!-- TOP ACTION BUTTONS -->
-    <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3">
-      <button id="quizToggleBtn" type="button" onclick="toggleQuiz()"
-        class="px-4 sm:px-5 py-2.5 rounded-2xl font-extrabold text-white text-xs sm:text-base bg-emerald-600 hover:bg-emerald-700 shadow-md border-2 border-white transition active:scale-95 flex items-center gap-1.5">
-        <span>🎯</span>
-        <span id="quizBtnText">क्विज़ मोड शुरू करें</span>
-      </button>
+    <div id="grid" class="grid"></div>
 
-      <button id="testSoundBtn" type="button" onclick="testSound()"
-        class="px-4 sm:px-5 py-2.5 rounded-2xl font-extrabold text-white text-xs sm:text-base bg-sky-500 hover:bg-sky-600 shadow-md border-2 border-white transition active:scale-95 flex items-center gap-1.5">
-        <span>🔊</span> आवाज़ चेक करें
-      </button>
-
-      <button id="downloadBtn" type="button" onclick="downloadHTML()"
-        class="px-4 sm:px-5 py-2.5 rounded-2xl font-extrabold text-amber-950 text-xs sm:text-base bg-amber-300 hover:bg-amber-400 shadow-md border-2 border-amber-500 transition active:scale-95 flex items-center gap-1.5">
-        <span>⬇️</span> ऐप डाउनलोड करें
-      </button>
+    <div class="panel" id="quizPanel" style="display:none;">
+      <h2 id="quizHeading">क्विज़</h2>
+      <p id="quizQuestion"></p>
+      <div id="quizOptions" class="grid"></div>
+      <p id="quizResult" style="font-weight:700; margin-top:12px;"></p>
     </div>
 
-    <!-- THREE CLEAR TABS -->
-    <nav class="grid grid-cols-3 gap-2 sm:gap-3" aria-label="Learning Tabs">
-      <button id="tab-numbers" type="button" onclick="switchTab('numbers')"
-        class="tab-btn tab-active py-2.5 sm:py-3 px-2 rounded-2xl font-extrabold text-white text-xs sm:text-base bg-gradient-to-r from-indigo-500 to-purple-600 border-4 border-transparent transition">
-        123 गिनती (1-10)
-      </button>
-      <button id="tab-hindi" type="button" onclick="switchTab('hindi')"
-        class="tab-btn py-2.5 sm:py-3 px-2 rounded-2xl font-extrabold text-white text-xs sm:text-base bg-gradient-to-r from-emerald-500 to-teal-500 border-4 border-transparent transition opacity-80 hover:opacity-100">
-        अ से ह (वर्णमाला)
-      </button>
-      <button id="tab-abc" type="button" onclick="switchTab('abc')"
-        class="tab-btn py-2.5 sm:py-3 px-2 rounded-2xl font-extrabold text-white text-xs sm:text-base bg-gradient-to-r from-rose-500 to-orange-500 border-4 border-transparent transition opacity-80 hover:opacity-100">
-        ABCD (A-Z)
-      </button>
-    </nav>
-
-    <!-- LIVE QUIZ PROMPT BANNER -->
-    <div id="quizBanner"
-      class="hidden bg-white border-4 border-dashed border-amber-400 rounded-2xl p-3 sm:p-4 text-center shadow-inner">
-      <div id="quizPromptText" class="text-lg sm:text-2xl font-extrabold text-amber-800">
-        सवाल लोड हो रहा है...
-      </div>
-      <button type="button" onclick="repeatQuestion()"
-        class="mt-2 px-4 py-1.5 rounded-full bg-indigo-100 hover:bg-indigo-200 text-indigo-800 font-bold text-xs sm:text-sm border border-indigo-300 transition active:scale-95">
-        🔁 फिर से पूछो
-      </button>
+    <div class="footer-links">
+      <a href="./privacy-policy.html" id="privacyLink">Privacy Policy</a>
+      <span id="contactInfo">Vimal Kumar • 6377593850</span>
     </div>
-
-    <!-- CARDS GRID -->
-    <main id="cardGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2.5 sm:gap-3.5 w-full pb-4">
-      <!-- Cards are dynamically generated here -->
-    </main>
-
-    <!-- FOOTER -->
-    <footer class="mt-auto bg-white/85 rounded-2xl py-3 px-4 text-center text-xs sm:text-sm font-bold text-slate-600 border border-slate-200 shadow-sm">
-      © Bimal Kumar Nursery Kids App
-    </footer>
   </div>
 
-  <!-- FEEDBACK MODAL (Praise on Correct / Visual Hint on Wrong) -->
-  <div id="modalOverlay" onclick="closeModal()"
-    class="fixed inset-0 z-50 hidden flex items-center justify-center bg-black/65 backdrop-blur-sm p-4">
-    <div id="modalBox" onclick="event.stopPropagation()"
-      class="modal-pop bg-white rounded-3xl p-6 sm:p-7 max-w-sm w-full text-center shadow-2xl border-8 border-emerald-500">
-      <div id="modalVisual" class="mb-3 select-none"></div>
-      <div id="modalTitle" class="text-2xl sm:text-3xl font-extrabold text-emerald-700 mb-2">
-        शाबाश बेटा!
+  <div class="modal-overlay" id="modalOverlay" onclick="closeModal()">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <div class="modal-char" id="modalChar">A</div>
+      <div id="modalSpeakText" style="font-size:18px; margin-bottom:14px;"></div>
+      <div style="display:flex; gap:10px; justify-content:center;">
+        <button class="primary" id="speakBtn" onclick="speakCurrent()">बोलें</button>
+        <button onclick="closeModal()">बंद करें</button>
       </div>
-      <p id="modalMsg" class="text-sm sm:text-lg font-bold text-slate-700 leading-relaxed mb-5">
-        आप बहुत अच्छा कर रहे हो!
-      </p>
-      <button id="modalCloseBtn" type="button" onclick="closeModal()"
-        class="w-full py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-base sm:text-lg shadow-md transition active:scale-95">
-        ठीक है / आगे बढ़ें
-      </button>
     </div>
   </div>
 
   <script>
-    // =========================================================================
-    // 1. DATA SETS (Numbers 1-10, Hindi Varnamala अ-ह, English ABCD A-Z)
-    // =========================================================================
+    const INDIA_LANGUAGES = [
+      { code: "hi", label: "हिन्दी", dir: "ltr", title: "विमल नर्सरी कैंट्स ऐप", langLabel: "भाषा चुनें:", abc: "ABCD", hindi: "क ख ग", num: "1 2 3", quiz: "क्विज़", speak: "बोलें", close: "बंद करें", download: "HTML डाउनलोड", qPrefix: "यह कौन-सा अक्षर/अंक है?" },
+      { code: "en", label: "English", dir: "ltr", title: "Vimal Nursery Kids App", langLabel: "Language:", abc: "ABCD", hindi: "Hindi", num: "1 2 3", quiz: "Quiz", speak: "Speak", close: "Close", download: "Download HTML", qPrefix: "Identify this:" },
+      { code: "ur", label: "اردو", dir: "rtl", title: "ومل نرسری کڈز ایپ", langLabel: "زبان منتخب کریں:", abc: "اے بی سی", hindi: "ہندی حروف", num: "1 2 3", quiz: "کوئز", speak: "بولیں", close: "بند کریں", download: "ڈاؤن لوڈ", qPrefix: "یہ کیا ہے؟" },
+      { code: "te", label: "తెలుగు", dir: "ltr", title: "విమల్ నర్సరీ కిడ్స్ యాప్", langLabel: "భాష ఎంచుకోండి:", abc: "ABCD", hindi: "హిందీ", num: "1 2 3", quiz: "క్విజ్", speak: "పలకండి", close: "మూసివేయండి", download: "డౌన్‌లోడ్", qPrefix: "ఇది ఏమిటి?" },
+      { code: "ta", label: "தமிழ்", dir: "ltr", title: "விமல் நர்சரி கிட்ஸ் ஆப்", langLabel: "மொழியைத் தேர்ந்தெடுக்கவும்:", abc: "ABCD", hindi: "இந்தி", num: "1 2 3", quiz: "வினாடி வினா", speak: "பேசு", close: "மூடு", download: "பதிவிறக்கு", qPrefix: "இது என்ன?" },
+      { code: "mr", label: "मराठी", dir: "ltr", title: "विमल नर्सरी किड्स अ‍ॅप", langLabel: "भाषा निवडा:", abc: "ABCD", hindi: "क ख ग", num: "1 2 3", quiz: "क्विझ", speak: "बोला", close: "बंद करा", download: "डाउनलोड", qPrefix: "हे काय आहे?" },
+      { code: "bn", label: "বাংলা", dir: "ltr", title: "বিমল নার্সারি কিডস অ্যাপ", langLabel: "ভাষা নির্বাচন করুন:", abc: "ABCD", hindi: "হিন্দি", num: "1 2 3", quiz: "কুইজ", speak: "বলুন", close: "বন্ধ করুন", download: "ডাউনলোড", qPrefix: "এটি কী?" },
+      { code: "gu", label: "ગુજરાતી", dir: "ltr", title: "વિમલ નર્સરી કિડ્સ એપ", langLabel: "ભાષા પસંદ કરો:", abc: "ABCD", hindi: "હિન્દી", num: "1 2 3", quiz: "ક્વિઝ", speak: "બોલો", close: "બંધ કરો", download: "ડાઉનલોડ", qPrefix: "આ શું છે?" },
+      { code: "pa", label: "ਪੰਜਾਬੀ", dir: "ltr", title: "ਵਿਮਲ ਨਰਸਰੀ ਕਿਡਜ਼ ਐਪ", langLabel: "ਭਾਸ਼ਾ ਚੁਣੋ:", abc: "ABCD", hindi: "ਹਿੰਦੀ", num: "1 2 3", quiz: "ਕਵਿਜ਼", speak: "ਬੋਲੋ", close: "ਬੰਦ ਕਰੋ", download: "ਡਾਊਨਲੋਡ", qPrefix: "ਇਹ ਕੀ ਹੈ?" },
+      { code: "kn", label: "ಕನ್ನಡ", dir: "ltr", title: "ವಿಮಲ್ ನರ್ಸರಿ ಕಿಡ್ಸ್ ಆಪ್", langLabel: "ಭಾಷೆ ಆಯ್ಕೆಮಾಡಿ:", abc: "ABCD", hindi: "ಹಿಂದಿ", num: "1 2 3", quiz: "ರಸಪ್ರಶ್ನೆ", speak: "ಮಾತನಾಡಿ", close: "ಮುಚ್ಚಿ", download: "ಡೌನ್‌ಲೋಡ್", qPrefix: "ಇದು ಏನು?" },
+      { code: "ml", label: "മലയാളം", dir: "ltr", title: "വിമൽ നഴ്സറി കിഡ്സ് ആപ്പ്", langLabel: "ഭാഷ തിരഞ്ഞെടുക്കുക:", abc: "ABCD", hindi: "ഹിന്ദി", num: "1 2 3", quiz: "ക്വിസ്", speak: "പറയുക", close: "അടയ്ക്കുക", download: "ഡൗൺലോഡ്", qPrefix: "ഇത് എന്താണ്?" },
+      { code: "or", label: "ଓଡ଼ିଆ", dir: "ltr", title: "ବିମଲ ନର୍ସରୀ କିଡ୍ସ ଆପ୍", langLabel: "ଭାଷା ବାଛନ୍ତୁ:", abc: "ABCD", hindi: "ହିନ୍ଦୀ", num: "1 2 3", quiz: "କୁଇଜ୍", speak: "କୁହନ୍ତୁ", close: "ବନ୍ଦ କରନ୍ତୁ", download: "ଡାଉନଲୋଡ୍", qPrefix: "ଏହା କ’ଣ?" },
+      { code: "as", label: "অসমীয়া", dir: "ltr", title: "বিমল নাৰ্চাৰী কিড্ছ এপ", langLabel: "ভাষা বাছক:", abc: "ABCD", hindi: "হিন্দী", num: "1 2 3", quiz: "কুইজ", speak: "কওক", close: "বন্ধ কৰক", download: "ডাউনলোড", qPrefix: "এইটো কি?" },
+      { code: "mai", label: "मैथिली", dir: "ltr", title: "विमल नर्सरी कैंट्स ऐप", langLabel: "भाषा चुनू:", abc: "ABCD", hindi: "क ख ग", num: "1 2 3", quiz: "क्विज", speak: "बाजू", close: "बंद करू", download: "डाउनलोड", qPrefix: "ई की अछि?" },
+      { code: "kok", label: "कोंकणी", dir: "ltr", title: "विमल नर्सरी किड्स अ‍ॅप", langLabel: "भास निवडात:", abc: "ABCD", hindi: "क ख ग", num: "1 2 3", quiz: "क्विझ", speak: "उलोयात", close: "बंद करात", download: "डाउनलोड", qPrefix: "हें कितें?" },
+      { code: "ne", label: "नेपाली", dir: "ltr", title: "विमल नर्सरी किड्स एप", langLabel: "भाषा छान्नुहोस्:", abc: "ABCD", hindi: "क ख ग", num: "1 2 3", quiz: "क्विज", speak: "बोल्नुहोस्", close: "बन्द गर्नुहोस्", download: "डाउनलोड", qPrefix: "यो के हो?" },
+      { code: "sd", label: "سنڌي", dir: "rtl", title: "ومل نرسري ڪڊز ايپ", langLabel: "ٻولي چونڊيو:", abc: "ABCD", hindi: "هندي", num: "1 2 3", quiz: "ڪوئز", speak: "ڳالهايو", close: "بند ڪريو", download: "ڊائون لوڊ", qPrefix: "هي ڇا آهي؟" },
+      { code: "ks", label: "کٲشُر", dir: "rtl", title: "ومل نرسری کڈز ایپ", langLabel: "زبان ژٲرِو:", abc: "ABCD", hindi: "ہندی", num: "1 2 3", quiz: "کوئز", speak: "وۆنِو", close: "بند کٔرِو", download: "ڈاؤن لوڈ", qPrefix: "یہ کیا چھ؟" },
+      { code: "doi", label: "डोगरी", dir: "ltr", title: "विमल नर्सरी कैंट्स ऐप", langLabel: "भाषा चुनो:", abc: "ABCD", hindi: "क ख ग", num: "1 2 3", quiz: "क्विज", speak: "बोलो", close: "बंद करो", download: "डाउनलोड", qPrefix: "एह केह् ऐ?" },
+      { code: "sat", label: "ᱥᱟᱱᱛᱟᱲᱤ", dir: "ltr", title: "ᱵᱤᱢᱚᱞ ᱱᱟᱨᱥᱟᱨᱤ ᱠᱤᱰᱥ ᱮᱯ", langLabel: "ᱯᱟᱹᱨᱥᱤ ᱵᱟᱪᱷᱟᱣ:", abc: "ABCD", hindi: "ᱦᱤᱱᱫᱤ", num: "1 2 3", quiz: "ᱠᱣᱤᱡᱽ", speak: "ᱨᱚᱲ ᱢᱮ", close: "ᱵᱚᱱᱫᱚ ᱢᱮ", download: "ᱰᱟᱣᱩᱱᱞᱚᱰ", qPrefix: "ᱱᱚᱣᱟ ᱫᱚ ᱪᱮᱫ?" },
+      { code: "mni", label: "মৈতৈলোন্", dir: "ltr", title: "বিমল নর্সরী কিডস এপ", langLabel: "লোল খনবীয়ু:", abc: "ABCD", hindi: "হিন্দি", num: "1 2 3", quiz: "কুইজ", speak: "হায়বীয়ু", close: "থিংবীয়ু", download: "ডাউনলোড", qPrefix: "অসি করিগে?" },
+      { code: "brx", label: "बड़ो", dir: "ltr", title: "विमल नर्सरी कैंट्स ऐप", langLabel: "राव सायख:", abc: "ABCD", hindi: "क ख ग", num: "1 2 3", quiz: "क्विज", speak: "बुं", close: "बन्द खालाम", download: "डाउनलोड", qPrefix: "बेयो मा?" }
+    ];
+
     const DATA = {
-      numbers: [
-        { char: "1", label: "One • एक", emoji: "☀️", color: "#ef4444", bg: "#fef2f2", say: "एक, One" },
-        { char: "2", label: "Two • दो", emoji: "🦆", color: "#f97316", bg: "#fff7ed", say: "दो, Two" },
-        { char: "3", label: "Three • तीन", emoji: "🦋", color: "#eab308", bg: "#fefce8", say: "तीन, Three" },
-        { char: "4", label: "Four • चार", emoji: "🪁", color: "#22c55e", bg: "#f0fdf4", say: "चार, Four" },
-        { char: "5", label: "Five • पाँच", emoji: "🍎", color: "#0ea5e9", bg: "#f0f9ff", say: "पाँच, Five" },
-        { char: "6", label: "Six • छह", emoji: "🎈", color: "#8b5cf6", bg: "#f5f3ff", say: "छह, Six" },
-        { char: "7", label: "Seven • सात", emoji: "⭐", color: "#ec4899", bg: "#fdf2f8", say: "सात, Seven" },
-        { char: "8", label: "Eight • आठ", emoji: "🌸", color: "#06b6d4", bg: "#ecfeff", say: "आठ, Eight" },
-        { char: "9", label: "Nine • नौ", emoji: "🍬", color: "#d97706", bg: "#fffbeb", say: "नौ, Nine" },
-        { char: "10", label: "Ten • दस", emoji: "🎉", color: "#e11d48", bg: "#fff1f2", say: "दस, Ten" }
-      ],
-      hindi: [
-        { char: "अ", label: "अनार", emoji: "🍎", color: "#ef4444", bg: "#fef2f2", say: "अ से अनार" },
-        { char: "आ", label: "आम", emoji: "🥭", color: "#f97316", bg: "#fff7ed", say: "आ से आम" },
-        { char: "इ", label: "इमली", emoji: "🌿", color: "#22c55e", bg: "#f0fdf4", say: "इ से इमली" },
-        { char: "ई", label: "ईख", emoji: "🎋", color: "#10b981", bg: "#ecfdf5", say: "ई से ईख" },
-        { char: "उ", label: "उल्लू", emoji: "🦉", color: "#a855f7", bg: "#faf5ff", say: "उ से उल्लू" },
-        { char: "ऊ", label: "ऊन", emoji: "🧶", color: "#0ea5e9", bg: "#f0f9ff", say: "ऊ से ऊन" },
-        { char: "ऋ", label: "ऋषि", emoji: "🧘", color: "#d97706", bg: "#fffbeb", say: "ऋ से ऋषि" },
-        { char: "ए", label: "एड़ी", emoji: "🦶", color: "#6366f1", bg: "#eef2ff", say: "ए से एड़ी" },
-        { char: "ऐ", label: "ऐनक", emoji: "👓", color: "#06b6d4", bg: "#ecfeff", say: "ऐ से ऐनक" },
-        { char: "ओ", label: "ओखली", emoji: "🥣", color: "#f97316", bg: "#fff7ed", say: "ओ से ओखली" },
-        { char: "औ", label: "औरत", emoji: "👩", color: "#ec4899", bg: "#fdf2f8", say: "औ से औरत" },
-        { char: "अं", label: "अंगूर", emoji: "🍇", color: "#8b5cf6", bg: "#f5f3ff", say: "अं से अंगूर" },
-        { char: "अः", label: "खाली", emoji: "✨", color: "#eab308", bg: "#fefce8", say: "अः खाली" },
-        { char: "क", label: "कबूतर", emoji: "🕊️", color: "#0ea5e9", bg: "#f0f9ff", say: "क से कबूतर" },
-        { char: "ख", label: "खरगोश", emoji: "🐇", color: "#ec4899", bg: "#fdf2f8", say: "ख से खरगोश" },
-        { char: "ग", label: "गमला", emoji: "🪴", color: "#22c55e", bg: "#f0fdf4", say: "ग से गमला" },
-        { char: "घ", label: "घर", emoji: "🏠", color: "#ef4444", bg: "#fef2f2", say: "घ से घर" },
-        { char: "ङ", label: "खाली", emoji: "✨", color: "#64748b", bg: "#f8fafc", say: "ङ खाली" },
-        { char: "च", label: "चम्मच", emoji: "🥄", color: "#d97706", bg: "#fffbeb", say: "च से चम्मच" },
-        { char: "छ", label: "छतरी", emoji: "☂️", color: "#6366f1", bg: "#eef2ff", say: "छ से छतरी" },
-        { char: "ज", label: "जहाज", emoji: "🚢", color: "#06b6d4", bg: "#ecfeff", say: "ज से जहाज" },
-        { char: "झ", label: "झंडा", emoji: "🚩", color: "#e11d48", bg: "#fff1f2", say: "झ से झंडा" },
-        { char: "ञ", label: "खाली", emoji: "✨", color: "#64748b", bg: "#f8fafc", say: "ञ खाली" },
-        { char: "ट", label: "टमाटर", emoji: "🍅", color: "#ef4444", bg: "#fef2f2", say: "ट से टमाटर" },
-        { char: "ठ", label: "ठेला", emoji: "🛒", color: "#f97316", bg: "#fff7ed", say: "ठ से ठेला" },
-        { char: "ड", label: "डमरू", emoji: "🥁", color: "#0ea5e9", bg: "#f0f9ff", say: "ड से डमरू" },
-        { char: "ढ", label: "ढोलक", emoji: "🪘", color: "#10b981", bg: "#ecfdf5", say: "ढ से ढोलक" },
-        { char: "ण", label: "खाली", emoji: "✨", color: "#64748b", bg: "#f8fafc", say: "ण खाली" },
-        { char: "त", label: "तरबूज", emoji: "🍉", color: "#22c55e", bg: "#f0fdf4", say: "त से तरबूज" },
-        { char: "थ", label: "थर्मस", emoji: "🧴", color: "#8b5cf6", bg: "#f5f3ff", say: "थ से थर्मस" },
-        { char: "द", label: "दवात", emoji: "🖋️", color: "#0ea5e9", bg: "#f0f9ff", say: "द से दवात" },
-        { char: "ध", label: "धनुष", emoji: "🏹", color: "#f97316", bg: "#fff7ed", say: "ध से धनुष" },
-        { char: "न", label: "नल", emoji: "🚰", color: "#06b6d4", bg: "#ecfeff", say: "न से नल" },
-        { char: "प", label: "पतंग", emoji: "🪁", color: "#eab308", bg: "#fefce8", say: "प से पतंग" },
-        { char: "फ", label: "फल", emoji: "🍓", color: "#ec4899", bg: "#fdf2f8", say: "फ से फल" },
-        { char: "ब", label: "बकरी", emoji: "🐐", color: "#10b981", bg: "#ecfdf5", say: "ब से बकरी" },
-        { char: "भ", label: "भालू", emoji: "🐻", color: "#a855f7", bg: "#faf5ff", say: "भ से भालू" },
-        { char: "म", label: "मछली", emoji: "🐟", color: "#0ea5e9", bg: "#f0f9ff", say: "म से मछली" },
-        { char: "य", label: "यज्ञ", emoji: "🔥", color: "#ef4444", bg: "#fef2f2", say: "य से यज्ञ" },
-        { char: "र", label: "रथ", emoji: "🛞", color: "#f97316", bg: "#fff7ed", say: "र से रथ" },
-        { char: "ल", label: "लट्टू", emoji: "🪀", color: "#22c55e", bg: "#f0fdf4", say: "ल से लट्टू" },
-        { char: "व", label: "वकील", emoji: "⚖️", color: "#6366f1", bg: "#eef2ff", say: "व से वकील" },
-        { char: "श", label: "शलजम", emoji: "🧅", color: "#e11d48", bg: "#fff1f2", say: "श से शलजम" },
-        { char: "ष", label: "षट्कोण", emoji: "⬡", color: "#8b5cf6", bg: "#f5f3ff", say: "ष से षट्कोण" },
-        { char: "स", label: "सड़क", emoji: "🛣️", color: "#0ea5e9", bg: "#f0f9ff", say: "स से सड़क" },
-        { char: "ह", label: "हाथी", emoji: "🐘", color: "#06b6d4", bg: "#ecfeff", say: "ह से हाथी" }
-      ],
-      abc: [
-        { char: "A", label: "Apple", emoji: "🍎", color: "#ef4444", bg: "#fef2f2", say: "A for Apple" },
-        { char: "B", label: "Ball", emoji: "⚽", color: "#0ea5e9", bg: "#f0f9ff", say: "B for Ball" },
-        { char: "C", label: "Cat", emoji: "🐱", color: "#f97316", bg: "#fff7ed", say: "C for Cat" },
-        { char: "D", label: "Dog", emoji: "🐶", color: "#22c55e", bg: "#f0fdf4", say: "D for Dog" },
-        { char: "E", label: "Elephant", emoji: "🐘", color: "#6366f1", bg: "#eef2ff", say: "E for Elephant" },
-        { char: "F", label: "Fish", emoji: "🐟", color: "#06b6d4", bg: "#ecfeff", say: "F for Fish" },
-        { char: "G", label: "Grapes", emoji: "🍇", color: "#a855f7", bg: "#faf5ff", say: "G for Grapes" },
-        { char: "H", label: "House", emoji: "🏠", color: "#e11d48", bg: "#fff1f2", say: "H for House" },
-        { char: "I", label: "Ice Cream", emoji: "🍦", color: "#ec4899", bg: "#fdf2f8", say: "I for Ice Cream" },
-        { char: "J", label: "Jug", emoji: "🫗", color: "#10b981", bg: "#ecfdf5", say: "J for Jug" },
-        { char: "K", label: "Kite", emoji: "🪁", color: "#eab308", bg: "#fefce8", say: "K for Kite" },
-        { char: "L", label: "Lion", emoji: "🦁", color: "#f97316", bg: "#fff7ed", say: "L for Lion" },
-        { char: "M", label: "Mango", emoji: "🥭", color: "#ef4444", bg: "#fef2f2", say: "M for Mango" },
-        { char: "N", label: "Nest", emoji: "🪹", color: "#22c55e", bg: "#f0fdf4", say: "N for Nest" },
-        { char: "O", label: "Orange", emoji: "🍊", color: "#f97316", bg: "#fff7ed", say: "O for Orange" },
-        { char: "P", label: "Parrot", emoji: "🦜", color: "#10b981", bg: "#ecfdf5", say: "P for Parrot" },
-        { char: "Q", label: "Queen", emoji: "👑", color: "#eab308", bg: "#fefce8", say: "Q for Queen" },
-        { char: "R", label: "Rabbit", emoji: "🐇", color: "#0ea5e9", bg: "#f0f9ff", say: "R for Rabbit" },
-        { char: "S", label: "Sun", emoji: "☀️", color: "#f59e0b", bg: "#fffbeb", say: "S for Sun" },
-        { char: "T", label: "Tiger", emoji: "🐯", color: "#e11d48", bg: "#fff1f2", say: "T for Tiger" },
-        { char: "U", label: "Umbrella", emoji: "☂️", color: "#6366f1", bg: "#eef2ff", say: "U for Umbrella" },
-        { char: "V", label: "Van", emoji: "🚐", color: "#06b6d4", bg: "#ecfeff", say: "V for Van" },
-        { char: "W", label: "Watch", emoji: "⌚", color: "#0ea5e9", bg: "#f0f9ff", say: "W for Watch" },
-        { char: "X", label: "Xylophone", emoji: "🎹", color: "#a855f7", bg: "#faf5ff", say: "X for Xylophone" },
-        { char: "Y", label: "Yak", emoji: "🐃", color: "#10b981", bg: "#ecfdf5", say: "Y for Yak" },
-        { char: "Z", label: "Zebra", emoji: "🦓", color: "#334155", bg: "#f1f5f9", say: "Z for Zebra" }
-      ]
+      abc: "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split(""),
+      hindi: ["अ","आ","इ","ई","उ","ऊ","ए","ऐ","ओ","औ","क","ख","ग","घ","च","छ","ज","झ","ट","ठ","ड","ढ","त","थ","द","ध","न","प","फ","ब","भ","म","य","र","ल","व","श","ष","स","ह"],
+      num: ["1","2","3","4","5","6","7","8","9","10","11","12","13","14","15","16","17","18","19","20"]
     };
 
-    // =========================================================================
-    // 2. APP STATE & AUDIO ENGINE (Web Audio API + speechSynthesis)
-    // =========================================================================
-    let currentTab = 'numbers';
-    let quizMode = false;
-    let targetItem = null;
-    let audioCtx = null;
+    let currentTab = "abc";
+    let currentLang = INDIA_LANGUAGES[0];
+    let currentItem = "A";
+    let quizAnswer = "";
 
-    function getAudioCtx() {
-      try {
-        if (!audioCtx) {
-          const Ctx = window.AudioContext || window.webkitAudioContext;
-          if (Ctx) audioCtx = new Ctx();
-        }
-        if (audioCtx && audioCtx.state === 'suspended') {
-          audioCtx.resume();
-        }
-        return audioCtx;
-      } catch (e) {
-        return null;
-      }
-    }
+    const selectEl = document.getElementById("indiaLang");
+    INDIA_LANGUAGES.forEach(item => {
+      const opt = document.createElement("option");
+      opt.value = item.code;
+      opt.textContent = item.label;
+      selectEl.appendChild(opt);
+    });
 
-    function playChime() {
-      const ctx = getAudioCtx();
-      if (!ctx) return;
-      try {
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(660, ctx.currentTime);
-        gain.gain.setValueAtTime(0.14, ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.18);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start();
-        osc.stop(ctx.currentTime + 0.2);
-      } catch (e) {}
-    }
-
-    function playHappyMelody() {
-      const ctx = getAudioCtx();
-      if (!ctx) return;
-      try {
-        const notes = [523.25, 659.25, 783.99, 1046.5];
-        notes.forEach((freq, i) => {
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = 'triangle';
-          osc.frequency.setValueAtTime(freq, ctx.currentTime + i * 0.08);
-          gain.gain.setValueAtTime(0.14, ctx.currentTime + i * 0.08);
-          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.08 + 0.25);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(ctx.currentTime + i * 0.08);
-          osc.stop(ctx.currentTime + i * 0.08 + 0.27);
-        });
-      } catch (e) {}
-    }
-
-    function playGentleWrongTone() {
-      const ctx = getAudioCtx();
-      if (!ctx) return;
-      try {
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(320, ctx.currentTime);
-        osc.frequency.exponentialRampToValueAtTime(220, ctx.currentTime + 0.22);
-        gain.gain.setValueAtTime(0.12, ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.25);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start();
-        osc.stop(ctx.currentTime + 0.27);
-      } catch (e) {}
-    }
-
-    function speak(text, lang = 'hi-IN', rate = 0.78) {
-      if (!('speechSynthesis' in window)) return;
-      try {
-        window.speechSynthesis.cancel();
-        if (window.speechSynthesis.paused) {
-          window.speechSynthesis.resume();
-        }
-        const utterance = new SpeechSynthesisUtterance(text);
-        utterance.lang = lang;
-        utterance.rate = rate;
-        utterance.pitch = 1.05;
-        utterance.volume = 1.0;
-
-        // Try to match preferred language voice
-        const voices = window.speechSynthesis.getVoices();
-        if (voices && voices.length > 0) {
-          const prefix = lang.toLowerCase().slice(0, 2);
-          const matched = voices.find(v => v.lang && v.lang.toLowerCase() === lang.toLowerCase())
-            || voices.find(v => v.lang && v.lang.toLowerCase().startsWith(prefix));
-          if (matched) utterance.voice = matched;
-        }
-        window.speechSynthesis.speak(utterance);
-      } catch (e) {
-        console.error('Speech error:', e);
-      }
-    }
-
-    function testSound() {
-      getAudioCtx();
-      playChime();
-      speak("आवाज़ बिल्कुल ठीक चल रही है! चलो सीखते हैं।", "hi-IN", 0.85);
-    }
-
-    // =========================================================================
-    // 3. UI RENDERING & INTERACTIONS
-    // =========================================================================
-    function renderGrid() {
-      const grid = document.getElementById('cardGrid');
-      grid.innerHTML = '';
-
-      DATA[currentTab].forEach(item => {
-        const card = document.createElement('button');
-        card.type = 'button';
-        card.className = 'learning-card flex flex-col items-center justify-between p-3 sm:p-4 rounded-3xl shadow-md border-4 focus:outline-none min-h-[135px] sm:min-h-[160px]';
-        card.style.borderColor = item.color;
-        card.style.backgroundColor = item.bg;
-
-        card.innerHTML = `
-          <span class="text-2xl sm:text-3xl leading-none" aria-hidden="true">${item.emoji}</span>
-          <span class="text-4xl sm:text-5xl font-extrabold leading-none my-1" style="color:${item.color}">${item.char}</span>
-          <span class="text-xs sm:text-sm font-extrabold text-white px-2.5 py-0.5 rounded-full shadow-sm truncate max-w-full" style="background-color:${item.color}">
-            ${item.label}
-          </span>
-        `;
-
-        card.addEventListener('click', () => handleCardClick(item, card));
-        grid.appendChild(card);
-      });
+    function applyLanguage(code) {
+      currentLang = INDIA_LANGUAGES.find(x => x.code === code) || INDIA_LANGUAGES[0];
+      document.documentElement.lang = currentLang.code;
+      document.documentElement.dir = currentLang.dir;
+      document.title = currentLang.title;
+      document.getElementById("appTitle").textContent = currentLang.title;
+      document.getElementById("langLabel").textContent = currentLang.langLabel;
+      document.getElementById("tabAbc").textContent = currentLang.abc;
+      document.getElementById("tabHindi").textContent = currentLang.hindi;
+      document.getElementById("tabNum").textContent = currentLang.num;
+      document.getElementById("tabQuiz").textContent = currentLang.quiz;
+      document.getElementById("speakBtn").textContent = currentLang.speak;
+      document.getElementById("downloadBtn").textContent = currentLang.download;
+      localStorage.setItem("vimal_kids_lang", currentLang.code);
+      if (currentTab === "quiz") renderQuiz();
     }
 
     function switchTab(tab) {
       currentTab = tab;
-      document.querySelectorAll('.tab-btn').forEach(btn => {
-        btn.classList.remove('tab-active');
-        btn.classList.add('opacity-80');
-      });
-      const activeBtn = document.getElementById(`tab-${tab}`);
-      if (activeBtn) {
-        activeBtn.classList.add('tab-active');
-        activeBtn.classList.remove('opacity-80');
-      }
-      renderGrid();
-      if (quizMode) nextQuestion();
-    }
-
-    function toggleQuiz() {
-      quizMode = !quizMode;
-      const btn = document.getElementById('quizToggleBtn');
-      const btnText = document.getElementById('quizBtnText');
-      const banner = document.getElementById('quizBanner');
-
-      if (quizMode) {
-        btn.classList.remove('bg-emerald-600', 'hover:bg-emerald-700');
-        btn.classList.add('bg-rose-600', 'hover:bg-rose-700');
-        btnText.textContent = 'क्विज़ बंद करें';
-        banner.classList.remove('hidden');
-        nextQuestion();
-      } else {
-        btn.classList.remove('bg-rose-600', 'hover:bg-rose-700');
-        btn.classList.add('bg-emerald-600', 'hover:bg-emerald-700');
-        btnText.textContent = 'क्विज़ मोड शुरू करें';
-        banner.classList.add('hidden');
-        targetItem = null;
-        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-      }
-    }
-
-    function nextQuestion() {
-      const list = DATA[currentTab];
-      let next;
-      do {
-        next = list[Math.floor(Math.random() * list.length)];
-      } while (list.length > 1 && targetItem && next.char === targetItem.char);
-      targetItem = next;
-      repeatQuestion();
-    }
-
-    function repeatQuestion() {
-      if (!targetItem) return;
-      const promptEl = document.getElementById('quizPromptText');
-      if (currentTab === 'abc') {
-        promptEl.innerHTML = `Where is <span class="text-rose-600">"${targetItem.char}" (${targetItem.label})</span>?`;
-        speak(`Where is ${targetItem.say}?`, 'en-IN', 0.72);
-      } else {
-        promptEl.innerHTML = `बताओ, <span class="text-rose-600">"${targetItem.say}"</span> कहाँ है?`;
-        speak(`बताओ बेटा, ${targetItem.say} कहाँ है?`, 'hi-IN', 0.75);
-      }
-    }
-
-    function handleCardClick(item, cardEl) {
-      document.querySelectorAll('.learning-card').forEach(el => {
-        el.classList.remove('card-bounce', 'card-shake', 'active-glow');
-      });
-      void cardEl.offsetWidth;
-
-      if (!quizMode) {
-        // LEARNING MODE
-        cardEl.classList.add('card-bounce', 'active-glow');
-        playChime();
-        if (currentTab === 'abc') {
-          speak(`Yes, I am ${item.say}`, 'en-IN', 0.75);
-        } else {
-          speak(`हाँ, मैं हूँ ${item.say}`, 'hi-IN', 0.78);
-        }
+      const grid = document.getElementById("grid");
+      const quizPanel = document.getElementById("quizPanel");
+      if (tab === "quiz") {
+        grid.style.display = "none";
+        quizPanel.style.display = "block";
+        renderQuiz();
         return;
       }
-
-      // QUIZ MODE
-      if (item.char === targetItem.char) {
-        cardEl.classList.add('card-bounce', 'active-glow');
-        playHappyMelody();
-        if (typeof confetti === 'function') {
-          confetti({ particleCount: 90, spread: 75, origin: { y: 0.6 } });
-        }
-        const praiseText = 'शाबाश बेटा! आप बहुत अच्छा कर रहे हो! आगे तक जाओगे, बड़े होकर डॉक्टर या पुलिस वाले बनोगे!';
-        showModal(
-          'correct',
-          targetItem,
-          'शाबाश बेटा! बहुत अच्छे! 🎉',
-          praiseText
-        );
-        speak(praiseText, 'hi-IN', 0.8);
-      } else {
-        cardEl.classList.add('card-shake');
-        playGentleWrongTone();
-        const wrongText = `अरे नहीं बेटा! यह होता है ${targetItem.say}, इसको छांटो! आप बहुत अच्छा सीख सकते हो।`;
-        showModal(
-          'wrong',
-          targetItem,
-          'अरे नहीं बेटा! दोबारा देखो',
-          wrongText
-        );
-        speak(wrongText, 'hi-IN', 0.75);
-      }
+      quizPanel.style.display = "none";
+      grid.style.display = "grid";
+      grid.innerHTML = "";
+      (DATA[tab] || DATA.abc).forEach(ch => {
+        const div = document.createElement("div");
+        div.className = "tile";
+        div.textContent = ch;
+        div.onclick = () => openModal(ch);
+        grid.appendChild(div);
+      });
     }
 
-    let lastAnswerWasCorrect = false;
-
-    function showModal(type, item, title, msg) {
-      const overlay = document.getElementById('modalOverlay');
-      const box = document.getElementById('modalBox');
-      const visual = document.getElementById('modalVisual');
-      const titleEl = document.getElementById('modalTitle');
-      const msgEl = document.getElementById('modalMsg');
-      const closeBtn = document.getElementById('modalCloseBtn');
-
-      box.classList.remove('border-emerald-500', 'border-amber-500');
-      titleEl.classList.remove('text-emerald-700', 'text-rose-600');
-
-      if (type === 'correct') {
-        lastAnswerWasCorrect = true;
-        box.classList.add('border-emerald-500');
-        titleEl.classList.add('text-emerald-700');
-        visual.innerHTML = `<div class="text-6xl sm:text-7xl leading-none">🙏✨</div>`;
-        closeBtn.textContent = 'अगला सवाल पूछो ➡️';
-      } else {
-        lastAnswerWasCorrect = false;
-        box.classList.add('border-amber-500');
-        titleEl.classList.add('text-rose-600');
-        visual.innerHTML = `
-          <div class="inline-flex flex-col items-center justify-center bg-amber-50 border-4 border-amber-300 rounded-3xl px-8 py-4 shadow-inner">
-            <div class="text-7xl sm:text-8xl leading-none mb-2">${item.emoji}</div>
-            <div class="text-6xl sm:text-7xl font-extrabold leading-none" style="color:${item.color}">${item.char}</div>
-            <div class="text-base sm:text-lg font-extrabold text-slate-700 mt-1">${item.label}</div>
-          </div>
-        `;
-        closeBtn.textContent = 'मैं दोबारा कोशिश करूँगा 🔁';
-      }
-
-      titleEl.textContent = title;
-      msgEl.textContent = msg;
-      overlay.classList.remove('hidden');
+    function openModal(ch) {
+      currentItem = ch;
+      document.getElementById("modalChar").textContent = ch;
+      document.getElementById("modalSpeakText").textContent = currentLang.title + " — " + ch;
+      document.getElementById("modalOverlay").style.display = "flex";
+      speakCurrent();
     }
 
     function closeModal() {
-      document.getElementById('modalOverlay').classList.add('hidden');
-      if (quizMode) {
-        if (lastAnswerWasCorrect) {
-          nextQuestion();
-        } else {
-          repeatQuestion();
-        }
+      document.getElementById("modalOverlay").style.display = "none";
+    }
+
+    function speakCurrent() {
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(currentItem);
+        u.lang = currentLang.code === "en" ? "en-IN" : "hi-IN";
+        window.speechSynthesis.speak(u);
       }
+    }
+
+    function renderQuiz() {
+      const pool = DATA.abc;
+      quizAnswer = pool[Math.floor(Math.random() * pool.length)];
+      document.getElementById("quizHeading").textContent = currentLang.quiz;
+      document.getElementById("quizQuestion").textContent = currentLang.qPrefix + " (" + quizAnswer + ")";
+      document.getElementById("quizResult").textContent = "";
+      const optionsEl = document.getElementById("quizOptions");
+      optionsEl.innerHTML = "";
+      const choices = new Set([quizAnswer]);
+      while (choices.size < 4) choices.add(pool[Math.floor(Math.random() * pool.length)]);
+      Array.from(choices).sort(() => Math.random() - 0.5).forEach(opt => {
+        const btn = document.createElement("button");
+        btn.className = "tile";
+        btn.textContent = opt;
+        btn.onclick = () => {
+          document.getElementById("quizResult").textContent = opt === quizAnswer ? "✓" : "✗ (" + quizAnswer + ")";
+          setTimeout(renderQuiz, 900);
+        };
+        optionsEl.appendChild(btn);
+      });
     }
 
     function downloadHTML() {
       try {
-        const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-        const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+        const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+        const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
         const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
+        const a = document.createElement("a");
         a.href = url;
-        a.download = 'bimal_kumar_nursery_kids_app.html';
+        a.download = "vimal_nursery_kids_app.html";
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
         URL.revokeObjectURL(url);
       } catch (e) {
-        console.error('Download error:', e);
+        console.error("Download error:", e);
       }
     }
 
-    window.addEventListener('DOMContentLoaded', () => {
-      renderGrid();
-      if ('speechSynthesis' in window) {
-        window.speechSynthesis.getVoices();
-      }
-    });
+    selectEl.addEventListener("change", e => applyLanguage(e.target.value));
+    const saved = localStorage.getItem("vimal_kids_lang") || "hi";
+    selectEl.value = saved;
+    applyLanguage(saved);
+    switchTab("abc");
   </script>
 </body>
 </html>
