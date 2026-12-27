@@ -1,337 +1,363 @@
 <!DOCTYPE html>
-<html lang="hi" dir="ltr">
+<html lang="hi">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>विमल नर्सरी कैंट्स ऐप</title>
-  <link rel="manifest" href="./manifest.json" />
-  <meta name="theme-color" content="#ff6b6b" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#16a34a" />
   <style>
-    :root {
-      --bg: #fff5e6;
-      --card: #ffffff;
-      --accent: #ff6b6b;
-      --accent-2: #2b8a3e;
-      --text: #1f2937;
-      --border: #ffd8a8;
-    }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      padding: 16px;
-    }
-    .container {
-      max-width: 900px;
-      margin: 0 auto;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #f0fdf4;
+      color: #111827;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
     }
     header {
-      background: var(--card);
-      border: 2px solid var(--border);
-      border-radius: 16px;
+      background: #16a34a;
+      color: #fff;
       padding: 16px;
-      margin-bottom: 14px;
-    }
-    h1 {
-      margin: 0 0 10px;
-      font-size: 24px;
-    }
-    .lang-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-      background: #fff9f0;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-    }
-    select, button {
-      font-size: 15px;
-      padding: 8px 12px;
-      border-radius: 10px;
-      border: 1px solid #d1d5db;
-      background: #fff;
-      cursor: pointer;
-    }
-    button.primary {
-      background: var(--accent);
-      color: #fff;
-      border: none;
-      font-weight: 600;
-    }
-    button.secondary {
-      background: var(--accent-2);
-      color: #fff;
-      border: none;
-      font-weight: 600;
-    }
-    .tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
-      gap: 10px;
-    }
-    .tile {
-      background: var(--card);
-      border: 2px solid var(--border);
-      border-radius: 14px;
-      padding: 16px 10px;
       text-align: center;
-      font-size: 22px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+    header h1 { margin: 0; font-size: 22px; }
+    header p { margin: 4px 0 0; font-size: 13px; opacity: 0.95; }
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 520px;
+      margin: 20px auto;
+      padding: 0 14px;
+    }
+    .card {
+      background: #fff;
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+      text-align: center;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 14px;
+      text-align: left;
+    }
+    .field-label {
+      font-size: 14px;
+      font-weight: 700;
+      color: #374151;
+      margin-bottom: 4px;
+      display: block;
+    }
+    input[type="text"] {
+      flex: 1;
+      min-width: 180px;
+      padding: 12px 14px;
+      font-size: 17px;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      outline: none;
+    }
+    input[type="text"]:focus { border-color: #16a34a; }
+    button {
+      border: none;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 15px;
       font-weight: 700;
       cursor: pointer;
     }
-    .panel {
-      background: var(--card);
-      border: 2px solid var(--border);
-      border-radius: 16px;
-      padding: 16px;
-      margin-top: 14px;
-    }
-    .modal-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.55);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-    .modal-box {
-      background: #fff;
-      border-radius: 18px;
-      padding: 24px;
-      max-width: 420px;
-      width: 100%;
-      text-align: center;
-    }
-    .modal-char {
-      font-size: 64px;
-      font-weight: 800;
-      margin: 8px 0;
-    }
-    .footer-links {
-      margin-top: 18px;
-      font-size: 14px;
+    .btn-primary { background: #16a34a; color: #fff; width: 100%; margin-top: 14px; }
+    .btn-voice { background: #eff6ff; color: #1d4ed8; border: 1px solid #93c5fd; }
+    .btn-soft { background: #f3f4f6; color: #1f2937; padding: 8px 12px; font-size: 13px; }
+    .top-bar {
       display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
       justify-content: space-between;
       align-items: center;
+      margin-bottom: 12px;
+      gap: 8px;
+      flex-wrap: wrap;
     }
-    [dir="rtl"] body,
-    [dir="rtl"] .lang-bar,
-    [dir="rtl"] .panel,
-    [dir="rtl"] .modal-box {
-      direction: rtl;
-      text-align: right;
+    .question {
+      font-size: 22px;
+      font-weight: 800;
+      margin: 12px 0;
+      line-height: 1.4;
     }
-    [dir="rtl"] .modal-box {
+    .options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .opt-btn {
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      color: #111827;
+      font-size: 34px;
+      padding: 20px 10px;
+      border-radius: 14px;
+    }
+    .opt-ok { background: #dcfce7 !important; border-color: #16a34a !important; color: #14532d !important; }
+    .opt-err { background: #fee2e2 !important; border-color: #dc2626 !important; color: #7f1d1d !important; }
+    .feedback {
+      margin-top: 16px;
+      font-size: 18px;
+      font-weight: 700;
+      min-height: 44px;
+      line-height: 1.4;
+    }
+    footer {
       text-align: center;
+      padding: 14px;
+      font-size: 12px;
+      color: #4b5563;
     }
+    footer a { color: #15803d; text-decoration: none; font-weight: 600; }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <h1 id="appTitle">विमल नर्सरी कैंट्स ऐप</h1>
-      <div class="lang-bar">
-        <label for="indiaLang" id="langLabel">भाषा चुनें / Language:</label>
-        <select id="indiaLang" aria-label="Language switcher"></select>
-        <button class="secondary" id="downloadBtn" onclick="downloadHTML()">HTML डाउनलोड</button>
+  <header>
+    <h1>विमल नर्सरी कैंट्स ऐप</h1>
+    <p>बोलकर सीखें और छांटें • Vimal Kumar (6377593850)</p>
+  </header>
+
+  <main>
+    <div class="card">
+      <div id="name-gate">
+        <h2 style="margin:0 0 8px;">बेटा आपका नाम क्या है?</h2>
+        <p style="margin:0;color:#4b5563;font-size:14px;">अपना नाम और अपने पापा का नाम लिखें या बोलें।</p>
+
+        <div class="field-group">
+          <div>
+            <label class="field-label" for="child-name-input">बच्चे का नाम</label>
+            <div style="display:flex;gap:8px;">
+              <input id="child-name-input" type="text" placeholder="जैसे: तविष" />
+              <button id="voice-child-btn" type="button" class="btn-voice">🎤</button>
+            </div>
+          </div>
+
+          <div>
+            <label class="field-label" for="father-name-input">पापा का नाम</label>
+            <div style="display:flex;gap:8px;">
+              <input id="father-name-input" type="text" placeholder="जैसे: विमल" />
+              <button id="voice-father-btn" type="button" class="btn-voice">🎤</button>
+            </div>
+          </div>
+        </div>
+
+        <button id="save-name-btn" type="button" class="btn-primary">शुरू करें</button>
       </div>
-    </header>
 
-    <div class="tabs">
-      <button class="primary" id="tabAbc" onclick="switchTab('abc')">ABCD</button>
-      <button id="tabHindi" onclick="switchTab('hindi')">क ख ग</button>
-      <button id="tabNum" onclick="switchTab('num')">1 2 3</button>
-      <button id="tabQuiz" onclick="switchTab('quiz')">क्विज़</button>
-    </div>
-
-    <div id="grid" class="grid"></div>
-
-    <div class="panel" id="quizPanel" style="display:none;">
-      <h2 id="quizHeading">क्विज़</h2>
-      <p id="quizQuestion"></p>
-      <div id="quizOptions" class="grid"></div>
-      <p id="quizResult" style="font-weight:700; margin-top:12px;"></p>
-    </div>
-
-    <div class="footer-links">
-      <a href="./privacy-policy.html" id="privacyLink">Privacy Policy</a>
-      <span id="contactInfo">Vimal Kumar • 6377593850</span>
-    </div>
-  </div>
-
-  <div class="modal-overlay" id="modalOverlay" onclick="closeModal()">
-    <div class="modal-box" onclick="event.stopPropagation()">
-      <div class="modal-char" id="modalChar">A</div>
-      <div id="modalSpeakText" style="font-size:18px; margin-bottom:14px;"></div>
-      <div style="display:flex; gap:10px; justify-content:center;">
-        <button class="primary" id="speakBtn" onclick="speakCurrent()">बोलें</button>
-        <button onclick="closeModal()">बंद करें</button>
+      <div id="quiz-screen" style="display:none;">
+        <div class="top-bar">
+          <span id="child-badge" style="font-weight:800;color:#15803d;"></span>
+          <button id="change-name-btn" type="button" class="btn-soft">नाम बदलें</button>
+        </div>
+        <div id="quiz-question" class="question"></div>
+        <button id="replay-btn" type="button" class="btn-soft">🔊 सवाल फिर से सुनें</button>
+        <div id="quiz-options" class="options"></div>
+        <div id="quiz-feedback" class="feedback"></div>
       </div>
     </div>
-  </div>
+  </main>
+
+  <footer>
+    डेवलपर: Vimal Kumar (6377593850) •
+    <a href="https://vk6949962-hue.github.io/vimal-kids-app-/privacy-policy.html" target="_blank" rel="noopener">Privacy Policy</a>
+  </footer>
 
   <script>
-    const INDIA_LANGUAGES = [
-      { code: "hi", label: "हिन्दी", dir: "ltr", title: "विमल नर्सरी कैंट्स ऐप", langLabel: "भाषा चुनें:", abc: "ABCD", hindi: "क ख ग", num: "1 2 3", quiz: "क्विज़", speak: "बोलें", close: "बंद करें", download: "HTML डाउनलोड", qPrefix: "यह कौन-सा अक्षर/अंक है?" },
-      { code: "en", label: "English", dir: "ltr", title: "Vimal Nursery Kids App", langLabel: "Language:", abc: "ABCD", hindi: "Hindi", num: "1 2 3", quiz: "Quiz", speak: "Speak", close: "Close", download: "Download HTML", qPrefix: "Identify this:" },
-      { code: "ur", label: "اردو", dir: "rtl", title: "ومل نرسری کڈز ایپ", langLabel: "زبان منتخب کریں:", abc: "اے بی سی", hindi: "ہندی حروف", num: "1 2 3", quiz: "کوئز", speak: "بولیں", close: "بند کریں", download: "ڈاؤن لوڈ", qPrefix: "یہ کیا ہے؟" },
-      { code: "te", label: "తెలుగు", dir: "ltr", title: "విమల్ నర్సరీ కిడ్స్ యాప్", langLabel: "భాష ఎంచుకోండి:", abc: "ABCD", hindi: "హిందీ", num: "1 2 3", quiz: "క్విజ్", speak: "పలకండి", close: "మూసివేయండి", download: "డౌన్‌లోడ్", qPrefix: "ఇది ఏమిటి?" },
-      { code: "ta", label: "தமிழ்", dir: "ltr", title: "விமல் நர்சரி கிட்ஸ் ஆப்", langLabel: "மொழியைத் தேர்ந்தெடுக்கவும்:", abc: "ABCD", hindi: "இந்தி", num: "1 2 3", quiz: "வினாடி வினா", speak: "பேசு", close: "மூடு", download: "பதிவிறக்கு", qPrefix: "இது என்ன?" },
-      { code: "mr", label: "मराठी", dir: "ltr", title: "विमल नर्सरी किड्स अ‍ॅप", langLabel: "भाषा निवडा:", abc: "ABCD", hindi: "क ख ग", num: "1 2 3", quiz: "क्विझ", speak: "बोला", close: "बंद करा", download: "डाउनलोड", qPrefix: "हे काय आहे?" },
-      { code: "bn", label: "বাংলা", dir: "ltr", title: "বিমল নার্সারি কিডস অ্যাপ", langLabel: "ভাষা নির্বাচন করুন:", abc: "ABCD", hindi: "হিন্দি", num: "1 2 3", quiz: "কুইজ", speak: "বলুন", close: "বন্ধ করুন", download: "ডাউনলোড", qPrefix: "এটি কী?" },
-      { code: "gu", label: "ગુજરાતી", dir: "ltr", title: "વિમલ નર્સરી કિડ્સ એપ", langLabel: "ભાષા પસંદ કરો:", abc: "ABCD", hindi: "હિન્દી", num: "1 2 3", quiz: "ક્વિઝ", speak: "બોલો", close: "બંધ કરો", download: "ડાઉનલોડ", qPrefix: "આ શું છે?" },
-      { code: "pa", label: "ਪੰਜਾਬੀ", dir: "ltr", title: "ਵਿਮਲ ਨਰਸਰੀ ਕਿਡਜ਼ ਐਪ", langLabel: "ਭਾਸ਼ਾ ਚੁਣੋ:", abc: "ABCD", hindi: "ਹਿੰਦੀ", num: "1 2 3", quiz: "ਕਵਿਜ਼", speak: "ਬੋਲੋ", close: "ਬੰਦ ਕਰੋ", download: "ਡਾਊਨਲੋਡ", qPrefix: "ਇਹ ਕੀ ਹੈ?" },
-      { code: "kn", label: "ಕನ್ನಡ", dir: "ltr", title: "ವಿಮಲ್ ನರ್ಸರಿ ಕಿಡ್ಸ್ ಆಪ್", langLabel: "ಭಾಷೆ ಆಯ್ಕೆಮಾಡಿ:", abc: "ABCD", hindi: "ಹಿಂದಿ", num: "1 2 3", quiz: "ರಸಪ್ರಶ್ನೆ", speak: "ಮಾತನಾಡಿ", close: "ಮುಚ್ಚಿ", download: "ಡೌನ್‌ಲೋಡ್", qPrefix: "ಇದು ಏನು?" },
-      { code: "ml", label: "മലയാളം", dir: "ltr", title: "വിമൽ നഴ്സറി കിഡ്സ് ആപ്പ്", langLabel: "ഭാഷ തിരഞ്ഞെടുക്കുക:", abc: "ABCD", hindi: "ഹിന്ദി", num: "1 2 3", quiz: "ക്വിസ്", speak: "പറയുക", close: "അടയ്ക്കുക", download: "ഡൗൺലോഡ്", qPrefix: "ഇത് എന്താണ്?" },
-      { code: "or", label: "ଓଡ଼ିଆ", dir: "ltr", title: "ବିମଲ ନର୍ସରୀ କିଡ୍ସ ଆପ୍", langLabel: "ଭାଷା ବାଛନ୍ତୁ:", abc: "ABCD", hindi: "ହିନ୍ଦୀ", num: "1 2 3", quiz: "କୁଇଜ୍", speak: "କୁହନ୍ତୁ", close: "ବନ୍ଦ କରନ୍ତୁ", download: "ଡାଉନଲୋଡ୍", qPrefix: "ଏହା କ’ଣ?" },
-      { code: "as", label: "অসমীয়া", dir: "ltr", title: "বিমল নাৰ্চাৰী কিড্ছ এপ", langLabel: "ভাষা বাছক:", abc: "ABCD", hindi: "হিন্দী", num: "1 2 3", quiz: "কুইজ", speak: "কওক", close: "বন্ধ কৰক", download: "ডাউনলোড", qPrefix: "এইটো কি?" },
-      { code: "mai", label: "मैथिली", dir: "ltr", title: "विमल नर्सरी कैंट्स ऐप", langLabel: "भाषा चुनू:", abc: "ABCD", hindi: "क ख ग", num: "1 2 3", quiz: "क्विज", speak: "बाजू", close: "बंद करू", download: "डाउनलोड", qPrefix: "ई की अछि?" },
-      { code: "kok", label: "कोंकणी", dir: "ltr", title: "विमल नर्सरी किड्स अ‍ॅप", langLabel: "भास निवडात:", abc: "ABCD", hindi: "क ख ग", num: "1 2 3", quiz: "क्विझ", speak: "उलोयात", close: "बंद करात", download: "डाउनलोड", qPrefix: "हें कितें?" },
-      { code: "ne", label: "नेपाली", dir: "ltr", title: "विमल नर्सरी किड्स एप", langLabel: "भाषा छान्नुहोस्:", abc: "ABCD", hindi: "क ख ग", num: "1 2 3", quiz: "क्विज", speak: "बोल्नुहोस्", close: "बन्द गर्नुहोस्", download: "डाउनलोड", qPrefix: "यो के हो?" },
-      { code: "sd", label: "سنڌي", dir: "rtl", title: "ومل نرسري ڪڊز ايپ", langLabel: "ٻولي چونڊيو:", abc: "ABCD", hindi: "هندي", num: "1 2 3", quiz: "ڪوئز", speak: "ڳالهايو", close: "بند ڪريو", download: "ڊائون لوڊ", qPrefix: "هي ڇا آهي؟" },
-      { code: "ks", label: "کٲشُر", dir: "rtl", title: "ومل نرسری کڈز ایپ", langLabel: "زبان ژٲرِو:", abc: "ABCD", hindi: "ہندی", num: "1 2 3", quiz: "کوئز", speak: "وۆنِو", close: "بند کٔرِو", download: "ڈاؤن لوڈ", qPrefix: "یہ کیا چھ؟" },
-      { code: "doi", label: "डोगरी", dir: "ltr", title: "विमल नर्सरी कैंट्स ऐप", langLabel: "भाषा चुनो:", abc: "ABCD", hindi: "क ख ग", num: "1 2 3", quiz: "क्विज", speak: "बोलो", close: "बंद करो", download: "डाउनलोड", qPrefix: "एह केह् ऐ?" },
-      { code: "sat", label: "ᱥᱟᱱᱛᱟᱲᱤ", dir: "ltr", title: "ᱵᱤᱢᱚᱞ ᱱᱟᱨᱥᱟᱨᱤ ᱠᱤᱰᱥ ᱮᱯ", langLabel: "ᱯᱟᱹᱨᱥᱤ ᱵᱟᱪᱷᱟᱣ:", abc: "ABCD", hindi: "ᱦᱤᱱᱫᱤ", num: "1 2 3", quiz: "ᱠᱣᱤᱡᱽ", speak: "ᱨᱚᱲ ᱢᱮ", close: "ᱵᱚᱱᱫᱚ ᱢᱮ", download: "ᱰᱟᱣᱩᱱᱞᱚᱰ", qPrefix: "ᱱᱚᱣᱟ ᱫᱚ ᱪᱮᱫ?" },
-      { code: "mni", label: "মৈতৈলোন্", dir: "ltr", title: "বিমল নর্সরী কিডস এপ", langLabel: "লোল খনবীয়ু:", abc: "ABCD", hindi: "হিন্দি", num: "1 2 3", quiz: "কুইজ", speak: "হায়বীয়ু", close: "থিংবীয়ু", download: "ডাউনলোড", qPrefix: "অসি করিগে?" },
-      { code: "brx", label: "बड़ो", dir: "ltr", title: "विमल नर्सरी कैंट्स ऐप", langLabel: "राव सायख:", abc: "ABCD", hindi: "क ख ग", num: "1 2 3", quiz: "क्विज", speak: "बुं", close: "बन्द खालाम", download: "डाउनलोड", qPrefix: "बेयो मा?" }
+    const CHILD_KEY = "vimal_kids_child_name";
+    const FATHER_KEY = "vimal_kids_father_name";
+    const QUESTIONS = [
+      { target: "4", options: ["7", "4", "2", "9"] },
+      { target: "Z", options: ["N", "M", "Z", "W"] },
+      { target: "6", options: ["9", "3", "6", "1"] },
+      { target: "B", options: ["D", "P", "B", "R"] },
+      { target: "8", options: ["5", "8", "3", "0"] }
     ];
 
-    const DATA = {
-      abc: "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split(""),
-      hindi: ["अ","आ","इ","ई","उ","ऊ","ए","ऐ","ओ","औ","क","ख","ग","घ","च","छ","ज","झ","ट","ठ","ड","ढ","त","थ","द","ध","न","प","फ","ब","भ","म","य","र","ल","व","श","ष","स","ह"],
-      num: ["1","2","3","4","5","6","7","8","9","10","11","12","13","14","15","16","17","18","19","20"]
-    };
+    let qIndex = 0;
+    let wrongCount = 0;
+    let audioCtx = null;
+    let locked = false;
 
-    let currentTab = "abc";
-    let currentLang = INDIA_LANGUAGES[0];
-    let currentItem = "A";
-    let quizAnswer = "";
-
-    const selectEl = document.getElementById("indiaLang");
-    INDIA_LANGUAGES.forEach(item => {
-      const opt = document.createElement("option");
-      opt.value = item.code;
-      opt.textContent = item.label;
-      selectEl.appendChild(opt);
-    });
-
-    function applyLanguage(code) {
-      currentLang = INDIA_LANGUAGES.find(x => x.code === code) || INDIA_LANGUAGES[0];
-      document.documentElement.lang = currentLang.code;
-      document.documentElement.dir = currentLang.dir;
-      document.title = currentLang.title;
-      document.getElementById("appTitle").textContent = currentLang.title;
-      document.getElementById("langLabel").textContent = currentLang.langLabel;
-      document.getElementById("tabAbc").textContent = currentLang.abc;
-      document.getElementById("tabHindi").textContent = currentLang.hindi;
-      document.getElementById("tabNum").textContent = currentLang.num;
-      document.getElementById("tabQuiz").textContent = currentLang.quiz;
-      document.getElementById("speakBtn").textContent = currentLang.speak;
-      document.getElementById("downloadBtn").textContent = currentLang.download;
-      localStorage.setItem("vimal_kids_lang", currentLang.code);
-      if (currentTab === "quiz") renderQuiz();
+    function getChildName() {
+      return (localStorage.getItem(CHILD_KEY) || "").trim();
     }
 
-    function switchTab(tab) {
-      currentTab = tab;
-      const grid = document.getElementById("grid");
-      const quizPanel = document.getElementById("quizPanel");
-      if (tab === "quiz") {
-        grid.style.display = "none";
-        quizPanel.style.display = "block";
-        renderQuiz();
-        return;
-      }
-      quizPanel.style.display = "none";
-      grid.style.display = "grid";
-      grid.innerHTML = "";
-      (DATA[tab] || DATA.abc).forEach(ch => {
-        const div = document.createElement("div");
-        div.className = "tile";
-        div.textContent = ch;
-        div.onclick = () => openModal(ch);
-        grid.appendChild(div);
-      });
+    function getFatherName() {
+      return (localStorage.getItem(FATHER_KEY) || "").trim() || "विमल";
     }
 
-    function openModal(ch) {
-      currentItem = ch;
-      document.getElementById("modalChar").textContent = ch;
-      document.getElementById("modalSpeakText").textContent = currentLang.title + " — " + ch;
-      document.getElementById("modalOverlay").style.display = "flex";
-      speakCurrent();
+    function playTone(type) {
+      try {
+        audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        if (type === "ok") {
+          osc.frequency.setValueAtTime(523.25, audioCtx.currentTime);
+          osc.frequency.setValueAtTime(659.25, audioCtx.currentTime + 0.12);
+        } else {
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(220, audioCtx.currentTime);
+          osc.frequency.setValueAtTime(175, audioCtx.currentTime + 0.14);
+        }
+        gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.28);
+      } catch (e) {}
     }
 
-    function closeModal() {
-      document.getElementById("modalOverlay").style.display = "none";
+    function speak(text) {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      const voices = window.speechSynthesis.getVoices();
+      const hiVoice = voices.find(v => v.lang.toLowerCase().startsWith("hi"));
+      if (hiVoice) utter.voice = hiVoice;
+      utter.lang = hiVoice ? hiVoice.lang : "hi-IN";
+      utter.rate = 0.92;
+      window.speechSynthesis.speak(utter);
     }
 
-    function speakCurrent() {
-      if ("speechSynthesis" in window) {
-        window.speechSynthesis.cancel();
-        const u = new SpeechSynthesisUtterance(currentItem);
-        u.lang = currentLang.code === "en" ? "en-IN" : "hi-IN";
-        window.speechSynthesis.speak(u);
-      }
+    function showNameGate() {
+      document.getElementById("name-gate").style.display = "block";
+      document.getElementById("quiz-screen").style.display = "none";
+      document.getElementById("child-name-input").value = getChildName();
+      document.getElementById("father-name-input").value = localStorage.getItem(FATHER_KEY) || "";
+      speak("बेटा आपका नाम क्या है, और आपके पापा का नाम क्या है?");
     }
 
-    function renderQuiz() {
-      const pool = DATA.abc;
-      quizAnswer = pool[Math.floor(Math.random() * pool.length)];
-      document.getElementById("quizHeading").textContent = currentLang.quiz;
-      document.getElementById("quizQuestion").textContent = currentLang.qPrefix + " (" + quizAnswer + ")";
-      document.getElementById("quizResult").textContent = "";
-      const optionsEl = document.getElementById("quizOptions");
-      optionsEl.innerHTML = "";
-      const choices = new Set([quizAnswer]);
-      while (choices.size < 4) choices.add(pool[Math.floor(Math.random() * pool.length)]);
-      Array.from(choices).sort(() => Math.random() - 0.5).forEach(opt => {
+    function startQuiz() {
+      const name = getChildName();
+      if (!name) return showNameGate();
+      const father = getFatherName();
+      document.getElementById("name-gate").style.display = "none";
+      document.getElementById("quiz-screen").style.display = "block";
+      document.getElementById("child-badge").textContent = `बच्चा: ${name} • पापा: ${father}`;
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      locked = false;
+      wrongCount = 0;
+      const name = getChildName() || "बेटा";
+      const father = getFatherName();
+      const q = QUESTIONS[qIndex];
+      const prompt = `${name} बेटा, छांट के बताओ इसमें ${q.target} कौन सा है?`;
+
+      document.getElementById("quiz-question").textContent = prompt;
+      document.getElementById("quiz-feedback").textContent = "";
+      const optEl = document.getElementById("quiz-options");
+      optEl.innerHTML = "";
+
+      q.options.forEach(opt => {
         const btn = document.createElement("button");
-        btn.className = "tile";
+        btn.type = "button";
+        btn.className = "opt-btn";
         btn.textContent = opt;
         btn.onclick = () => {
-          document.getElementById("quizResult").textContent = opt === quizAnswer ? "✓" : "✗ (" + quizAnswer + ")";
-          setTimeout(renderQuiz, 900);
+          if (locked) return;
+          if (opt === q.target) {
+            locked = true;
+            btn.classList.add("opt-ok");
+            const msg = `शाबाश ${name} बेटा! यह ${opt} है।`;
+            document.getElementById("quiz-feedback").textContent = msg;
+            playTone("ok");
+            speak(msg);
+            setTimeout(() => {
+              qIndex = (qIndex + 1) % QUESTIONS.length;
+              renderQuestion();
+            }, 1800);
+          } else {
+            wrongCount += 1;
+            btn.classList.add("opt-err");
+            let msg = "";
+            if (wrongCount >= 2) {
+              msg = `${name} बेटा आप गलत कर रहे हो, आपके पापा ${father} भी डांटेंगे और आपकी टीचर भी डांटेगी। ${q.target} ढूँढो।`;
+            } else {
+              msg = `${name} बेटा, आप गलत बोल रहे हो। यह ${opt} है, ${q.target} ढूँढो।`;
+            }
+            document.getElementById("quiz-feedback").textContent = msg;
+            playTone("err");
+            speak(msg);
+          }
         };
-        optionsEl.appendChild(btn);
+        optEl.appendChild(btn);
       });
+
+      speak(prompt);
     }
 
-    function downloadHTML() {
-      try {
-        const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
-        const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = "vimal_nursery_kids_app.html";
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
-      } catch (e) {
-        console.error("Download error:", e);
+    function listenForInput(inputId, stripPattern) {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) {
+        speak("इस ब्राउज़र में बोलकर लिखने की सुविधा नहीं है, कृपया टाइप करें।");
+        return;
       }
+      const rec = new SR();
+      rec.lang = "hi-IN";
+      rec.onresult = (e) => {
+        const spoken = e.results[0][0].transcript.replace(stripPattern, "").trim();
+        if (spoken) {
+          document.getElementById(inputId).value = spoken;
+        }
+      };
+      rec.start();
     }
 
-    selectEl.addEventListener("change", e => applyLanguage(e.target.value));
-    const saved = localStorage.getItem("vimal_kids_lang") || "hi";
-    selectEl.value = saved;
-    applyLanguage(saved);
-    switchTab("abc");
+    document.getElementById("voice-child-btn").onclick = () => {
+      listenForInput("child-name-input", /मेरा नाम|है|बेटा/gi);
+    };
+
+    document.getElementById("voice-father-btn").onclick = () => {
+      listenForInput("father-name-input", /मेरे पापा का नाम|पापा का नाम|है|जी/gi);
+    };
+
+    document.getElementById("save-name-btn").onclick = () => {
+      const childVal = document.getElementById("child-name-input").value.trim();
+      const fatherVal = document.getElementById("father-name-input").value.trim();
+      if (!childVal) {
+        speak("पहले अपना नाम बताओ बेटा।");
+        return;
+      }
+      localStorage.setItem(CHILD_KEY, childVal);
+      localStorage.setItem(FATHER_KEY, fatherVal || "विमल");
+      startQuiz();
+    };
+
+    document.getElementById("change-name-btn").onclick = () => {
+      localStorage.removeItem(CHILD_KEY);
+      localStorage.removeItem(FATHER_KEY);
+      showNameGate();
+    };
+
+    document.getElementById("replay-btn").onclick = () => {
+      const name = getChildName() || "बेटा";
+      const q = QUESTIONS[qIndex];
+      speak(`${name} बेटा, छांट के बताओ इसमें ${q.target} कौन सा है?`);
+    };
+
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.onvoiceschanged = () => {};
+    }
+
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("sw.js").catch(() => {});
+    }
+
+    localStorage.removeItem(CHILD_KEY);
+    localStorage.removeItem(FATHER_KEY);
+    showNameGate();
   </script>
 </body>
 </html>
