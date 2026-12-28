@@ -1,367 +1,178 @@
-<!DOCTYPE html>
-<html lang="hi">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>विमल नर्सरी ऐप</title>
-  <style>
-    :root {
-      --primary: #ff6b35;
-      --secondary: #2ec4b6;
-      --bg: #fff9f0;
-      --card: #ffffff;
-      --text: #2b2d42;
-      --accent: #ffbf69;
-    }
-    * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      text-align: center;
-      padding-bottom: 40px;
-    }
-    header {
-      background: linear-gradient(135deg, var(--primary), #ff9f1c);
-      color: #fff;
-      padding: 18px 14px;
-      border-bottom-left-radius: 24px;
-      border-bottom-right-radius: 24px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.12);
-    }
-    header h1 { margin: 0; font-size: 1.6rem; }
-    header p { margin: 6px 0 0; font-size: 0.95rem; opacity: 0.95; }
-
-    .container { max-width: 680px; margin: 16px auto; padding: 0 14px; }
-    .card {
-      background: var(--card);
-      border-radius: 20px;
-      padding: 18px;
-      margin-bottom: 16px;
-      box-shadow: 0 6px 16px rgba(0,0,0,0.06);
-    }
-    .input-row {
-      display: flex;
-      gap: 8px;
-      margin: 10px 0;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
-    input, select {
-      padding: 10px 12px;
-      border: 2px solid #e0e0e0;
-      border-radius: 12px;
-      font-size: 1rem;
-      outline: none;
-    }
-    input:focus, select:focus { border-color: var(--secondary); }
-
-    button {
-      background: var(--secondary);
-      color: #fff;
-      border: none;
-      padding: 10px 16px;
-      border-radius: 12px;
-      font-size: 1rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    button:active { transform: scale(0.96); }
-    .btn-orange { background: var(--primary); }
-    .btn-yellow { background: #f4a261; }
-
-    .tabs {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-    .tab-btn {
-      padding: 14px 10px;
-      font-size: 1.05rem;
-      border-radius: 16px;
-      background: #fff;
-      color: var(--text);
-      border: 2px solid var(--accent);
-    }
-    .tab-btn.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
-
-    .big-display {
-      font-size: 4rem;
-      font-weight: 800;
-      color: var(--primary);
-      margin: 14px 0;
-    }
-    .sub-display {
-      font-size: 1.3rem;
-      color: var(--secondary);
-      font-weight: 700;
-      margin-bottom: 14px;
-    }
-
-    .quiz-options {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: 14px;
-    }
-    .feedback {
-      margin-top: 12px;
-      font-size: 1.15rem;
-      font-weight: 700;
-      min-height: 28px;
-    }
-    .hidden { display: none; }
-    footer {
-      margin-top: 20px;
-      font-size: 0.9rem;
-      color: #555;
-    }
-    footer a {
-      color: var(--primary);
-      text-decoration: none;
-      font-weight: 600;
-    }
-  </style>
-</head>
-<body>
-
-  <header>
-    <h1>🌟 विमल नर्सरी ऐप 🌟</h1>
-    <p id="welcomeText">बच्चों के लिए खेल-खेल में पढ़ाई</p>
-  </header>
-
-  <div class="container">
-    <!-- लॉगिन गेट -->
-    <div id="setupScreen" class="card">
-      <h2>👋 नमस्ते! अपना नाम लिखें</h2>
-      <div class="input-row">
-        <input type="text" id="childName" placeholder="बच्चे का नाम" />
-      </div>
-      <div class="input-row">
-        <input type="text" id="fatherName" placeholder="पापा का नाम" />
-      </div>
-      <div class="input-row">
-        <select id="voiceStyle">
-          <option value="teacher" selected>👩‍🏫 अध्यापक की आवाज़</option>
-          <option value="child">🧒 बच्चे की आवाज़</option>
-        </select>
-      </div>
-      <br />
-      <button class="btn-orange" onclick="enterApp()">▶ शुरू करें</button>
+<div id="kids-quiz" style="max-width:480px;margin:16px auto;font-family:sans-serif;text-align:center;padding:16px;border:1px solid #e5e7eb;border-radius:16px;background:#fafafa;">
+  <!-- 1. लॉग-इन / नाम पूछने का बॉक्स -->
+  <div id="name-gate">
+    <h3 style="margin:0 0 8px;">बेटा आपका नाम क्या है?</h3>
+    <p style="margin:0 0 12px;color:#4b5563;font-size:14px;">अपना नाम लिखें या बोलें, आगे ऐप आपको उसी नाम से बुलाएगा।</p>
+    <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+      <input id="child-name-input" type="text" placeholder="जैसे: तबिश" style="padding:10px 12px;font-size:16px;border:1px solid #9ca3af;border-radius:10px;width:190px;" />
+      <button id="voice-name-btn" type="button" style="padding:10px 12px;border-radius:10px;border:1px solid #2563eb;background:#eff6ff;color:#1d4ed8;cursor:pointer;">🎤 बोलें</button>
+      <button id="save-name-btn" type="button" style="padding:10px 16px;border-radius:10px;border:none;background:#16a34a;color:#fff;font-weight:600;cursor:pointer;">आगे बढ़ें</button>
     </div>
-
-    <!-- मुख्य ऐप (4 टैब) -->
-    <div id="mainApp" class="card hidden">
-      <h2 id="greetingHeader">स्वागत है!</h2>
-      <div class="input-row" style="margin-bottom: 14px;">
-        <button class="btn-orange" onclick="speakGreeting()">🔊 स्वागत आवाज़</button>
-        <button class="btn-yellow" onclick="logoutToLogin()">✏️ नाम बदलें</button>
-      </div>
-
-      <div class="tabs">
-        <button class="tab-btn active" id="tab-abcd" onclick="switchTab('abcd')">🔤 ABCD</button>
-        <button class="tab-btn" id="tab-counting" onclick="switchTab('counting')">🔢 1-9 गिनती</button>
-        <button class="tab-btn" id="tab-varnamala" onclick="switchTab('varnamala')">अ अ-ज्ञानी</button>
-        <button class="tab-btn" id="tab-quiz" onclick="switchTab('quiz')">🎯 क्विज़</button>
-      </div>
-
-      <div id="learnArea">
-        <div id="learnContent"></div>
-        <div class="input-row" style="margin-top: 16px;">
-          <button onclick="prevItem()">⬅ पिछला</button>
-          <button class="btn-orange" onclick="speakCurrent()">🔊 सुनो</button>
-          <button onclick="nextItem()">अगला ➡</button>
-        </div>
-      </div>
-
-      <div id="quizArea" class="hidden">
-        <h3 id="quizQuestion">सवाल...</h3>
-        <div id="quizOptions" class="quiz-options"></div>
-        <div id="quizFeedback" class="feedback"></div>
-        <br />
-        <button class="btn-orange" onclick="nextQuizQuestion()">🔄 अगला सवाल</button>
-      </div>
-    </div>
-
-    <footer>
-      <p>संपर्क (Vimal Kumar): <a href="tel:6377593850">6377593850</a></p>
-      <p><a href="privacy-policy.html" target="_blank" rel="noopener">प्राइवेसी पॉलिसी (Privacy Policy)</a></p>
-    </footer>
   </div>
 
-  <script>
-    let child = localStorage.getItem('vimal_child_name') || '';
-    let father = localStorage.getItem('vimal_father_name') || '';
-    let currentTab = 'abcd';
-    let currentIndex = 0;
+  <!-- 2. क्विज़ स्क्रीन -->
+  <div id="quiz-screen" style="display:none;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <span id="child-badge" style="font-weight:700;color:#1f2937;"></span>
+      <button id="change-name-btn" type="button" style="padding:4px 10px;font-size:12px;border-radius:8px;border:1px solid #d1d5db;background:#fff;cursor:pointer;">नाम बदलें</button>
+    </div>
+    <p id="quiz-question" style="font-size:21px;font-weight:700;margin:8px 0;"></p>
+    <button id="replay-btn" type="button" style="padding:8px 14px;margin-bottom:12px;border-radius:10px;border:1px solid #cbd5e1;background:#fff;cursor:pointer;">🔊 फिर से सुनें</button>
+    <div id="quiz-options" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;"></div>
+    <p id="quiz-feedback" style="font-size:18px;font-weight:600;margin-top:14px;min-height:32px;"></p>
+  </div>
+</div>
 
-    if (child) document.getElementById('childName').value = child;
-    if (father) document.getElementById('fatherName').value = father;
+<script>
+const STORAGE_KEY = "vimal_kids_child_name";
+const QUESTIONS = [
+  { target: "4", kind: "अंक", options: ["7", "4", "2", "9"] },
+  { target: "Z", kind: "अक्षर", options: ["N", "M", "Z", "W"] },
+  { target: "6", kind: "अंक", options: ["9", "3", "6", "1"] }
+];
 
-    const data = {
-      abcd: [
-        { main: 'A', sub: 'A for Apple 🍎' },
-        { main: 'B', sub: 'B for Ball ⚽' },
-        { main: 'C', sub: 'C for Cat 🐱' },
-        { main: 'D', sub: 'D for Dog 🐶' },
-        { main: 'E', sub: 'E for Elephant 🐘' },
-        { main: 'F', sub: 'F for Fish 🐟' }
-      ],
-      counting: [
-        { main: '1', sub: 'एक (One) ⭐' },
-        { main: '2', sub: 'दो (Two) ⭐⭐' },
-        { main: '3', sub: 'तीन (Three) ⭐⭐⭐' },
-        { main: '4', sub: 'चार (Four) ⭐⭐⭐⭐' },
-        { main: '5', sub: 'पाँच (Five) ⭐⭐⭐⭐⭐' },
-        { main: '6', sub: 'छह (Six) ⭐⭐⭐⭐⭐⭐' },
-        { main: '7', sub: 'सात (Seven) ⭐⭐⭐⭐⭐⭐⭐' },
-        { main: '8', sub: 'आठ (Eight) ⭐⭐⭐⭐⭐⭐⭐⭐' },
-        { main: '9', sub: 'नौ (Nine) ⭐⭐⭐⭐⭐⭐⭐⭐⭐' }
-      ],
-      varnamala: [
-        { main: 'अ', sub: 'अ से अनार' },
-        { main: 'आ', sub: 'आ से आम 🥭' },
-        { main: 'इ', sub: 'इ से इमली' },
-        { main: 'ई', sub: 'ई से ईख' },
-        { main: 'क', sub: 'क से कबूतर 🕊️' },
-        { main: 'ख', sub: 'ख से खरगोश 🐇' },
-        { main: 'ग', sub: 'ग से गमला 🪴' },
-        { main: 'ज्ञ', sub: 'ज्ञ से ज्ञानी 📚' }
-      ]
+let qIndex = 0;
+let audioCtx = null;
+
+function getChildName() {
+  return (localStorage.getItem(STORAGE_KEY) || "").trim();
+}
+
+function playTone(type) {
+  try {
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    if (type === "ok") {
+      osc.frequency.setValueAtTime(523.25, audioCtx.currentTime);
+      osc.frequency.setValueAtTime(659.25, audioCtx.currentTime + 0.12);
+    } else {
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(220, audioCtx.currentTime);
+      osc.frequency.setValueAtTime(175, audioCtx.currentTime + 0.14);
+    }
+    gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+    osc.start();
+    osc.stop(audioCtx.currentTime + 0.28);
+  } catch (e) {}
+}
+
+function speak(text) {
+  if (!("speechSynthesis" in window)) return;
+  window.speechSynthesis.cancel();
+  const utter = new SpeechSynthesisUtterance(text);
+  const voices = window.speechSynthesis.getVoices();
+  const hiVoice = voices.find(v => v.lang.toLowerCase().startsWith("hi"));
+  if (hiVoice) utter.voice = hiVoice;
+  utter.lang = hiVoice ? hiVoice.lang : "hi-IN";
+  utter.rate = 0.92;
+  window.speechSynthesis.speak(utter);
+}
+
+function showNameGate() {
+  document.getElementById("name-gate").style.display = "block";
+  document.getElementById("quiz-screen").style.display = "none";
+  const existing = getChildName();
+  if (existing) document.getElementById("child-name-input").value = existing;
+  speak("बेटा आपका नाम क्या है?");
+}
+
+function startQuiz() {
+  const name = getChildName();
+  if (!name) return showNameGate();
+  document.getElementById("name-gate").style.display = "none";
+  document.getElementById("quiz-screen").style.display = "block";
+  document.getElementById("child-badge").textContent = `बच्चा: ${name}`;
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const name = getChildName() || "बेटा";
+  const q = QUESTIONS[qIndex];
+  const prompt = `${name} बेटा, छांट के बताओ इसमें ${q.target} कौन सा है?`;
+
+  document.getElementById("quiz-question").textContent = prompt;
+  document.getElementById("quiz-feedback").textContent = "";
+  const optEl = document.getElementById("quiz-options");
+  optEl.innerHTML = "";
+
+  q.options.forEach(opt => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.textContent = opt;
+    btn.style.cssText = "font-size:32px;padding:18px;border-radius:12px;border:2px solid #cbd5e1;background:#fff;cursor:pointer;";
+    btn.onclick = () => {
+      if (opt === q.target) {
+        btn.style.borderColor = "#16a34a";
+        btn.style.background = "#dcfce7";
+        const msg = `शाबाश ${name} बेटा! यह ${opt} है।`;
+        document.getElementById("quiz-feedback").textContent = msg;
+        playTone("ok");
+        speak(msg);
+        setTimeout(() => {
+          qIndex = (qIndex + 1) % QUESTIONS.length;
+          renderQuestion();
+        }, 1700);
+      } else {
+        btn.style.borderColor = "#dc2626";
+        btn.style.background = "#fee2e2";
+        const msg = `${name} बेटा, आप गलत बोल रहे हो। यह ${opt} है, ${q.target} ढूँढो।`;
+        document.getElementById("quiz-feedback").textContent = msg;
+        playTone("err");
+        speak(msg);
+      }
     };
+    optEl.appendChild(btn);
+  });
 
-    function speakText(text) {
-      if (!('speechSynthesis' in window)) return;
-      window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance(text);
-      utter.lang = 'hi-IN';
-      const style = document.getElementById('voiceStyle').value;
-      if (style === 'child') {
-        utter.pitch = 1.45;
-        utter.rate = 0.95;
-      } else {
-        utter.pitch = 1.0;
-        utter.rate = 0.9;
-      }
-      window.speechSynthesis.speak(utter);
+  speak(prompt);
+}
+
+document.getElementById("save-name-btn").onclick = () => {
+  const val = document.getElementById("child-name-input").value.trim();
+  if (!val) {
+    speak("पहले अपना नाम बताओ बेटा।");
+    return;
+  }
+  localStorage.setItem(STORAGE_KEY, val);
+  startQuiz();
+};
+
+document.getElementById("change-name-btn").onclick = () => {
+  localStorage.removeItem(STORAGE_KEY);
+  showNameGate();
+};
+
+document.getElementById("replay-btn").onclick = () => {
+  renderQuestion();
+};
+
+document.getElementById("voice-name-btn").onclick = () => {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) {
+    speak("इस ब्राउज़र में बोलकर नाम लिखने की सुविधा नहीं है, कृपया नाम टाइप करें।");
+    return;
+  }
+  const rec = new SR();
+  rec.lang = "hi-IN";
+  rec.onresult = (e) => {
+    const spoken = e.results[0][0].transcript.replace(/मेरा नाम|है|बेटा/gi, "").trim();
+    if (spoken) {
+      document.getElementById("child-name-input").value = spoken;
+      localStorage.setItem(STORAGE_KEY, spoken);
+      startQuiz();
     }
+  };
+  rec.start();
+};
 
-    function speakGreeting() {
-      const name = child || 'बेटा';
-      speakText(`नमस्ते ${name} बेटा, विमल नर्सरी ऐप पर आपका स्वागत है।`);
-    }
+if ("speechSynthesis" in window) {
+  window.speechSynthesis.onvoiceschanged = () => {};
+}
 
-    function enterApp() {
-      child = document.getElementById('childName').value.trim() || 'ताबिश';
-      father = document.getElementById('fatherName').value.trim();
-      localStorage.setItem('vimal_child_name', child);
-      localStorage.setItem('vimal_father_name', father);
-
-      document.getElementById('setupScreen').classList.add('hidden');
-      document.getElementById('mainApp').classList.remove('hidden');
-
-      document.getElementById('greetingHeader').textContent = father
-        ? `नमस्ते ${child} बेटा! (${father} जी के प्यारे बच्चे)`
-        : `नमस्ते ${child} बेटा! विमल नर्सरी ऐप पर स्वागत है`;
-      document.getElementById('welcomeText').textContent = `पढ़ाई कर रहे हैं: ${child}`;
-
-      speakGreeting();
-      switchTab('abcd');
-    }
-
-    function logoutToLogin() {
-      document.getElementById('mainApp').classList.add('hidden');
-      document.getElementById('setupScreen').classList.remove('hidden');
-    }
-
-    function switchTab(tab) {
-      currentTab = tab;
-      currentIndex = 0;
-      ['abcd', 'counting', 'varnamala', 'quiz'].forEach(t => {
-        document.getElementById('tab-' + t).classList.toggle('active', t === tab);
-      });
-
-      if (tab === 'quiz') {
-        document.getElementById('learnArea').classList.add('hidden');
-        document.getElementById('quizArea').classList.remove('hidden');
-        nextQuizQuestion();
-      } else {
-        document.getElementById('quizArea').classList.add('hidden');
-        document.getElementById('learnArea').classList.remove('hidden');
-        renderLearnItem();
-      }
-    }
-
-    function renderLearnItem() {
-      const item = data[currentTab][currentIndex];
-      document.getElementById('learnContent').innerHTML =
-        `<div class="big-display">${item.main}</div><div class="sub-display">${item.sub}</div>`;
-    }
-
-    function nextItem() {
-      const arr = data[currentTab];
-      currentIndex = (currentIndex + 1) % arr.length;
-      renderLearnItem();
-      speakCurrent();
-    }
-
-    function prevItem() {
-      const arr = data[currentTab];
-      currentIndex = (currentIndex - 1 + arr.length) % arr.length;
-      renderLearnItem();
-      speakCurrent();
-    }
-
-    function speakCurrent() {
-      const item = data[currentTab][currentIndex];
-      const name = child || 'ताबिश';
-      const line = currentTab === 'counting'
-        ? `हाँ ${name} बेटा, यह ${item.sub}`
-        : item.sub;
-      speakText(line);
-    }
-
-    function nextQuizQuestion() {
-      const pool = [...data.abcd, ...data.counting, ...data.varnamala];
-      const target = pool[Math.floor(Math.random() * pool.length)];
-      const qText = `"${target.sub}" कौन सा है?`;
-      document.getElementById('quizQuestion').textContent = qText;
-      document.getElementById('quizFeedback').textContent = '';
-      speakText(qText);
-
-      const options = [target];
-      while (options.length < 4) {
-        const rand = pool[Math.floor(Math.random() * pool.length)];
-        if (!options.includes(rand)) options.push(rand);
-      }
-      options.sort(() => Math.random() - 0.5);
-
-      const box = document.getElementById('quizOptions');
-      box.innerHTML = '';
-      options.forEach(opt => {
-        const btn = document.createElement('button');
-        btn.textContent = opt.main;
-        btn.onclick = () => {
-          const fb = document.getElementById('quizFeedback');
-          const name = child || 'ताबिश';
-          if (opt.main === target.main) {
-            fb.style.color = '#2a9d8f';
-            fb.textContent = `शाबाश ${name} बेटा! बिल्कुल सही जवाब! 🎉`;
-            speakText(`शाबाश ${name} बेटा, बिल्कुल सही जवाब!`);
-          } else {
-            fb.style.color = '#e76f51';
-            fb.textContent = `कोई बात नहीं ${name} बेटा, आप बहुत अच्छा कर रहे हो! एक बार फिर से कोशिश करो। 😊`;
-            speakText(`कोई बात नहीं ${name} बेटा, आप बहुत अच्छा कर रहे हो, एक बार फिर से कोशिश करो।`);
-          }
-        };
-        box.appendChild(btn);
-      });
-    }
-  </script>
-</body>
-</html>
+// हर बार ऐप खुलने/लॉग-इन पर नाम पूछेगा; सेव करने के बाद आगे के सभी सवाल उसी नाम से चलेंगे
+localStorage.removeItem(STORAGE_KEY);
+showNameGate();
+</script>
