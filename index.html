@@ -757,6 +757,33 @@
     document.getElementById("trace-speak-btn").addEventListener("click", () => {
       speakText(`${getChildName()} बेटा, यह ${TRACE_SETS[traceMode][traceIndex]} है।`);
     });
+    const AUDIO_FILES = {
+  welcome: "voice.mp3",
+  voice1: "voice1.mp3",
+  voice2: "voice2.mp3"
+};
+let currentKidsAudio = null;
+
+function playKidsAudio(key = "welcome", fallbackText = "", isOk = true) {
+  const fileName = AUDIO_FILES[key] || AUDIO_FILES.welcome;
+  if (currentKidsAudio) {
+    currentKidsAudio.pause();
+    currentKidsAudio.currentTime = 0;
+  
+
+  const audio = new Audio(fileName);
+  currentKidsAudio = audio;
+  if (typeof setStatus === "function") {
+    setStatus("MP3 चल रही है: " + fileName);
+  }
+
+  audio.play().catch(() => {
+    if (typeof speakText === "function") {
+      speakText(fallbackText, isOk);
+    }
+  });
+}
+
   </script>
 </body>
 </html>
