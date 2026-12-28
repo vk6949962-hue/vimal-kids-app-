@@ -471,7 +471,7 @@
 
     function renderQuestion() {
       locked = false; wrongCount = 0;
-      const name = getChildName() || "बेटा", father = getFatherName(), q = QUESTIONS[qIndex];
+      const name = getChildName() || "बेटा", q = QUESTIONS[qIndex];
       const prompt = `${name} बेटा, छांट के बताओ इसमें ${q.speakTarget} कौन सा है?`;
       document.getElementById("quiz-question").textContent = prompt;
       document.getElementById("quiz-feedback").textContent = "";
@@ -491,9 +491,7 @@
             setTimeout(() => { qIndex = (qIndex + 1) % QUESTIONS.length; renderQuestion(); }, 1800);
           } else {
             wrongCount += 1; btn.classList.add("opt-err");
-            const msg = wrongCount >= 2
-              ? `${name} बेटा आप गलत कर रहे हो, आपके पापा ${father} भी डांटेंगे और आपकी टीचर भी डांटेगी। ${q.speakTarget} ढूँढो।`
-              : `${name} बेटा, आप गलत बोल रहे हो। यह ${spokenOpt} है, ${q.speakTarget} ढूँढो।`;
+            const msg = `${name} बेटा, आप गलत बोल रहे हो, आप और भी अच्छा कर सकते हो, आप पहचान सकते हो, आप में काबिलियत है! ${q.speakTarget} ढूँढो।`;
             document.getElementById("quiz-feedback").textContent = msg;
             playTone("err"); speak(msg);
           }
@@ -503,7 +501,6 @@
       speak(prompt);
     }
 
-    // ट्रेसिंग (1–9, ABCD, स्वर, व्यंजन)
     const canvas = document.getElementById("trace-canvas");
     const ctx = canvas.getContext("2d");
 
