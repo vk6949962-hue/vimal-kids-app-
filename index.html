@@ -6,6 +6,25 @@
   <title>विमल नर्सरी कैंट्स ऐप</title>
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#16a34a" />
+
+  <!-- Google Tag Manager (GTM-MQRVH8GX) -->
+  <script>
+    (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-MQRVH8GX');
+  </script>
+
+  <!-- Google Analytics 4 (G-4GSEPXQCE2) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-4GSEPXQCE2"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-4GSEPXQCE2');
+  </script>
+
   <style>
     * { box-sizing: border-box; }
     body {
@@ -29,7 +48,7 @@
     main {
       flex: 1;
       width: 100%;
-      max-width: 660px;
+      max-width: 720px;
       margin: 18px auto;
       padding: 0 12px;
     }
@@ -39,33 +58,51 @@
       padding: 18px;
       box-shadow: 0 6px 22px rgba(0,0,0,0.07);
     }
+    .top-info-split {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 600px) { .top-info-split { grid-template-columns: 1fr; } }
     .info-box {
       background: #f0fdf4;
       border: 1px solid #86efac;
       border-radius: 14px;
       padding: 12px 14px;
-      margin-bottom: 14px;
       font-size: 13px;
       line-height: 1.5;
       color: #14532d;
       text-align: left;
     }
-    .info-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+    .help-center {
+      background: #ecfeff;
+      border: 1px solid #67e8f9;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: #164e63;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
     .wa-link {
       display: inline-block;
       background: #16a34a;
       color: #fff;
       text-decoration: none;
-      padding: 7px 12px;
+      padding: 8px 12px;
       border-radius: 10px;
       font-size: 12px;
       font-weight: 700;
+      text-align: center;
     }
     .field-group { display: flex; flex-direction: column; gap: 12px; margin-top: 14px; }
     .field-label { font-size: 14px; font-weight: 700; color: #374151; margin-bottom: 4px; display: block; }
-    .input-row { display: flex; gap: 8px; }
     input[type="text"] {
-      flex: 1;
+      width: 100%;
       padding: 12px 14px;
       font-size: 17px;
       border: 2px solid #cbd5e1;
@@ -82,26 +119,8 @@
       cursor: pointer;
     }
     .btn-primary { background: #16a34a; color: #fff; width: 100%; margin-top: 14px; padding: 13px; font-size: 16px; }
-    .btn-voice { background: #eff6ff; color: #1d4ed8; border: 1px solid #93c5fd; }
     .btn-soft { background: #f3f4f6; color: #1f2937; padding: 8px 12px; font-size: 13px; }
     .voice-panel-title { font-size: 13px; font-weight: 800; color: #374151; text-align: center; margin-bottom: 8px; }
-    .phone-voice-bar {
-      display: flex;
-      gap: 8px;
-      justify-content: center;
-      flex-wrap: wrap;
-      margin-bottom: 10px;
-    }
-    select#phone-voice-select {
-      flex: 1;
-      min-width: 220px;
-      padding: 8px 10px;
-      border-radius: 10px;
-      border: 1px solid #cbd5e1;
-      font-size: 13px;
-      background: #fff;
-      color: #111827;
-    }
     .voice-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; margin-bottom: 14px; }
     .voice-pill {
       background: #f3f4f6;
@@ -146,6 +165,15 @@
     .tile .big { font-size: 38px; font-weight: 900; line-height: 1.05; }
     .tile .sub { font-size: 15px; font-weight: 800; color: #1f2937; margin-top: 6px; }
     .quiz-box, .trace-box { text-align: center; }
+    .quiz-cat-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    @media (min-width: 520px) { .quiz-cat-row { grid-template-columns: repeat(4, 1fr); } }
+    .quiz-cat-btn { background: #f3f4f6; color: #1f2937; padding: 8px 6px; font-size: 12px; border-radius: 10px; }
+    .quiz-cat-btn.active { background: #0d9488; color: #fff; }
     .question { font-size: 22px; font-weight: 800; margin: 10px 0; line-height: 1.4; }
     .options { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
     .opt-btn { background: #fff; border: 2px solid #cbd5e1; color: #111827; font-size: 30px; padding: 18px 10px; border-radius: 14px; }
@@ -211,6 +239,10 @@
   </style>
 </head>
 <body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MQRVH8GX"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
   <header>
     <h1>विमल नर्सरी कैंट्स ऐप</h1>
     <p>रंगीन चित्र • ट्रेसिंग (1–9, ABCD, अ–ज्ञ) • Vimal (6377593850)</p>
@@ -218,13 +250,7 @@
 
   <main>
     <div class="card">
-      <div class="voice-panel-title">फ़ोन की आवाज़ें + 10 आवाज़ फंक्शन</div>
-      <div class="phone-voice-bar">
-        <select id="phone-voice-select" aria-label="फ़ोन की आवाज़ चुनें">
-          <option value="">ऑटो (10 फंक्शन के हिसाब से)</option>
-        </select>
-        <button id="refresh-voices-btn" type="button" class="btn-soft">🔄 आवाज़ें रीफ़्रेश</button>
-      </div>
+      <div class="voice-panel-title">10 आवाज़ फंक्शन (टैप करके चुनें)</div>
       <div class="voice-grid">
         <button type="button" class="voice-pill active" data-fn="sweetTeacher">1. 👩‍🏫 मीठी टीचर</button>
         <button type="button" class="voice-pill" data-fn="playfulKid">2. 🧒 नटखट बच्चा</button>
@@ -238,32 +264,31 @@
         <button type="button" class="voice-pill" data-fn="calmGuide">10. 🌿 शांत मार्गदर्शक</button>
       </div>
 
-      <div class="info-box">
-        <strong>निर्माता:</strong> यह ऐप <strong>विमल</strong> द्वारा बनाया गया है। संपर्क / WhatsApp नंबर: <strong>6377593850</strong>।
-        यदि ऐप में कोई कमी लगे तो इस WhatsApp नंबर पर टेक्स्ट करके लिख दें कि इस ऐप में यह कमी है, ताकि उसे सुधारा जाए।
-        <div class="info-actions">
-          <a class="wa-link" href="https://wa.me/916377593850?text=%E0%A4%87%E0%A4%B8%20%E0%A4%8F%E0%A4%AA%20%E0%A4%AE%E0%A5%87%E0%A4%82%20%E0%A4%AF%E0%A4%B9%20%E0%A4%95%E0%A4%AE%E0%A5%80%20%E0%A4%B9%E0%A5%88%3A%20" target="_blank" rel="noopener">WhatsApp पर कमी लिखें</a>
-          <button id="speak-info-btn" type="button" class="btn-soft">🔊 जानकारी सुनें</button>
+      <div class="top-info-split">
+        <div class="info-box">
+          <strong>निर्माता:</strong> यह ऐप <strong>विमल</strong> द्वारा बनाया गया है।<br />
+          10 आवाज़ प्रीसेट + कस्टम <code>audio/</code> MP3 बैकअप सक्रिय। यदि कमी लगे तो दाईं ओर हेल्प सेंटर से लिखें।
         </div>
+        <aside class="help-center" aria-label="हेल्प सेंटर">
+          <div>
+            <strong>हेल्प सेंटर</strong><br />
+            WhatsApp: <strong>6377593850</strong>
+          </div>
+          <a class="wa-link" href="https://wa.me/916377593850?text=%E0%A4%87%E0%A4%B8%20%E0%A4%8F%E0%A4%AA%20%E0%A4%AE%E0%A5%87%E0%A4%82%20%E0%A4%AF%E0%A4%B9%20%E0%A4%95%E0%A4%AE%E0%A5%80%20%E0%A4%B9%E0%A5%88%3A%20" target="_blank" rel="noopener">WhatsApp पर कमी लिखें</a>
+        </aside>
       </div>
 
       <div id="name-gate">
         <h2 style="margin:0 0 6px;text-align:center;">बेटा आपका नाम क्या है?</h2>
-        <p style="margin:0;color:#4b5563;font-size:14px;text-align:center;">अपना नाम और पापा का नाम लिखें या बोलें।</p>
+        <p style="margin:0;color:#4b5563;font-size:14px;text-align:center;">अपना नाम और पापा का नाम लिखें।</p>
         <div class="field-group">
           <div>
             <label class="field-label" for="child-name-input">बच्चे का नाम</label>
-            <div class="input-row">
-              <input id="child-name-input" type="text" placeholder="जैसे: तविष" />
-              <button id="voice-child-btn" type="button" class="btn-voice">🎤</button>
-            </div>
+            <input id="child-name-input" type="text" placeholder="जैसे: तविष" />
           </div>
           <div>
             <label class="field-label" for="father-name-input">पापा का नाम</label>
-            <div class="input-row">
-              <input id="father-name-input" type="text" placeholder="जैसे: विमल" />
-              <button id="voice-father-btn" type="button" class="btn-voice">🎤</button>
-            </div>
+            <input id="father-name-input" type="text" placeholder="जैसे: विमल" />
           </div>
         </div>
         <button id="save-name-btn" type="button" class="btn-primary">सीखना शुरू करें</button>
@@ -294,6 +319,12 @@
         </div>
 
         <div id="section-quiz" class="quiz-box" style="display:none;">
+          <div class="quiz-cat-row">
+            <button type="button" class="quiz-cat-btn active" data-qcat="numbers">1–9 गिनती क्विज़</button>
+            <button type="button" class="quiz-cat-btn" data-qcat="abcd">ABCD क्विज़</button>
+            <button type="button" class="quiz-cat-btn" data-qcat="varnamala">अ–ज्ञ क्विज़</button>
+            <button type="button" class="quiz-cat-btn" data-qcat="colors">रंग क्विज़</button>
+          </div>
           <div id="quiz-question" class="question"></div>
           <button id="replay-btn" type="button" class="btn-soft">🔊 सवाल फिर से सुनें</button>
           <div id="quiz-options" class="options"></div>
@@ -324,7 +355,7 @@
   </main>
 
   <footer>
-    यह ऐप विमल द्वारा बनाया गया है • WhatsApp: 6377593850 •
+    यह ऐप विमल द्वारा बनाया गया है • WhatsApp हेल्प सेंटर: 6377593850 •
     <a href="https://vk6949962-hue.github.io/vimal-kids-app-/privacy-policy.html" target="_blank" rel="noopener">Privacy Policy</a>
   </footer>
 
@@ -332,8 +363,6 @@
     const CHILD_KEY = "vimal_kids_child_name";
     const FATHER_KEY = "vimal_kids_father_name";
     const VOICE_KEY = "vimal_kids_voice_fn";
-    const PHONE_VOICE_KEY = "vimal_kids_phone_voice";
-    const CREATOR_MESSAGE = "यह ऐप विमल द्वारा बनाया गया है, उनका कांटेक्ट नंबर 6 3 7 7 5 9 3 8 5 0 है। अगर ऐप में कोई कमी लगे तो इस WhatsApp नंबर पर टेक्स्ट करके लिख दें कि इस ऐप में यह कमी है, ताकि उसे सुधारा जाए।";
 
     const AUDIO_MAP = {
       creator: "audio/creator.mp3",
@@ -372,14 +401,33 @@
       ["श","शलगम","apple"],["ष","षट्कोण","star"],["स","सपेरा","snake"],["ह","हल","plow"],
       ["क्ष","क्षत्रिय","shield"],["त्र","त्रिशूल","crown"],["ज्ञ","ज्ञानी","book"]
     ];
-    const QUESTIONS = [
-      { target: "4", speakTarget: "4", options: ["7", "4", "2", "9"] },
-      { target: "Z", speakTarget: "Z", options: ["N", "M", "Z", "W"] },
-      { target: "6", speakTarget: "6", options: ["9", "3", "6", "1"] },
-      { target: "R", speakTarget: "R", options: ["B", "R", "D", "P"] },
-      { target: "ज्ञ", speakTarget: "ज्ञ", options: ["क्ष", "त्र", "ज्ञ", "ग"] },
-      { target: "🔴 लाल", speakTarget: "लाल रंग", options: ["🟢 हरा", "🔴 लाल", "🔵 नीला", "🟡 पीला"] }
-    ];
+
+    const QUIZ_BANK = {
+      numbers: [
+        { target: "4", speakTarget: "4", options: ["7", "4", "2", "9"] },
+        { target: "6", speakTarget: "6", options: ["9", "3", "6", "1"] },
+        { target: "2", speakTarget: "2", options: ["5", "2", "8", "4"] },
+        { target: "9", speakTarget: "9", options: ["1", "7", "9", "3"] }
+      ],
+      abcd: [
+        { target: "A", speakTarget: "A", options: ["E", "A", "H", "M"] },
+        { target: "B", speakTarget: "B", options: ["D", "P", "B", "R"] },
+        { target: "R", speakTarget: "R", options: ["B", "R", "D", "P"] },
+        { target: "Z", speakTarget: "Z", options: ["N", "M", "Z", "W"] }
+      ],
+      varnamala: [
+        { target: "अ", speakTarget: "अ", options: ["आ", "अ", "इ", "उ"] },
+        { target: "क", speakTarget: "क", options: ["ख", "ग", "क", "घ"] },
+        { target: "म", speakTarget: "म", options: ["न", "भ", "म", "य"] },
+        { target: "ज्ञ", speakTarget: "ज्ञ", options: ["क्ष", "त्र", "ज्ञ", "ग"] }
+      ],
+      colors: [
+        { target: "🔴 लाल", speakTarget: "लाल रंग", options: ["🟢 हरा", "🔴 लाल", "🔵 नीला", "🟡 पीला"] },
+        { target: "🟢 हरा", speakTarget: "हरा रंग", options: ["🟡 पीला", "🔵 नीला", "🟢 हरा", "🔴 लाल"] },
+        { target: "🔵 नीला", speakTarget: "नीला रंग", options: ["🔴 लाल", "🟡 पीला", "🟢 हरा", "🔵 नीला"] },
+        { target: "🟡 पीला", speakTarget: "पीला रंग", options: ["🔵 नीला", "🟡 पीला", "🔴 लाल", "🟢 हरा"] }
+      ]
+    };
 
     const TRACE_SETS = {
       numbers: NUMBERS.map(x => x[0]),
@@ -388,7 +436,8 @@
       vyanjan: VYANJAN.map(x => x[0])
     };
 
-    let qIndex = 0, wrongCount = 0, locked = false, audioCtx = null, currentAudio = null;
+    let quizCategory = "numbers", qIndex = 0, wrongCount = 0, locked = false;
+    let audioCtx = null, currentAudio = null;
     let traceMode = "numbers", traceIndex = 0, drawing = false;
 
     function svgIcon(kind, color) {
@@ -417,46 +466,18 @@
       return `<svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true">${body}</svg>`;
     }
 
-    function getVoicesList() { return ("speechSynthesis" in window) ? (window.speechSynthesis.getVoices() || []) : []; }
-
-    function loadPhoneVoices() {
-      const sel = document.getElementById("phone-voice-select");
-      if (!sel) return;
-      const voices = getVoicesList();
-      const saved = localStorage.getItem(PHONE_VOICE_KEY) || "";
-      sel.innerHTML = `<option value="">ऑटो (10 फंक्शन के हिसाब से)</option>`;
-      voices.forEach((v) => {
-        const opt = document.createElement("option");
-        opt.value = v.voiceURI || v.name;
-        opt.textContent = `${v.name} (${v.lang})`;
-        if (saved && (v.voiceURI === saved || v.name === saved)) opt.selected = true;
-        sel.appendChild(opt);
-      });
-    }
-
-    function getSelectedPhoneVoice() {
-      const sel = document.getElementById("phone-voice-select");
-      const chosen = sel ? sel.value : localStorage.getItem(PHONE_VOICE_KEY);
-      if (!chosen) return null;
-      const voices = getVoicesList();
-      return voices.find((v) => (v.voiceURI || v.name) === chosen || v.name === chosen) || null;
-    }
-
-    function pickVoice(preferMale) {
-      const voices = getVoicesList();
-      const hi = voices.filter(v => (v.lang || "").toLowerCase().startsWith("hi"));
-      const pool = hi.length ? hi : voices;
-      if (!pool.length) return null;
-      return preferMale
-        ? (pool.find(v => /male|ravi|hemant|prabhat|david/i.test(v.name)) || pool[0])
-        : (pool.find(v => /female|kalpana|swara|heera|lekha|priya|zira|samantha/i.test(v.name)) || pool[0]);
-    }
-
     function runUtterance(text, cfg) {
       if (!("speechSynthesis" in window)) return;
       window.speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(text);
-      const v = getSelectedPhoneVoice() || pickVoice(cfg.male);
+      const voices = window.speechSynthesis.getVoices() || [];
+      const hi = voices.filter(v => (v.lang || "").toLowerCase().startsWith("hi"));
+      const pool = hi.length ? hi : voices;
+      const v = pool.length
+        ? (cfg.male
+            ? (pool.find(x => /male|ravi|hemant|prabhat|david/i.test(x.name)) || pool[0])
+            : (pool.find(x => /female|kalpana|swara|heera|lekha|priya|zira|samantha/i.test(x.name)) || pool[0]))
+        : null;
       if (v) u.voice = v;
       u.lang = v ? v.lang : "hi-IN";
       u.pitch = cfg.pitch; u.rate = cfg.rate; u.volume = cfg.volume;
@@ -488,14 +509,10 @@
       if (!src) return speak(text);
       try {
         if (currentAudio) { currentAudio.pause(); currentAudio.currentTime = 0; }
-        window.speechSynthesis.cancel();
         currentAudio = new Audio(src);
         currentAudio.play().catch(() => speak(text));
       } catch (e) { speak(text); }
     }
-
-    function getChildName() { return (localStorage.getItem(CHILD_KEY) || "").trim(); }
-    function getFatherName() { return (localStorage.getItem(FATHER_KEY) || "").trim() || "विमल"; }
 
     function playTone(type) {
       try {
@@ -507,6 +524,13 @@
         gain.gain.setValueAtTime(0.12, audioCtx.currentTime); osc.start(); osc.stop(audioCtx.currentTime + 0.28);
       } catch (e) {}
     }
+
+    function trackEvent(eventName, params = {}) {
+      if (typeof gtag === "function") gtag("event", eventName, params);
+    }
+
+    function getChildName() { return (localStorage.getItem(CHILD_KEY) || "").trim(); }
+    function getFatherName() { return (localStorage.getItem(FATHER_KEY) || "").trim() || "विमल"; }
 
     function renderGrid(elId, items, mode) {
       const el = document.getElementById(elId);
@@ -522,9 +546,18 @@
           if (mode === "abcd") speak(`${name} बेटा, ${big} for ${sub}`);
           else if (mode === "num") speak(`${name} बेटा, ${big}, ${sub}`);
           else speak(`${name} बेटा, ${big} से ${sub}`);
+          trackEvent("card_tap", { mode, label: big });
         };
         el.appendChild(div);
       });
+    }
+
+    function setQuizCategory(cat) {
+      if (!QUIZ_BANK[cat]) return;
+      quizCategory = cat;
+      qIndex = 0;
+      document.querySelectorAll(".quiz-cat-btn").forEach(b => b.classList.toggle("active", b.dataset.qcat === cat));
+      renderQuestion();
     }
 
     function switchTab(tab) {
@@ -534,7 +567,14 @@
       document.getElementById("section-varnamala").style.display = tab === "varnamala" ? "block" : "none";
       document.getElementById("section-quiz").style.display = tab === "quiz" ? "block" : "none";
       document.getElementById("section-tracing").style.display = tab === "tracing" ? "block" : "none";
-      if (tab === "quiz") renderQuestion();
+      trackEvent("tab_switch", { tab });
+      if (tab === "abcd") { quizCategory = "abcd"; qIndex = 0; }
+      if (tab === "numbers") { quizCategory = "numbers"; qIndex = 0; }
+      if (tab === "varnamala") { quizCategory = "varnamala"; qIndex = 0; }
+      if (tab === "quiz") {
+        document.querySelectorAll(".quiz-cat-btn").forEach(b => b.classList.toggle("active", b.dataset.qcat === quizCategory));
+        renderQuestion();
+      }
       if (tab === "tracing") drawTracingGuide();
     }
 
@@ -542,7 +582,9 @@
 
     function renderQuestion() {
       locked = false; wrongCount = 0;
-      const name = getChildName() || "बेटा", q = QUESTIONS[qIndex];
+      const list = QUIZ_BANK[quizCategory] || QUIZ_BANK.numbers;
+      const q = list[qIndex % list.length];
+      const name = getChildName() || "बेटा";
       const prompt = `${name} बेटा, छांट के बताओ इसमें ${q.speakTarget} कौन सा है?`;
       document.getElementById("quiz-question").textContent = prompt;
       document.getElementById("quiz-feedback").textContent = "";
@@ -559,12 +601,14 @@
             const msg = `शाबाश ${name} बेटा! यह ${spokenOpt} है।`;
             document.getElementById("quiz-feedback").textContent = msg;
             playTone("ok"); speakWithAudio("correct", msg);
-            setTimeout(() => { qIndex = (qIndex + 1) % QUESTIONS.length; renderQuestion(); }, 1800);
+            trackEvent("quiz_correct", { category: quizCategory, target: q.target });
+            setTimeout(() => { qIndex = (qIndex + 1) % list.length; renderQuestion(); }, 1600);
           } else {
             wrongCount += 1; btn.classList.add("opt-err");
             const msg = `${name} बेटा, आप गलत बोल रहे हो, आप और भी अच्छा कर सकते हो, आप पहचान सकते हो, आप में काबिलियत है! ${q.speakTarget} ढूँढो।`;
             document.getElementById("quiz-feedback").textContent = msg;
             playTone("err"); speakWithAudio("encourage", msg);
+            trackEvent("quiz_retry", { category: quizCategory, target: q.target, wrong_count: wrongCount });
           }
         };
         optEl.appendChild(btn);
@@ -670,7 +714,7 @@
       document.getElementById("app-screen").style.display = "none";
       document.getElementById("child-name-input").value = getChildName();
       document.getElementById("father-name-input").value = localStorage.getItem(FATHER_KEY) || "";
-      speakWithAudio("creator", "बेटा आपका नाम क्या है, और आपके पापा का नाम क्या है? " + CREATOR_MESSAGE);
+      speakWithAudio("creator", "बेटा आपका नाम क्या है, और आपके पापा का नाम क्या है?");
     }
 
     function startApp() {
@@ -688,27 +732,6 @@
       speakWithAudio("welcome", `स्वागत है ${name} बेटा। पहले एबीसीडी, गिनती, अनार से ज्ञानी सीखो, फिर क्विज़ और ट्रेसिंग खेलो।`);
     }
 
-    function listenForInput(inputId, stripPattern) {
-      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SR) return speak("इस ब्राउज़र में बोलकर लिखने की सुविधा नहीं है, कृपया टाइप करें।");
-      const rec = new SR(); rec.lang = "hi-IN";
-      rec.onresult = (e) => {
-        const spoken = e.results[0][0].transcript.replace(stripPattern, "").trim();
-        if (spoken) document.getElementById(inputId).value = spoken;
-      };
-      rec.start();
-    }
-
-    document.getElementById("phone-voice-select").addEventListener("change", (e) => {
-      localStorage.setItem(PHONE_VOICE_KEY, e.target.value);
-      speak("नमस्ते बेटा, अब यह फ़ोन की आवाज़ चुनी गई है।");
-    });
-
-    document.getElementById("refresh-voices-btn").addEventListener("click", () => {
-      loadPhoneVoices();
-      speak("फ़ोन की आवाज़ें रीफ़्रेश हो गई हैं।");
-    });
-
     document.querySelectorAll(".voice-pill").forEach(btn => {
       btn.classList.toggle("active", btn.dataset.fn === activeVoiceFn);
       btn.onclick = () => {
@@ -719,30 +742,31 @@
       };
     });
 
-    document.getElementById("speak-info-btn").onclick = () => speakWithAudio("creator", CREATOR_MESSAGE);
+    document.querySelectorAll(".quiz-cat-btn").forEach(btn => {
+      btn.onclick = () => setQuizCategory(btn.dataset.qcat);
+    });
+
     document.querySelectorAll(".tab-btn").forEach(btn => { btn.onclick = () => switchTab(btn.dataset.tab); });
-    document.getElementById("voice-child-btn").onclick = () => listenForInput("child-name-input", /मेरा नाम|है|बेटा/gi);
-    document.getElementById("voice-father-btn").onclick = () => listenForInput("father-name-input", /मेरे पापा का नाम|पापा का नाम|है|जी/gi);
     document.getElementById("save-name-btn").onclick = () => {
       const childVal = document.getElementById("child-name-input").value.trim();
       const fatherVal = document.getElementById("father-name-input").value.trim();
       if (!childVal) return speak("पहले अपना नाम बताओ बेटा।");
       localStorage.setItem(CHILD_KEY, childVal);
       localStorage.setItem(FATHER_KEY, fatherVal || "विमल");
+      trackEvent("profile_saved");
       startApp();
     };
     document.getElementById("change-name-btn").onclick = () => {
       localStorage.removeItem(CHILD_KEY); localStorage.removeItem(FATHER_KEY); showNameGate();
     };
     document.getElementById("replay-btn").onclick = () => {
-      const name = getChildName() || "बेटा"; const q = QUESTIONS[qIndex];
+      const list = QUIZ_BANK[quizCategory] || QUIZ_BANK.numbers;
+      const q = list[qIndex % list.length];
+      const name = getChildName() || "बेटा";
       speak(`${name} बेटा, छांट के बताओ इसमें ${q.speakTarget} कौन सा है?`);
     };
 
-    if ("speechSynthesis" in window) {
-      window.speechSynthesis.onvoiceschanged = loadPhoneVoices;
-      loadPhoneVoices();
-    }
+    if ("speechSynthesis" in window) window.speechSynthesis.onvoiceschanged = () => {};
     if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
 
     localStorage.removeItem(CHILD_KEY); localStorage.removeItem(FATHER_KEY);
