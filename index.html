@@ -3,29 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>विमल नर्सरी ऐप (Vimal Nursery App)</title>
-
-  <!-- PWA Manifest -->
-  <link rel="manifest" href="manifest.json" />
-  <meta name="theme-color" content="#ff6b35" />
-
-  <!-- Google Tag Manager -->
-  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-  })(window,document,'script','dataLayer','GTM-MQRVH8GX');</script>
-  <!-- End Google Tag Manager -->
-
-  <!-- Google Analytics (GA4) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-4GSEPXQCE2"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-4GSEPXQCE2');
-  </script>
-
+  <title>विमल नर्सरी ऐप</title>
   <style>
     :root {
       --primary: #ff6b35;
@@ -41,7 +19,7 @@
       background: var(--bg);
       color: var(--text);
       text-align: center;
-      padding-bottom: 48px;
+      padding-bottom: 40px;
     }
     header {
       background: linear-gradient(135deg, var(--primary), #ff9f1c);
@@ -54,19 +32,7 @@
     header h1 { margin: 0; font-size: 1.6rem; }
     header p { margin: 6px 0 0; font-size: 0.95rem; opacity: 0.95; }
 
-    .container { max-width: 720px; margin: 16px auto; padding: 0 14px; }
-
-    .error-banner {
-      display: none;
-      background: #ffe3e3;
-      color: #b00020;
-      padding: 10px 14px;
-      border-radius: 12px;
-      margin-bottom: 12px;
-      font-weight: 600;
-      border: 1px solid #ffb3b3;
-    }
-
+    .container { max-width: 680px; margin: 16px auto; padding: 0 14px; }
     .card {
       background: var(--card);
       border-radius: 20px;
@@ -74,7 +40,6 @@
       margin-bottom: 16px;
       box-shadow: 0 6px 16px rgba(0,0,0,0.06);
     }
-
     .input-row {
       display: flex;
       gap: 8px;
@@ -100,21 +65,10 @@
       font-size: 1rem;
       font-weight: 600;
       cursor: pointer;
-      transition: transform 0.1s;
     }
     button:active { transform: scale(0.96); }
     .btn-orange { background: var(--primary); }
     .btn-yellow { background: #f4a261; }
-    .btn-wa {
-      display: inline-block;
-      background: #25d366;
-      color: #fff;
-      text-decoration: none;
-      padding: 10px 16px;
-      border-radius: 12px;
-      font-weight: 700;
-      margin-top: 8px;
-    }
 
     .tabs {
       display: grid;
@@ -129,7 +83,6 @@
       background: #fff;
       color: var(--text);
       border: 2px solid var(--accent);
-      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
     }
     .tab-btn.active {
       background: var(--primary);
@@ -164,9 +117,9 @@
     }
     .hidden { display: none; }
     footer {
-      margin-top: 24px;
+      margin-top: 20px;
       font-size: 0.9rem;
-      color: #666;
+      color: #555;
     }
     footer a {
       color: var(--primary);
@@ -177,74 +130,39 @@
 </head>
 <body>
 
-  <!-- Google Tag Manager (noscript) -->
-  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MQRVH8GX"
-  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-  <!-- End Google Tag Manager (noscript) -->
-
   <header>
     <h1>🌟 विमल नर्सरी ऐप 🌟</h1>
     <p id="welcomeText">बच्चों के लिए खेल-खेल में पढ़ाई</p>
   </header>
 
   <div class="container">
-    <div id="errorBanner" class="error-banner"></div>
-    <audio id="customWelcomeAudio" src="welcome.mp3" preload="auto"></audio>
-
-    <!-- लॉगिन गेट (बच्चे और पापा का नाम + आवाज़ व भाषा विकल्प) -->
+    <!-- लॉगिन गेट -->
     <div id="setupScreen" class="card">
       <h2>👋 नमस्ते! अपना नाम लिखें</h2>
       <div class="input-row">
-        <select id="langSelect">
-          <option value="hi-IN" selected>हिंदी (Default)</option>
-          <option value="en-IN">English (India)</option>
-          <option value="as-IN">असमिया (অসমীয়া)</option>
-          <option value="bn-IN">बंगाली (বাংলা)</option>
-          <option value="brx-IN">बोडो (बोड़ो)</option>
-          <option value="doi-IN">डोगरी (डोगरी)</option>
-          <option value="gu-IN">गुजराती (ગુજરાતી)</option>
-          <option value="kn-IN">कन्नड़ (ಕನ್ನಡ)</option>
-          <option value="ks-IN">कश्मीरी (कॉशुर)</option>
-          <option value="kok-IN">कोंकणी (कोंकणी)</option>
-          <option value="mai-IN">मैथिली (मैथिली)</option>
-          <option value="ml-IN">मलयालम (മലയാളം)</option>
-          <option value="mni-IN">मणिपुरी / मेइतेई (মৈতৈলোন্)</option>
-          <option value="mr-IN">मराठी (मराठी)</option>
-          <option value="ne-IN">नेपाली (नेपाली)</option>
-          <option value="or-IN">ओड़िया (ଓଡ଼ିଆ)</option>
-          <option value="pa-IN">पंजाबी (ਪੰਜਾਬੀ)</option>
-          <option value="sa-IN">संस्कृत (संस्कृतम्)</option>
-          <option value="sat-IN">संताली (ᱥᱟᱱᱛᱟᱲᱤ)</option>
-          <option value="sd-IN">सिंधी (सिंधी / سنڌي)</option>
-          <option value="ta-IN">तमिल (தமிழ்)</option>
-          <option value="te-IN">तेलुगु (తెలుగు)</option>
-          <option value="ur-IN">उर्दू (اردو)</option>
-        </select>
-
+        <input type="text" id="childName" placeholder="बच्चे का नाम" />
+      </div>
+      <div class="input-row">
+        <input type="text" id="fatherName" placeholder="पापा का नाम" />
+      </div>
+      <div class="input-row">
         <select id="voiceStyle">
           <option value="teacher" selected>👩‍🏫 अध्यापक की आवाज़</option>
           <option value="child">🧒 बच्चे की आवाज़</option>
         </select>
       </div>
-      <div class="input-row">
-        <input type="text" id="childName" placeholder="बच्चे का नाम (जैसे: ताबिश)" />
-      </div>
-      <div class="input-row">
-        <input type="text" id="fatherName" placeholder="पापा का नाम" />
-      </div>
       <br />
-      <button class="btn-orange" onclick="enterApp()">▶ शुरू करें और आवाज़ सुनें</button>
+      <button class="btn-orange" onclick="enterApp()">▶ शुरू करें</button>
     </div>
 
-    <!-- मुख्य ऐप स्क्रीन (4 टैब) -->
+    <!-- मुख्य ऐप (4 टैब) -->
     <div id="mainApp" class="card hidden">
       <h2 id="greetingHeader">स्वागत है!</h2>
       <div class="input-row" style="margin-bottom: 14px;">
-        <button class="btn-orange" onclick="playCustomWelcome()">🔊 स्वागत आवाज़</button>
+        <button class="btn-orange" onclick="speakGreeting()">🔊 स्वागत आवाज़</button>
         <button class="btn-yellow" onclick="logoutToLogin()">✏️ नाम बदलें</button>
       </div>
 
-      <!-- 4 मुख्य टैब: ABCD, 1-9 गिनती, अ-ज्ञानी, क्विज़ -->
       <div class="tabs">
         <button class="tab-btn active" id="tab-abcd" onclick="switchTab('abcd')">🔤 ABCD</button>
         <button class="tab-btn" id="tab-counting" onclick="switchTab('counting')">🔢 1-9 गिनती</button>
@@ -252,7 +170,6 @@
         <button class="tab-btn" id="tab-quiz" onclick="switchTab('quiz')">🎯 क्विज़</button>
       </div>
 
-      <!-- सीखने का हिस्सा -->
       <div id="learnArea">
         <div id="learnContent"></div>
         <div class="input-row" style="margin-top: 16px;">
@@ -262,9 +179,8 @@
         </div>
       </div>
 
-      <!-- क्विज़ का हिस्सा -->
       <div id="quizArea" class="hidden">
-        <h3 id="quizQuestion">क्विज़ शुरू हो रहा है...</h3>
+        <h3 id="quizQuestion">सवाल...</h3>
         <div id="quizOptions" class="quiz-options"></div>
         <div id="quizFeedback" class="feedback"></div>
         <br />
@@ -273,13 +189,8 @@
     </div>
 
     <footer>
-      <p>संपर्क (Vimal Kumar): <a href="https://wa.me/916377593850" target="_blank" rel="noopener">6377593850</a></p>
-      <a class="btn-wa" href="https://wa.me/916377593850?text=Namaste%20Vimal%20Nursery%20App%20Help" target="_blank" rel="noopener">
-        💬 WhatsApp सहायता (6377593850)
-      </a>
-      <p style="margin-top: 12px;">
-        <a href="privacy-policy.html" target="_blank" rel="noopener">प्राइवेसी पॉलिसी (Privacy Policy)</a>
-      </p>
+      <p>संपर्क (Vimal Kumar): <a href="tel:6377593850">6377593850</a></p>
+      <p><a href="privacy-policy.html" target="_blank" rel="noopener">प्राइवेसी पॉलिसी (Privacy Policy)</a></p>
     </footer>
   </div>
 
@@ -324,17 +235,11 @@
       ]
     };
 
-    function showError(msg) {
-      const el = document.getElementById('errorBanner');
-      el.textContent = msg;
-      el.style.display = 'block';
-      setTimeout(() => { el.style.display = 'none'; }, 4000);
-    }
-
     function speakText(text) {
       if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
       const utter = new SpeechSynthesisUtterance(text);
-      utter.lang = document.getElementById('langSelect').value;
+      utter.lang = 'hi-IN';
       const style = document.getElementById('voiceStyle').value;
       if (style === 'child') {
         utter.pitch = 1.45;
@@ -343,16 +248,12 @@
         utter.pitch = 1.0;
         utter.rate = 0.9;
       }
-      window.speechSynthesis.cancel();
       window.speechSynthesis.speak(utter);
     }
 
-    function playCustomWelcome() {
-      const audio = document.getElementById('customWelcomeAudio');
-      audio.currentTime = 0;
-      audio.play().catch(() => {
-        speakText(`नमस्ते ${child || 'ताबिश'} बेटा, विमल नर्सरी ऐप पर आपका स्वागत है।`);
-      });
+    function speakGreeting() {
+      const name = child || 'बेटा';
+      speakText(`नमस्ते ${name} बेटा, विमल नर्सरी ऐप पर आपका स्वागत है।`);
     }
 
     function enterApp() {
@@ -369,7 +270,7 @@
         : `नमस्ते ${child} बेटा! विमल नर्सरी ऐप पर स्वागत है`;
       document.getElementById('welcomeText').textContent = `पढ़ाई कर रहे हैं: ${child}`;
 
-      playCustomWelcome();
+      speakGreeting();
       switchTab('abcd');
     }
 
@@ -450,25 +351,15 @@
           const name = child || 'ताबिश';
           if (opt.main === target.main) {
             fb.style.color = '#2a9d8f';
-            const okMsg = `शाबाश ${name} बेटा! बिल्कुल सही जवाब! 🎉`;
-            fb.textContent = okMsg;
+            fb.textContent = `शाबाश ${name} बेटा! बिल्कुल सही जवाब! 🎉`;
             speakText(`शाबाश ${name} बेटा, बिल्कुल सही जवाब!`);
           } else {
             fb.style.color = '#e76f51';
-            const encourageMsg = `कोई बात नहीं ${name} बेटा, आप बहुत अच्छा कर रहे हो! एक बार फिर से कोशिश करो। 😊`;
-            fb.textContent = encourageMsg;
+            fb.textContent = `कोई बात नहीं ${name} बेटा, आप बहुत अच्छा कर रहे हो! एक बार फिर से कोशिश करो। 😊`;
             speakText(`कोई बात नहीं ${name} बेटा, आप बहुत अच्छा कर रहे हो, एक बार फिर से कोशिश करो।`);
           }
         };
         box.appendChild(btn);
-      });
-    }
-  </script>
-
-  <script>
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./service-worker.js').catch(() => {});
       });
     }
   </script>
