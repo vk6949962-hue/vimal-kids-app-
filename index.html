@@ -81,8 +81,9 @@
     input[type="text"] { flex: 1; width: 100%; padding: 11px 12px; border: 1.5px solid #cbd5e1; border-radius: 12px; font-size: 16px; }
     .field { margin-bottom: 10px; }
 
-    .tabs { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin-bottom: 12px; }
-    @media (max-width: 600px) { .tabs { grid-template-columns: repeat(3, 1fr); } }
+    .tabs { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-bottom: 12px; }
+    @media (max-width: 720px) { .tabs { grid-template-columns: repeat(4, 1fr); } }
+    @media (max-width: 440px) { .tabs { grid-template-columns: repeat(3, 1fr); } }
     .tab-btn { background: #e2e8f0; color: #0f172a; padding: 9px 4px; font-size: 12px; }
     .tab-btn.active { background: #16a34a; color: #fff; }
 
@@ -118,7 +119,11 @@
     .opt-ok { background: #dcfce7 !important; border-color: #16a34a !important; }
     .opt-err { background: #fee2e2 !important; border-color: #dc2626 !important; }
 
-    canvas#trace { width: 100%; max-width: 420px; height: 260px; display: block; margin: 8px auto; border: 3px dashed #16a34a; border-radius: 18px; background: #fff; touch-action: none; }
+    .pen-row { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin: 8px 0; }
+    .pen-dot { width: 32px; height: 32px; border-radius: 999px; border: 3px solid #fff; box-shadow: 0 0 0 2px #cbd5e1; cursor: pointer; }
+    .pen-dot.active { box-shadow: 0 0 0 3px #0f172a; }
+
+    canvas#trace { width: 100%; max-width: 440px; height: 270px; display: block; margin: 8px auto; border: 3px dashed #16a34a; border-radius: 18px; background: #fff; touch-action: none; }
     .status { margin-top: 12px; background: #0f172a; color: #fff; border-radius: 12px; padding: 10px 12px; font-size: 13px; font-weight: 700; text-align: center; }
     footer { text-align: center; padding: 10px; font-size: 12px; color: #475569; }
     footer a { color: #15803d; font-weight: 700; text-decoration: none; }
@@ -130,7 +135,7 @@
   <header>
     <div>
       <h1>विमल नर्सरी ऐप</h1>
-      <p id="sub-title">भाषा: हिंदी • फ़ोटो + ए फॉर एप्पल शोकेस • निर्माता: विमल</p>
+      <p id="sub-title">भाषा: हिंदी • खुला ड्राइंग बोर्ड • निर्माता: विमल</p>
     </div>
     <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
       <select id="lang-select" class="lang-sel" aria-label="भाषा बदलें">
@@ -206,6 +211,7 @@
             <button type="button" class="btn tab-btn" data-tab="tables-hi">हिंदी पहाड़े</button>
             <button type="button" class="btn tab-btn" data-tab="tables-en">English Tables</button>
             <button type="button" class="btn tab-btn" data-tab="quiz">क्विज़</button>
+            <button type="button" class="btn tab-btn" data-tab="trace">✏️ ड्राइंग</button>
           </div>
 
           <div id="sec-num" class="grid"></div>
@@ -234,15 +240,18 @@
             <div id="q-fb" style="margin-top:10px;font-weight:800;"></div>
           </div>
 
-          <div style="margin-top:14px;text-align:center;">
-            <button id="open-trace-btn" type="button" class="btn btn-soft">✏️ ट्रेसिंग बोर्ड खोलें</button>
-            <div id="sec-trace" style="display:none;">
-              <div id="t-label" style="font-size:19px;font-weight:900;margin-top:8px;">1 पर उंगली फेरें</div>
-              <canvas id="trace" width="420" height="260"></canvas>
-              <div style="display:flex;gap:8px;justify-content:center;">
-                <button id="t-clear" type="button" class="btn btn-soft">🧹 मिटाएं</button>
-                <button id="t-next" type="button" class="btn btn-soft">अगला ➡️</button>
-              </div>
+          <div id="sec-trace" style="display:none;text-align:center;">
+            <div id="t-label" style="font-size:21px;font-weight:900;margin-top:4px;">1 पर उंगली फेरें</div>
+            <div class="pen-row" id="pen-row">
+              <button type="button" class="pen-dot active" data-color="#16a34a" style="background:#16a34a;" title="हरा"></button>
+              <button type="button" class="pen-dot" data-color="#2563eb" style="background:#2563eb;" title="नीला"></button>
+              <button type="button" class="pen-dot" data-color="#dc2626" style="background:#dc2626;" title="लाल"></button>
+              <button type="button" class="pen-dot" data-color="#d97706" style="background:#d97706;" title="पीला"></button>
+            </div>
+            <canvas id="trace" width="440" height="270"></canvas>
+            <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+              <button id="t-clear" type="button" class="btn btn-soft">🧹 मिटाएं</button>
+              <button id="t-next" type="button" class="btn btn-primary">अगला अक्षर ➡️</button>
             </div>
           </div>
         </div>
@@ -300,11 +309,18 @@
       "ur-IN":  { name: "اردو", speech: "ur-IN", welcome: (c) => `${c} بیٹا، ومل نرسری ایپ میں خوش آمدید۔`, ask: "آپ کا نام کیا ہے؟", ok: "جی ہاں، میں صحیح ہوں۔" }
     };
 
+    const AUDIO_FILES = {
+      welcome: "audio/welcome.mp3",
+      correct: "audio/correct.mp3",
+      wrong: "audio/wrong.mp3",
+      tap: "audio/tap.mp3"
+    };
+
     const VOICES = [
-      ["ladySoft",    "1. 👩 लेडीज़ (कोमल)",  { male: false, pitch: 1.22, rate: 0.90, vol: 1.0 }],
-      ["ladyTeacher", "2. 👩‍🏫 लेडीज़ (मैडम)",  { male: false, pitch: 1.12, rate: 0.94, vol: 1.0 }],
-      ["boySweet",    "3. 🧒 बॉयज़ (प्यारा)",  { male: true,  pitch: 1.12, rate: 0.96, vol: 1.0 }],
-      ["boyCoach",    "4. 👦 बॉयज़ (जोशिला)", { male: true,  pitch: 0.96, rate: 1.02, vol: 1.0 }]
+      ["ladySoft",    "1. 👩 लेडीज़ (कोमल)",  { male: false, pitch: 1.18, rate: 0.92, vol: 1.0 }],
+      ["ladyTeacher", "2. 👩‍🏫 लेडीज़ (मैडम)",  { male: false, pitch: 1.08, rate: 0.95, vol: 1.0 }],
+      ["boySweet",    "3. 🧒 बॉयज़ (प्यारा)",  { male: true,  pitch: 1.08, rate: 0.96, vol: 1.0 }],
+      ["boyCoach",    "4. 👦 बॉयज़ (जोशिला)", { male: true,  pitch: 0.96, rate: 1.00, vol: 1.0 }]
     ];
     const COLORS = [["#fee2e2","#dc2626"],["#fef3c7","#d97706"],["#dcfce7","#16a34a"],["#e0f2fe","#0284c7"],["#ede9fe","#7c3aed"],["#fce7f3","#db2777"]];
 
@@ -340,51 +356,91 @@
     };
 
     let currentLang = "hi-IN";
-    let audioOn = true, voiceKey = localStorage.getItem(VOICE_KEY) || "ladySoft", stars = 0, qCat = "numbers", lastQ = "", tIdx = 0, ctxAudio = null;
+    let audioOn = true, voiceKey = localStorage.getItem(VOICE_KEY) || "ladySoft", stars = 0, qCat = "numbers", lastQ = "", tIdx = 0, penColor = "#16a34a", ctxAudio = null;
     let cachedVoices = [];
     const T_LIST = ["1","2","3","4","5","6","7","8","9","A","B","C","अ","क","ज्ञ"];
 
-    function loadVoices() { if ("speechSynthesis" in window) cachedVoices = window.speechSynthesis.getVoices() || []; }
+    function loadVoices() {
+      if ("speechSynthesis" in window) cachedVoices = window.speechSynthesis.getVoices() || [];
+    }
+
     function pickBestVoice(cfg) {
       const list = cachedVoices.length ? cachedVoices : (("speechSynthesis" in window) ? (window.speechSynthesis.getVoices() || []) : []);
       if (!list.length) return null;
       const pack = LANG_PACK[currentLang] || LANG_PACK["hi-IN"];
       const prefix = pack.speech.split("-")[0].toLowerCase();
       const langMatches = list.filter(v => (v.lang || "").toLowerCase().startsWith(prefix));
-      const pool = langMatches.length ? langMatches : list.filter(v => (v.lang || "").toLowerCase().startsWith("hi")).length ? list.filter(v => (v.lang || "").toLowerCase().startsWith("hi")) : list;
+      const pool = langMatches.length
+        ? langMatches
+        : (list.filter(v => (v.lang || "").toLowerCase().startsWith("hi")).length
+            ? list.filter(v => (v.lang || "").toLowerCase().startsWith("hi"))
+            : list);
       if (cfg.male) return pool.find(v => /male|ravi|hemant|prabhat|david|rishabh/i.test(v.name)) || pool[pool.length - 1];
       return pool.find(v => /female|kalpana|lekha|swara|heera|priya|aditi|samantha/i.test(v.name)) || pool[0];
     }
+
     function unlockAudio() {
-      try { ctxAudio = ctxAudio || new (window.AudioContext || window.webkitAudioContext)(); if (ctxAudio.state === "suspended") ctxAudio.resume().catch(() => {}); } catch {}
+      try {
+        ctxAudio = ctxAudio || new (window.AudioContext || window.webkitAudioContext)();
+        if (ctxAudio.state === "suspended") ctxAudio.resume().catch(() => {});
+      } catch {}
       loadVoices();
     }
-    function beep(ok = true) {
+
+    function beepFallback(ok = true) {
       if (!audioOn) return;
       try {
         unlockAudio();
         const o = ctxAudio.createOscillator(), g = ctxAudio.createGain();
         o.connect(g); g.connect(ctxAudio.destination);
-        o.frequency.value = ok ? 620 : 220; g.gain.value = 0.06;
-        o.start(); o.stop(ctxAudio.currentTime + 0.14);
+        o.frequency.value = ok ? 540 : 240; g.gain.value = 0.04;
+        o.start(); o.stop(ctxAudio.currentTime + 0.10);
       } catch {}
     }
-    function say(text, ok = true) {
+
+    function speakWithTTS(text, ok = true) {
+      if (!("speechSynthesis" in window)) return beepFallback(ok);
+      loadVoices();
+      const pack = LANG_PACK[currentLang] || LANG_PACK["hi-IN"];
+      const cfg = (VOICES.find(v => v[0] === voiceKey) || VOICES[0])[2];
+      const chosen = pickBestVoice(cfg);
+
+      try { window.speechSynthesis.cancel(); } catch {}
+      const u = new SpeechSynthesisUtterance(text);
+      if (chosen) {
+        u.voice = chosen;
+        u.lang = chosen.lang || pack.speech;
+      } else {
+        u.lang = pack.speech;
+      }
+      u.pitch = cfg.pitch;
+      u.rate = cfg.rate;
+      u.volume = cfg.vol;
+      u.onerror = () => beepFallback(ok);
+
+      setTimeout(() => {
+        try {
+          window.speechSynthesis.resume();
+          window.speechSynthesis.speak(u);
+        } catch {
+          beepFallback(ok);
+        }
+      }, 65);
+    }
+
+    function say(text, ok = true, audioKey = "") {
       document.getElementById("status").textContent = text;
       if (!audioOn) return;
-      beep(ok);
-      if ("speechSynthesis" in window) {
-        loadVoices();
-        try { window.speechSynthesis.cancel(); } catch {}
-        const pack = LANG_PACK[currentLang] || LANG_PACK["hi-IN"];
-        const cfg = (VOICES.find(v => v[0] === voiceKey) || VOICES[0])[2];
-        const u = new SpeechSynthesisUtterance(text);
-        const chosen = pickBestVoice(cfg);
-        if (chosen) { u.voice = chosen; u.lang = chosen.lang || pack.speech; } else { u.lang = pack.speech; }
-        u.pitch = cfg.pitch; u.rate = cfg.rate; u.volume = cfg.vol;
-        setTimeout(() => { try { window.speechSynthesis.speak(u); } catch {} }, 40);
+
+      const fileSrc = audioKey && AUDIO_FILES[audioKey];
+      if (fileSrc) {
+        const audio = new Audio(fileSrc);
+        audio.play().catch(() => speakWithTTS(text, ok));
+        return;
       }
+      speakWithTTS(text, ok);
     }
+
     function listenSpeech(onResult, promptMsg = "बोलिए...") {
       unlockAudio();
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -393,18 +449,27 @@
       rec.lang = (LANG_PACK[currentLang] || LANG_PACK["hi-IN"]).speech;
       rec.interimResults = false;
       say(promptMsg);
-      rec.onresult = (e) => { const txt = (e.results[0] && e.results[0][0] && e.results[0][0].transcript || "").trim(); if (txt) onResult(txt); };
+      rec.onresult = (e) => {
+        const txt = (e.results[0] && e.results[0][0] && e.results[0][0].transcript || "").trim();
+        if (txt) onResult(txt);
+      };
       rec.onerror = () => say("आवाज़ साफ़ नहीं आई, फिर से बोलें या टाइप करें।", false);
       rec.start();
     }
+
     function keySafe(k) { return VOICES.some(v => v[0] === k) ? k : "ladySoft"; }
+
     function renderVoices() {
       const box = document.getElementById("voice-grid"); box.innerHTML = "";
       VOICES.forEach(([k, label]) => {
         const b = document.createElement("button");
         b.type = "button"; b.className = "voice-btn" + (k === voiceKey ? " active" : "");
         b.textContent = label;
-        b.onclick = () => { voiceKey = k; localStorage.setItem(VOICE_KEY, keySafe(k)); renderVoices(); say(`${LANG_PACK[currentLang].ok} ${label}`, true); };
+        b.onclick = () => {
+          voiceKey = k; localStorage.setItem(VOICE_KEY, keySafe(k));
+          renderVoices();
+          say(`${LANG_PACK[currentLang].ok} ${label}`, true, "tap");
+        };
         box.appendChild(b);
       });
     }
@@ -415,7 +480,7 @@
         const [bg, fg] = COLORS[i % COLORS.length];
         const d = document.createElement("div"); d.className = "tile"; d.style.background = bg;
         d.innerHTML = `<div class="pic">${pic}</div><div class="big" style="color:${fg}">${big}</div><div class="sub">${sub}</div>`;
-        d.onclick = () => { stars++; document.getElementById("stars").textContent = `⭐ ${stars}`; say(`${big}, ${sub}`, true); };
+        d.onclick = () => { stars++; document.getElementById("stars").textContent = `⭐ ${stars}`; say(`${big}, ${sub}`, true, "tap"); };
         el.appendChild(d);
       });
     }
@@ -427,7 +492,7 @@
         const [bg, fg] = COLORS[i % COLORS.length];
         const d = document.createElement("div"); d.className = "tile"; d.style.background = bg;
         d.innerHTML = `<div class="pic">${pic}</div><div class="big" style="color:${fg}">${ch}</div><div class="sub">${ch} for ${word}</div>`;
-        d.onclick = () => { stars++; document.getElementById("stars").textContent = `⭐ ${stars}`; showReveal(ch, pic, `${ch} for ${word}`); say(`${ch} for ${word}`, true); };
+        d.onclick = () => { stars++; document.getElementById("stars").textContent = `⭐ ${stars}`; showReveal(ch, pic, `${ch} for ${word}`); say(`${ch} for ${word}`, true, "tap"); };
         el.appendChild(d);
       });
     }
@@ -439,7 +504,7 @@
         const [bg, fg] = COLORS[i % COLORS.length];
         const d = document.createElement("div"); d.className = "tile"; d.style.background = bg;
         d.innerHTML = `<div class="pic">${pic}</div><div class="big" style="color:${fg}">${ch}</div><div class="sub">${ch} से ${word}</div>`;
-        d.onclick = () => { stars++; document.getElementById("stars").textContent = `⭐ ${stars}`; say(`${ch} से ${word}`, true); };
+        d.onclick = () => { stars++; document.getElementById("stars").textContent = `⭐ ${stars}`; say(`${ch} से ${word}`, true, "tap"); };
         el.appendChild(d);
       });
     }
@@ -464,11 +529,11 @@
         for (let m = 1; m <= 10; m++) {
           const hb = document.createElement("button"); hb.type = "button"; hb.className = "line-pill";
           hb.textContent = `${HI_NUM[n] || n} × ${HI_NUM[m] || m} = ${n * m}`;
-          hb.onclick = () => { stars++; document.getElementById("stars").textContent = `⭐ ${stars}`; say(`${n} गुना ${m} बराबर ${n * m}`, true); };
+          hb.onclick = () => { stars++; document.getElementById("stars").textContent = `⭐ ${stars}`; say(`${n} गुना ${m} बराबर ${n * m}`, true, "tap"); };
           hiGrid.appendChild(hb);
           const eb = document.createElement("button"); eb.type = "button"; eb.className = "line-pill";
           eb.textContent = `${n} × ${m} = ${n * m}`;
-          eb.onclick = () => { stars++; document.getElementById("stars").textContent = `⭐ ${stars}`; say(`${n} times ${m} is ${n * m}`, true); };
+          eb.onclick = () => { stars++; document.getElementById("stars").textContent = `⭐ ${stars}`; say(`${n} times ${m} is ${n * m}`, true, "tap"); };
           enGrid.appendChild(eb);
         }
         hiCard.appendChild(hiGrid); hiWrap.appendChild(hiCard);
@@ -506,12 +571,12 @@
 
             let msg = `शाबाश ${name} बेटा! ${phrase}।`;
             if (st.streak >= 3 && st.stage < st.ranges.length - 1) { st.stage++; st.streak = 0; msg = `वाह! ${phrase} — लेवल ${st.stage + 1} खुल गया।`; }
-            document.getElementById("q-fb").textContent = msg; say(msg, true);
+            document.getElementById("q-fb").textContent = msg; say(msg, true, "correct");
             setTimeout(buildQuiz, 2200);
           } else {
             b.classList.add("opt-err"); st.streak = 0;
             const msg = `${name} बेटा, आप गलत बोल रहे हो, आप और भी अच्छा कर सकते हो, आप पहचान सकते हो, आप में काबिलियत है!`;
-            document.getElementById("q-fb").textContent = msg; say(msg, false);
+            document.getElementById("q-fb").textContent = msg; say(msg, false, "wrong");
           }
         };
         box.appendChild(b);
@@ -526,38 +591,58 @@
       const g = T_LIST[tIdx % T_LIST.length];
       document.getElementById("t-label").textContent = `${g} पर उंगली फेरें`;
       ctx.clearRect(0,0,canvas.width,canvas.height);
-      ctx.font = "900 165px system-ui, sans-serif";
+      ctx.font = "900 175px system-ui, sans-serif";
       ctx.textAlign = "center"; ctx.textBaseline = "middle";
       ctx.fillStyle = "#dcfce7"; ctx.fillText(g, canvas.width/2, canvas.height/2 + 8);
     }
-    canvas.addEventListener("pointerdown", e => { unlockAudio(); drawing = true; const r = canvas.getBoundingClientRect(); ctx.beginPath(); ctx.moveTo((e.clientX-r.left)*canvas.width/r.width, (e.clientY-r.top)*canvas.height/r.height); ctx.lineWidth = 16; ctx.lineCap = "round"; ctx.strokeStyle = "#16a34a"; });
-    canvas.addEventListener("pointermove", e => { if (!drawing) return; const r = canvas.getBoundingClientRect(); ctx.lineTo((e.clientX-r.left)*canvas.width/r.width, (e.clientY-r.top)*canvas.height/r.height); ctx.stroke(); });
+    canvas.addEventListener("pointerdown", e => {
+      unlockAudio(); drawing = true;
+      const r = canvas.getBoundingClientRect();
+      ctx.beginPath();
+      ctx.moveTo((e.clientX-r.left)*canvas.width/r.width, (e.clientY-r.top)*canvas.height/r.height);
+      ctx.lineWidth = 16; ctx.lineCap = "round"; ctx.strokeStyle = penColor;
+    });
+    canvas.addEventListener("pointermove", e => {
+      if (!drawing) return;
+      const r = canvas.getBoundingClientRect();
+      ctx.lineTo((e.clientX-r.left)*canvas.width/r.width, (e.clientY-r.top)*canvas.height/r.height);
+      ctx.stroke();
+    });
     window.addEventListener("pointerup", () => drawing = false);
+    document.querySelectorAll(".pen-dot").forEach(dot => {
+      dot.onclick = () => {
+        penColor = dot.dataset.color;
+        document.querySelectorAll(".pen-dot").forEach(d => d.classList.toggle("active", d === dot));
+      };
+    });
     document.getElementById("t-clear").onclick = drawT;
-    document.getElementById("t-next").onclick = () => { tIdx++; drawT(); say(`${T_LIST[tIdx % T_LIST.length]} पर उंगली फेरें`, true); };
+    document.getElementById("t-next").onclick = () => { tIdx++; drawT(); say(`${T_LIST[tIdx % T_LIST.length]} पर उंगली फेरें`, true, "tap"); };
 
     function openTab(tab) {
       document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
-      ["num","abcd","hi","tables-hi","tables-en","quiz"].forEach(k => {
-        document.getElementById("sec-" + k).style.display = k === tab ? (["num","abcd","hi"].includes(k) ? "grid" : "block") : "none";
+      ["num","abcd","hi","tables-hi","tables-en","quiz","trace"].forEach(k => {
+        const el = document.getElementById("sec-" + k);
+        if (!el) return;
+        el.style.display = k === tab ? (["num","abcd","hi"].includes(k) ? "grid" : "block") : "none";
       });
       if (tab === "quiz") buildQuiz();
+      if (tab === "trace") drawT();
     }
 
     function handleVoiceCommand(raw) {
       const t = raw.toLowerCase();
       if (document.getElementById("app").style.display === "none") {
         document.getElementById("child-name").value = raw;
-        return say(`नाम सुना: ${raw}`, true);
+        return say(`नाम सुना: ${raw}`, true, "tap");
       }
-      if (t.includes("गिनती") || t.includes("count") || t.includes("number")) { openTab("num"); return say("गिनती शुरू हो गई है।", true); }
-      if (t.includes("abcd") || t.includes("ए बी सी") || t.includes("इंग्लिश")) { openTab("abcd"); return say("ABCD शुरू हो गई है।", true); }
-      if (t.includes("अ") || t.includes("ज्ञानी") || t.includes("हिंदी")) { openTab("hi"); return say("अ से ज्ञानी शुरू हो गया है।", true); }
-      if (t.includes("english") || t.includes("table")) { openTab("tables-en"); return say("English tables खुल गए हैं।", true); }
-      if (t.includes("पहाड़")) { openTab("tables-hi"); return say("हिंदी पहाड़े खुल गए हैं।", true); }
-      if (t.includes("क्विज़") || t.includes("quiz")) { openTab("quiz"); return say("क्विज़ शुरू हो गया है।", true); }
-      if (t.includes("ट्रेस")) { document.getElementById("sec-trace").style.display = "block"; drawT(); return say("ट्रेसिंग बोर्ड खुल गया है।", true); }
-      say(`आपने कहा "${raw}" — आप गिनती, ABCD, अ-ज्ञानी, पहाड़े या क्विज़ बोल सकते हैं।`, true);
+      if (t.includes("गिनती") || t.includes("count") || t.includes("number")) { openTab("num"); return say("गिनती शुरू हो गई है।", true, "tap"); }
+      if (t.includes("abcd") || t.includes("ए बी सी") || t.includes("इंग्लिश")) { openTab("abcd"); return say("ABCD शुरू हो गई है।", true, "tap"); }
+      if (t.includes("अ") || t.includes("ज्ञानी") || t.includes("हिंदी")) { openTab("hi"); return say("अ से ज्ञानी शुरू हो गया है।", true, "tap"); }
+      if (t.includes("english") || t.includes("table")) { openTab("tables-en"); return say("English tables खुल गए हैं।", true, "tap"); }
+      if (t.includes("पहाड़")) { openTab("tables-hi"); return say("हिंदी पहाड़े खुल गए हैं।", true, "tap"); }
+      if (t.includes("क्विज़") || t.includes("quiz")) { openTab("quiz"); return say("क्विज़ शुरू हो गया है।", true, "tap"); }
+      if (t.includes("ट्रेस") || t.includes("ड्राइंग") || t.includes("draw")) { openTab("trace"); return say("ड्राइंग बोर्ड खुल गया है।", true, "tap"); }
+      say(`आपने कहा "${raw}" — आप गिनती, ABCD, अ-ज्ञानी, पहाड़े, क्विज़ या ड्राइंग बोल सकते हैं।`, true);
     }
 
     const nbInput = document.getElementById("nb-file");
@@ -597,7 +682,7 @@
           ? `${name} बेटा, आपने जो होमवर्क किया है वह सही किया है! लिखाई साफ़ और संतुलित दिख रही है।`
           : `${name} बेटा, होमवर्क में ये गलतियाँ/सुधार हैं: ${issues.join(" ")}`;
         res.textContent = msg; res.className = "nb-result" + (isOk ? "" : " nb-err"); res.style.display = "block";
-        say(msg, isOk);
+        say(msg, isOk, isOk ? "correct" : "wrong");
       };
       img.src = nbObjectUrl || URL.createObjectURL(f);
     };
@@ -610,22 +695,21 @@
       const pack = LANG_PACK[currentLang];
       document.getElementById("gate-title").textContent = pack.ask;
       document.getElementById("sub-title").textContent = `भाषा: ${pack.name} • निर्माता: विमल`;
-      say(`${pack.name} • ${pack.ok}`, true);
+      say(`${pack.name} • ${pack.ok}`, true, "tap");
     };
 
     document.getElementById("mute-btn").onclick = () => {
       audioOn = !audioOn;
       document.getElementById("mute-btn").textContent = audioOn ? "🔊 ON" : "🔇 OFF";
       document.getElementById("mute-btn").className = "btn " + (audioOn ? "btn-on" : "btn-soft");
-      if (audioOn) say(LANG_PACK[currentLang].ok, true);
+      if (audioOn) say(LANG_PACK[currentLang].ok, true, "tap");
     };
     document.getElementById("voice-toggle-btn").onclick = () => { unlockAudio(); const el = document.getElementById("voice-box"); el.style.display = el.style.display === "block" ? "none" : "block"; };
-    document.getElementById("test-voice-btn").onclick = () => say(LANG_PACK[currentLang].ok, true);
-    document.getElementById("cmd-mic-btn").onclick = () => listenSpeech(handleVoiceCommand, "बोलिए: गिनती, ABCD, अ-ज्ञानी, पहाड़े या क्विज़...");
-    document.getElementById("mic-child-btn").onclick = () => listenSpeech(t => { document.getElementById("child-name").value = t; say(`${t}`, true); }, LANG_PACK[currentLang].ask);
-    document.getElementById("mic-father-btn").onclick = () => listenSpeech(t => { document.getElementById("father-name").value = t; say(`${t}`, true); }, "पापा का नाम बोलो...");
+    document.getElementById("test-voice-btn").onclick = () => say(LANG_PACK[currentLang].ok, true, "correct");
+    document.getElementById("cmd-mic-btn").onclick = () => listenSpeech(handleVoiceCommand, "बोलिए: गिनती, ABCD, अ-ज्ञानी, पहाड़े, क्विज़ या ड्राइंग...");
+    document.getElementById("mic-child-btn").onclick = () => listenSpeech(t => { document.getElementById("child-name").value = t; say(`${t}`, true, "tap"); }, LANG_PACK[currentLang].ask);
+    document.getElementById("mic-father-btn").onclick = () => listenSpeech(t => { document.getElementById("father-name").value = t; say(`${t}`, true, "tap"); }, "पापा का नाम बोलो...");
     document.getElementById("q-replay").onclick = () => say(lastQ || LANG_PACK[currentLang].ok, true);
-    document.getElementById("open-trace-btn").onclick = () => { unlockAudio(); const el = document.getElementById("sec-trace"); el.style.display = el.style.display === "block" ? "none" : "block"; if (el.style.display === "block") drawT(); };
     document.querySelectorAll(".qcat").forEach(b => b.onclick = () => { unlockAudio(); qCat = b.dataset.qc; document.querySelectorAll(".qcat").forEach(x => x.classList.toggle("active", x === b)); buildQuiz(); });
     document.querySelectorAll(".tab-btn").forEach(b => b.onclick = () => { unlockAudio(); openTab(b.dataset.tab); });
 
@@ -639,7 +723,7 @@
       document.getElementById("gate").style.display = "none";
       document.getElementById("app").style.display = "block";
       fillNumGrid(); fillAbcdGrid(); fillHiGrid(); renderTables(); openTab("num");
-      say(LANG_PACK[currentLang].welcome(child), true);
+      say(LANG_PACK[currentLang].welcome(child), true, "welcome");
     };
 
     document.getElementById("reset-name-btn").onclick = () => {
@@ -649,7 +733,10 @@
       say(LANG_PACK[currentLang].ask, true);
     };
 
-    if ("speechSynthesis" in window) { loadVoices(); window.speechSynthesis.onvoiceschanged = loadVoices; }
+    if ("speechSynthesis" in window) {
+      loadVoices();
+      window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
     if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
     renderVoices();
   </script>
