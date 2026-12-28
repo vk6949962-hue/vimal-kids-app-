@@ -35,7 +35,7 @@
       min-height: 100vh;
       padding-bottom: 72px;
     }
-    .diag-banner {
+    #err-top {
       display: none;
       background: #fef2f2;
       color: #991b1b;
@@ -44,18 +44,6 @@
       font-size: 13px;
       font-weight: 800;
       line-height: 1.45;
-    }
-    .diag-banner.warn {
-      display: block;
-      background: #fffbeb;
-      color: #92400e;
-      border-bottom-color: #f59e0b;
-    }
-    .diag-banner.err {
-      display: block;
-      background: #fef2f2;
-      color: #991b1b;
-      border-bottom-color: #ef4444;
     }
     header {
       background: linear-gradient(135deg, #16a34a, #0d9488);
@@ -73,10 +61,9 @@
     .btn-primary { background: #16a34a; color: #fff; padding: 12px 14px; font-size: 15px; }
     .btn-soft { background: #f1f5f9; color: #0f172a; border: 1px solid #cbd5e1; }
     .btn-on { background: #dcfce7; color: #166534; border: 1px solid #16a34a; }
-    .btn-mic { background: #2563eb; color: #fff; padding: 10px 12px; }
     select.lang-sel {
       border: none; border-radius: 12px; padding: 8px 10px;
-      font-weight: 800; font-size: 13px; background: #fff; color: #0f172a; cursor: pointer; max-width: 220px;
+      font-weight: 800; font-size: 13px; background: #fff; color: #0f172a; cursor: pointer; max-width: 230px;
     }
 
     .wrap { max-width: 960px; margin: 14px auto; padding: 0 12px; }
@@ -93,14 +80,8 @@
     .nb-result { margin-top: 8px; font-weight: 700; color: #14532d; background: #dcfce7; padding: 10px 11px; border-radius: 12px; display: none; line-height: 1.5; }
     .nb-err { color: #7f1d1d; background: #fee2e2; }
 
-    .voice-box { display: none; background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 16px; padding: 12px; margin-bottom: 12px; }
-    .voice-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 8px; }
-    .voice-btn { background: #fff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 10px; font-size: 13px; font-weight: 800; text-align: left; cursor: pointer; }
-    .voice-btn.active { background: #dcfce7; border-color: #16a34a; color: #14532d; }
-
-    .row-mic { display: flex; gap: 8px; align-items: center; }
     label { display: block; font-size: 13px; font-weight: 800; margin-bottom: 4px; }
-    input[type="text"] { flex: 1; width: 100%; padding: 11px 12px; border: 1.5px solid #cbd5e1; border-radius: 12px; font-size: 16px; }
+    input[type="text"] { width: 100%; padding: 11px 12px; border: 1.5px solid #cbd5e1; border-radius: 12px; font-size: 16px; }
     .field { margin-bottom: 10px; }
 
     .tabs { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-bottom: 12px; }
@@ -154,7 +135,7 @@
 <body>
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MQRVH8GX" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
-  <div id="diag-banner" class="diag-banner" role="alert" aria-live="polite"></div>
+  <div id="err-top" role="alert" aria-live="polite"></div>
 
   <header>
     <div>
@@ -186,37 +167,21 @@
         <option value="ur-IN">اردو (Urdu)</option>
       </select>
       <button id="mute-btn" type="button" class="btn btn-on">🔊 ON</button>
-      <button id="voice-toggle-btn" type="button" class="btn btn-soft">⚙️ 4 आवाज़</button>
-      <button id="cmd-mic-btn" type="button" class="btn btn-mic">🎤 बोलकर चुनें</button>
     </div>
   </header>
 
   <div class="wrap">
     <div class="main-split">
       <div class="card">
-        <div id="voice-box" class="voice-box">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-            <strong>4 आवाज़ें (सेम स्टाइल • 2 लेडीज़ + 2 बॉयज़)</strong>
-            <button id="test-voice-btn" type="button" class="btn btn-soft">🔊 हाँ, मैं सही हूँ</button>
-          </div>
-          <div class="voice-grid" id="voice-grid"></div>
-        </div>
-
         <div id="gate">
           <h2 id="gate-title" style="margin:0 0 8px;">बेटा आपका नाम क्या है?</h2>
           <div class="field">
-            <label for="child-name">बच्चे का नाम (लिखें या 🎤 बोलें)</label>
-            <div class="row-mic">
-              <input id="child-name" type="text" placeholder="जैसे: तविष" autocomplete="off" />
-              <button id="mic-child-btn" type="button" class="btn btn-mic">🎤</button>
-            </div>
+            <label for="child-name">बच्चे का नाम</label>
+            <input id="child-name" type="text" placeholder="जैसे: तविष" autocomplete="off" />
           </div>
           <div class="field">
-            <label for="father-name">पापा का नाम (वैकल्पिक — लिखें या 🎤 बोलें)</label>
-            <div class="row-mic">
-              <input id="father-name" type="text" placeholder="जैसे: विमल" autocomplete="off" />
-              <button id="mic-father-btn" type="button" class="btn btn-mic">🎤</button>
-            </div>
+            <label for="father-name">पापा का नाम (वैकल्पिक)</label>
+            <input id="father-name" type="text" placeholder="जैसे: विमल" autocomplete="off" />
           </div>
           <button id="start-btn" type="button" class="btn btn-primary" style="width:100%;">🚀 सीखना शुरू करें</button>
         </div>
@@ -252,7 +217,6 @@
               <button type="button" class="btn btn-soft qcat" data-qc="colors">रंग</button>
             </div>
             <div id="q-text" style="font-size:19px;font-weight:900;margin:8px 0;"></div>
-            <button id="q-replay" type="button" class="btn btn-soft">🔊 सवाल सुनें</button>
 
             <div id="reveal-card" class="reveal-card">
               <div id="rev-letter" class="reveal-letter">A</div>
@@ -306,31 +270,29 @@
   </div>
 
   <script>
-    const VOICE_KEY = "vn_voice_key";
     const LANG_KEY = "vn_lang_code";
-
     const LANG_PACK = {
-      "hi-IN":  { name: "हिंदी", speech: "hi-IN", welcome: (c) => `${c} बेटा, विमल नर्सरी ऐप में आपका स्वागत है। आप बताओ बेटे आज क्या पढ़ना चाहोगे?`, ask: "बेटा आपका नाम क्या है?", ok: "हाँ, मैं सही हूँ।" },
-      "bgc-IN": { name: "हरियाणवी", speech: "hi-IN", welcome: (c) => `राम-राम ${c} बेटा, विमल नर्सरी ऐप में थारा स्वागत है।`, ask: "बेटा थारा के नाम है?", ok: "हाँ, मैं सही हूँ।" },
-      "rwr-IN": { name: "राजस्थानी", speech: "hi-IN", welcome: (c) => `खम्मा घणी ${c} बेटा, विमल नर्सरी ऐप में थारो स्वागत है।`, ask: "बेटा थारो नाम के है?", ok: "हाँ, मैं सही हूँ।" },
-      "mwr-IN": { name: "मारवाड़ी", speech: "hi-IN", welcome: (c) => `घणी खम्मा ${c} बेटा, विमल नर्सरी ऐप में स्वागत है।`, ask: "बेटा थारो नाम के है?", ok: "हाँ, मैं सही हूँ।" },
-      "bra-IN": { name: "ब्रज", speech: "hi-IN", welcome: (c) => `राधे-राधे ${c} लाला, विमल नर्सरी ऐप में स्वागत है।`, ask: "लाला तेरो नाम का है?", ok: "हाँ, मैं सही हूँ।" },
-      "bho-IN": { name: "भोजपुरी", speech: "hi-IN", welcome: (c) => `प्रणाम ${c} बाबू, विमल नर्सरी ऐप में रउआ स्वागत बा।`, ask: "बाबू तोहार का नाम बा?", ok: "हाँ, हम सही बानी।" },
-      "mai-IN": { name: "मैथिली", speech: "hi-IN", welcome: (c) => `प्रणाम ${c} बाबू, विमल नर्सरी ऐप में स्वागत अछि।`, ask: "अहाँक नाम की अछि?", ok: "हँ, हम सही छी।" },
-      "awa-IN": { name: "अवधी", speech: "hi-IN", welcome: (c) => `प्रणाम ${c} भैया, विमल नर्सरी ऐप में स्वागत है।`, ask: "तुम्हार का नाम है?", ok: "हाँ, हम सही हैं।" },
-      "hne-IN": { name: "छत्तीसगढ़ी", speech: "hi-IN", welcome: (c) => `जय जोहार ${c} बेटा, विमल नर्सरी ऐप में स्वागत हे।`, ask: "तोर नाम का हे?", ok: "हव, मैं सही हंव।" },
-      "en-IN":  { name: "English", speech: "en-IN", welcome: (c) => `Welcome ${c} to Vimal Nursery App.`, ask: "What is your name?", ok: "Yes, I am right." },
-      "te-IN":  { name: "తెలుగు", speech: "te-IN", welcome: (c) => `${c}, విమల్ నర్సరీ యాప్‌కు స్వాగతం.`, ask: "మీ పేరు ఏమిటి?", ok: "అవును, నేను సరైనదాన్ని." },
-      "mr-IN":  { name: "मराठी", speech: "mr-IN", welcome: (c) => `${c} बाळा, विमल नर्सरी अ‍ॅपमध्ये स्वागत आहे.`, ask: "तुमचे नाव काय आहे?", ok: "हो, मी बरोबर आहे." },
-      "bn-IN":  { name: "বাংলা", speech: "bn-IN", welcome: (c) => `${c}, বিমল নার্সারি অ্যাপে স্বাগতম।`, ask: "তোমার নাম কী?", ok: "হ্যাঁ, আমি ঠিক আছি।" },
-      "ta-IN":  { name: "தமிழ்", speech: "ta-IN", welcome: (c) => `${c}, விமல் நர்சரி ஆப்பிற்கு வரவேற்கிறோம்.`, ask: "உங்கள் பெயர் என்ன?", ok: "ஆம், நான் சரியாக இருக்கிறேன்." },
-      "gu-IN":  { name: "ગુજરાતી", speech: "gu-IN", welcome: (c) => `${c}, વિમલ નર્સરી એપમાં સ્વાગત છે.`, ask: "તમારું નામ શું છે?", ok: "હા, હું સાચો છું." },
-      "kn-IN":  { name: "ಕನ್ನಡ", speech: "kn-IN", welcome: (c) => `${c}, ವಿಮಲ್ ನರ್ಸರಿ ಆ್ಯಪ್‌ಗೆ ಸ್ವಾಗತ.`, ask: "ನಿಮ್ಮ ಹೆಸರೇನು?", ok: "ಹೌದು, ನಾನು ಸರಿ ಇದ್ದೇನೆ." },
-      "ml-IN":  { name: "മലയാളം", speech: "ml-IN", welcome: (c) => `${c}, വിമൽ നഴ്‌സറി ആപ്പിലേക്ക് സ്വാഗതം.`, ask: "നിങ്ങളുടെ പേരെന്താണ്?", ok: "അതെ, ഞാൻ ശരിയാണ്." },
-      "pa-IN":  { name: "ਪੰਜਾਬੀ", speech: "pa-IN", welcome: (c) => `${c} ਬੇਟਾ, ਵਿਮਲ ਨਰਸਰੀ ਐਪ ਵਿੱਚ ਸਵਾਗਤ ਹੈ।`, ask: "ਤੁਹਾਡਾ ਨਾਮ ਕੀ ਹੈ?", ok: "ਹਾਂ, ਮੈਂ ਸਹੀ ਹਾਂ।" },
-      "or-IN":  { name: "ଓଡ଼ିଆ", speech: "or-IN", welcome: (c) => `${c}, ବିମଲ ନର୍ସରୀ ଆପ୍‌କୁ ସ୍ୱାଗତ।`, ask: "ତୁମର ନାମ କଣ?", ok: "ହଁ, ମୁଁ ଠିକ୍ ଅଛି।" },
-      "as-IN":  { name: "অসমীয়া", speech: "as-IN", welcome: (c) => `${c}, বিমল নাৰ্চাৰী এপলৈ স্বাগতম।`, ask: "তোমাৰ নাম কি?", ok: "হয়, মই শুদ্ধ।" },
-      "ur-IN":  { name: "اردو", speech: "ur-IN", welcome: (c) => `${c} بیٹا، ومل نرسری ایپ میں خوش آمدید۔`, ask: "آپ کا نام کیا ہے؟", ok: "جی ہاں، میں صحیح ہوں۔" }
+      "hi-IN":  { name: "हिंदी", welcome: (c) => `${c} बेटा, विमल नर्सरी ऐप में आपका स्वागत है।`, ask: "बेटा आपका नाम क्या है?" },
+      "bgc-IN": { name: "हरियाणवी", welcome: (c) => `राम-राम ${c} बेटा, विमल नर्सरी ऐप में थारा स्वागत है।`, ask: "बेटा थारा के नाम है?" },
+      "rwr-IN": { name: "राजस्थानी", welcome: (c) => `खम्मा घणी ${c} बेटा, विमल नर्सरी ऐप में थारो स्वागत है।`, ask: "बेटा थारो नाम के है?" },
+      "mwr-IN": { name: "मारवाड़ी", welcome: (c) => `घणी खम्मा ${c} बेटा, विमल नर्सरी ऐप में स्वागत है।`, ask: "बेटा थारो नाम के है?" },
+      "bra-IN": { name: "ब्रज", welcome: (c) => `राधे-राधे ${c} लाला, विमल नर्सरी ऐप में स्वागत है।`, ask: "लाला तेरो नाम का है?" },
+      "bho-IN": { name: "भोजपुरी", welcome: (c) => `प्रणाम ${c} बाबू, विमल नर्सरी ऐप में रउआ स्वागत बा।`, ask: "बाबू तोहार का नाम बा?" },
+      "mai-IN": { name: "मैथिली", welcome: (c) => `प्रणाम ${c} बाबू, विमल नर्सरी ऐप में स्वागत अछि।`, ask: "अहाँक नाम की अछि?" },
+      "awa-IN": { name: "अवधी", welcome: (c) => `प्रणाम ${c} भैया, विमल नर्सरी ऐप में स्वागत है।`, ask: "तुम्हार का नाम है?" },
+      "hne-IN": { name: "छत्तीसगढ़ी", welcome: (c) => `जय जोहार ${c} बेटा, विमल नर्सरी ऐप में स्वागत हे।`, ask: "तोर नाम का हे?" },
+      "en-IN":  { name: "English", welcome: (c) => `Welcome ${c} to Vimal Nursery App.`, ask: "What is your name?" },
+      "te-IN":  { name: "తెలుగు", welcome: (c) => `${c}, విమల్ నర్సరీ యాప్‌కు స్వాగతం.`, ask: "మీ పేరు ఏమిటి?" },
+      "mr-IN":  { name: "मराठी", welcome: (c) => `${c} बाळा, विमल नर्सरी अ‍ॅपमध्ये स्वागत आहे.`, ask: "तुमचे नाव काय आहे?" },
+      "bn-IN":  { name: "বাংলা", welcome: (c) => `${c}, বিমল নার্সারি অ্যাপে স্বাগতম।`, ask: "তোমার নাম কী?" },
+      "ta-IN":  { name: "தமிழ்", welcome: (c) => `${c}, விமல் நர்சரி ஆப்பிற்கு வரவேற்கிறோம்.`, ask: "உங்கள் பெயர் என்ன?" },
+      "gu-IN":  { name: "ગુજરાતી", welcome: (c) => `${c}, વિમલ નર્સરી એપમાં સ્વાગત છે.`, ask: "તમારું નામ શું છે?" },
+      "kn-IN":  { name: "ಕನ್ನಡ", welcome: (c) => `${c}, ವಿಮಲ್ ನರ್ಸರಿ ಆ್ಯಪ್‌ಗೆ ಸ್ವಾಗತ.`, ask: "ನಿಮ್ಮ ಹೆಸರೇನು?" },
+      "ml-IN":  { name: "മലയാളം", welcome: (c) => `${c}, വിമൽ നഴ്‌സറി ആപ്പിലേക്ക് സ്വാഗതം.`, ask: "നിങ്ങളുടെ പേരെന്താണ്?" },
+      "pa-IN":  { name: "ਪੰਜਾਬੀ", welcome: (c) => `${c} ਬੇਟਾ, ਵਿਮਲ ਨਰਸਰੀ ਐਪ ਵਿੱਚ ਸਵਾਗਤ ਹੈ।`, ask: "ਤੁਹਾਡਾ ਨਾਮ ਕੀ ਹੈ?" },
+      "or-IN":  { name: "ଓଡ଼ିଆ", welcome: (c) => `${c}, ବିମଲ ନର୍ସରୀ ଆପ୍‌କୁ ସ୍ୱାଗତ।`, ask: "ତୁମର ନାମ କଣ?" },
+      "as-IN":  { name: "অসমীয়া", welcome: (c) => `${c}, বিমল নাৰ্চাৰী এপলৈ স্বাগতম।`, ask: "তোমাৰ নাম কি?" },
+      "ur-IN":  { name: "اردو", welcome: (c) => `${c} بیٹا، ومل نرسری ایپ میں خوش آمدید۔`, ask: "آپ کا نام کیا ہے؟" }
     };
 
     const AUDIO_FILES = {
@@ -340,14 +302,7 @@
       tap: "audio/tap.mp3"
     };
 
-    const VOICES = [
-      ["ladySoft",    "1. 👩 लेडीज़ (कोमल)",  { male: false, pitch: 1.18, rate: 0.92, vol: 1.0 }],
-      ["ladyTeacher", "2. 👩‍🏫 लेडीज़ (मैडम)",  { male: false, pitch: 1.08, rate: 0.95, vol: 1.0 }],
-      ["boySweet",    "3. 🧒 बॉयज़ (प्यारा)",  { male: true,  pitch: 1.08, rate: 0.96, vol: 1.0 }],
-      ["boyCoach",    "4. 👦 बॉयज़ (जोशिला)", { male: true,  pitch: 0.96, rate: 1.00, vol: 1.0 }]
-    ];
     const COLORS = [["#fee2e2","#dc2626"],["#fef3c7","#d97706"],["#dcfce7","#16a34a"],["#e0f2fe","#0284c7"],["#ede9fe","#7c3aed"],["#fce7f3","#db2777"]];
-
     const NUM_ITEMS = [
       ["1","एक (ऊँट)","🐪"],["2","दो (हाथी)","🐘"],["3","तीन (शेर)","🦁"],
       ["4","चार (घोड़ा)","🐎"],["5","पाँच (मोर)","🦚"],["6","छह (कछुआ)","🐢"],
@@ -367,7 +322,6 @@
       "प":["पतंग","🪁"], "फ":["फल","🍓"], "ब":["बकरी","🐐"], "भ":["भालू","🐻"], "म":["मछली","🐠"], "ज्ञ":["ज्ञानी","📚"]
     };
     const HI_NUM = ["","एक","दो","तीन","चार","पाँच","छह","सात","आठ","नौ","दस"];
-
     const ALL_NUM = Array.from({length:100}, (_,i)=>String(i+1));
     const ALL_ABC = Object.keys(ABC_ITEMS);
     const ALL_HI = Object.keys(HI_ITEMS);
@@ -379,181 +333,48 @@
       colors:    { stage: 0, streak: 0, ranges: [4, 6] }
     };
 
-    let currentLang = "hi-IN";
-    let audioOn = true, voiceKey = localStorage.getItem(VOICE_KEY) || "ladySoft", stars = 0, qCat = "numbers", lastQ = "", tIdx = 0, penColor = "#16a34a", ctxAudio = null;
-    let cachedVoices = [];
+    let currentLang = "hi-IN", audioOn = true, stars = 0, qCat = "numbers", tIdx = 0, penColor = "#16a34a", ctxAudio = null;
     const T_LIST = ["1","2","3","4","5","6","7","8","9","A","B","C","अ","क","ज्ञ"];
 
-    function showIssue(msg, level = "warn") {
-      const banner = document.getElementById("diag-banner");
-      if (!banner) return;
-      banner.textContent = "⚠️ कमी / त्रुटि: " + msg;
-      banner.className = "diag-banner " + level;
+    function showErr(msg) {
+      const el = document.getElementById("err-top");
+      el.textContent = "⚠️ कमी / त्रुटि: " + msg;
+      el.style.display = "block";
     }
-
-    function clearIssue() {
-      const banner = document.getElementById("diag-banner");
-      if (!banner) return;
-      banner.textContent = "";
-      banner.className = "diag-banner";
+    function clearErr() {
+      const el = document.getElementById("err-top");
+      el.textContent = "";
+      el.style.display = "none";
     }
+    window.onerror = (m) => showErr(m || "पेज त्रुटि");
 
-    window.addEventListener("error", (e) => {
-      showIssue(`पेज में त्रुटि आई है: ${e.message || "अज्ञात त्रुटि"}`, "err");
-    });
-    window.addEventListener("unhandledrejection", (e) => {
-      const reason = e && e.reason && (e.reason.message || String(e.reason)) || "अज्ञात समस्या";
-      showIssue(`ऑडियो/नेटवर्क त्रुटि: ${reason}`, "err");
-    });
-
-    function loadVoices() {
-      if ("speechSynthesis" in window) cachedVoices = window.speechSynthesis.getVoices() || [];
-    }
-
-    function pickBestVoice(cfg) {
-      const list = cachedVoices.length ? cachedVoices : (("speechSynthesis" in window) ? (window.speechSynthesis.getVoices() || []) : []);
-      if (!list.length) return null;
-      const pack = LANG_PACK[currentLang] || LANG_PACK["hi-IN"];
-      const prefix = pack.speech.split("-")[0].toLowerCase();
-      const langMatches = list.filter(v => (v.lang || "").toLowerCase().startsWith(prefix));
-      const pool = langMatches.length
-        ? langMatches
-        : (list.filter(v => (v.lang || "").toLowerCase().startsWith("hi")).length
-            ? list.filter(v => (v.lang || "").toLowerCase().startsWith("hi"))
-            : list);
-      if (cfg.male) return pool.find(v => /male|ravi|hemant|prabhat|david|rishabh/i.test(v.name)) || pool[pool.length - 1];
-      return pool.find(v => /female|kalpana|lekha|swara|heera|priya|aditi|samantha/i.test(v.name)) || pool[0];
-    }
-
-    function unlockAudio() {
+    function chime(kind = "tap") {
+      if (!audioOn) return;
+      const file = AUDIO_FILES[kind];
+      if (file) {
+        const a = new Audio(file);
+        a.play().catch(() => {});
+      }
       try {
         ctxAudio = ctxAudio || new (window.AudioContext || window.webkitAudioContext)();
         if (ctxAudio.state === "suspended") ctxAudio.resume().catch(() => {});
-      } catch {}
-      loadVoices();
+        const now = ctxAudio.currentTime;
+        const notes = kind === "correct" ? [523, 659, 784] : kind === "wrong" ? [280, 220] : [587];
+        notes.forEach((freq, i) => {
+          const o = ctxAudio.createOscillator(), g = ctxAudio.createGain();
+          o.type = "sine"; o.frequency.value = freq;
+          g.gain.setValueAtTime(0.055, now + i * 0.11);
+          g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.11 + 0.18);
+          o.connect(g); g.connect(ctxAudio.destination);
+          o.start(now + i * 0.11); o.stop(now + i * 0.11 + 0.19);
+        });
+      } catch (e) { showErr("ऑडियो नहीं चल सका: " + e.message); }
     }
 
-    function beepFallback(ok = true) {
-      if (!audioOn) return;
-      try {
-        unlockAudio();
-        const o = ctxAudio.createOscillator(), g = ctxAudio.createGain();
-        o.connect(g); g.connect(ctxAudio.destination);
-        o.frequency.value = ok ? 540 : 240; g.gain.value = 0.04;
-        o.start(); o.stop(ctxAudio.currentTime + 0.10);
-      } catch {}
-    }
-
-    function speakWithTTS(text, ok = true) {
-      if (!("speechSynthesis" in window)) {
-        document.getElementById("status").textContent = text + " (ब्राउज़र में TTS नहीं है)";
-        showIssue("इस ब्राउज़र में बोलने वाली आवाज़ (TTS) का समर्थन नहीं है।", "err");
-        beepFallback(ok);
-        return;
-      }
-      loadVoices();
-      const pack = LANG_PACK[currentLang] || LANG_PACK["hi-IN"];
-      const cfg = (VOICES.find(v => v[0] === voiceKey) || VOICES[0])[2];
-      const chosen = pickBestVoice(cfg);
-
-      try { window.speechSynthesis.cancel(); } catch {}
-      const u = new SpeechSynthesisUtterance(text);
-      if (chosen) {
-        u.voice = chosen;
-        u.lang = chosen.lang || pack.speech;
-      } else {
-        u.lang = pack.speech;
-      }
-      u.pitch = cfg.pitch;
-      u.rate = cfg.rate;
-      u.volume = cfg.vol;
-
-      let started = false;
-      u.onstart = () => {
-        started = true;
-        clearIssue();
-      };
-      u.onerror = (ev) => {
-        if (!started) {
-          const reason = ev && ev.error ? ` (${ev.error})` : "";
-          document.getElementById("status").textContent = text + " (आवाज़ ब्लॉक है)";
-          showIssue(`इस ब्राउज़र/पेज पर बोलने की आवाज़ ब्लॉक या अटक रही है${reason}। Chrome Incognito या Site Settings में Sound चेक करें।`, "err");
-          beepFallback(ok);
-        }
-      };
-
-      setTimeout(() => {
-        try {
-          window.speechSynthesis.resume();
-          window.speechSynthesis.speak(u);
-          setTimeout(() => {
-            if (!started && audioOn && cachedVoices.length === 0) {
-              showIssue("फ़ोन की TTS आवाज़ें अभी लोड नहीं हुई हैं — कृपया फ़ोन की Text-to-speech सेटिंग में Hindi (India) जांचें।", "warn");
-            }
-          }, 900);
-        } catch {
-          document.getElementById("status").textContent = text + " (आवाज़ नहीं चल सकी)";
-          showIssue("आवाज़ चलाने में त्रुटि आई है (speak() नहीं चल सका)।", "err");
-          beepFallback(ok);
-        }
-      }, 80);
-    }
-
-    function say(text, ok = true, audioKey = "") {
+    function say(text, kind = "tap") {
       document.getElementById("status").textContent = text;
-      if (!audioOn) {
-        showIssue("आवाज़ बंद (🔇 OFF) है — बोलने के लिए ऊपर 🔊 ON दबाएँ।", "warn");
-        return;
-      }
-
-      const fileSrc = audioKey && AUDIO_FILES[audioKey];
-      if (fileSrc) {
-        const audio = new Audio(fileSrc);
-        audio.play().then(() => clearIssue()).catch(() => speakWithTTS(text, ok));
-        return;
-      }
-      speakWithTTS(text, ok);
-    }
-
-    function listenSpeech(onResult, promptMsg = "बोलिए...") {
-      unlockAudio();
-      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SR) {
-        showIssue("इस ब्राउज़र में बोलकर लिखने (माइक) की सुविधा नहीं है, कृपया टाइप करें।", "warn");
-        return say("इस ब्राउज़र में बोलकर लिखने की सुविधा नहीं है, कृपया टाइप करें।", false);
-      }
-      const rec = new SR();
-      rec.lang = (LANG_PACK[currentLang] || LANG_PACK["hi-IN"]).speech;
-      rec.interimResults = false;
-      say(promptMsg);
-      rec.onresult = (e) => {
-        clearIssue();
-        const txt = (e.results[0] && e.results[0][0] && e.results[0][0].transcript || "").trim();
-        if (txt) onResult(txt);
-      };
-      rec.onerror = (ev) => {
-        const code = ev && ev.error ? ev.error : "unknown";
-        showIssue(`माइक नहीं चल सका (${code}) — माइक्रोफ़ोन अनुमति जांचें।`, "err");
-        say("आवाज़ साफ़ नहीं आई, फिर से बोलें या टाइप करें।", false);
-      };
-      rec.start();
-    }
-
-    function keySafe(k) { return VOICES.some(v => v[0] === k) ? k : "ladySoft"; }
-
-    function renderVoices() {
-      const box = document.getElementById("voice-grid"); box.innerHTML = "";
-      VOICES.forEach(([k, label]) => {
-        const b = document.createElement("button");
-        b.type = "button"; b.className = "voice-btn" + (k === voiceKey ? " active" : "");
-        b.textContent = label;
-        b.onclick = () => {
-          voiceKey = k; localStorage.setItem(VOICE_KEY, keySafe(k));
-          renderVoices();
-          say(`${LANG_PACK[currentLang].ok} ${label}`, true, "tap");
-        };
-        box.appendChild(b);
-      });
+      if (!audioOn) { showErr("आवाज़ बंद (🔇 OFF) है — बोलने/साउंड के लिए ऊपर 🔊 ON दबाएँ।"); return; }
+      chime(kind);
     }
 
     function fillNumGrid() {
@@ -562,7 +383,7 @@
         const [bg, fg] = COLORS[i % COLORS.length];
         const d = document.createElement("div"); d.className = "tile"; d.style.background = bg;
         d.innerHTML = `<div class="pic">${pic}</div><div class="big" style="color:${fg}">${big}</div><div class="sub">${sub}</div>`;
-        d.onclick = () => { stars++; document.getElementById("stars").textContent = `⭐ ${stars}`; say(`${big}, ${sub}`, true, "tap"); };
+        d.onclick = () => { stars++; document.getElementById("stars").textContent = `⭐ ${stars}`; say(`${big}, ${sub}`, "tap"); };
         el.appendChild(d);
       });
     }
@@ -574,7 +395,7 @@
         const [bg, fg] = COLORS[i % COLORS.length];
         const d = document.createElement("div"); d.className = "tile"; d.style.background = bg;
         d.innerHTML = `<div class="pic">${pic}</div><div class="big" style="color:${fg}">${ch}</div><div class="sub">${ch} for ${word}</div>`;
-        d.onclick = () => { stars++; document.getElementById("stars").textContent = `⭐ ${stars}`; showReveal(ch, pic, `${ch} for ${word}`); say(`${ch} for ${word}`, true, "tap"); };
+        d.onclick = () => { stars++; document.getElementById("stars").textContent = `⭐ ${stars}`; showReveal(ch, pic, `${ch} for ${word}`); say(`${ch} for ${word}`, "tap"); };
         el.appendChild(d);
       });
     }
@@ -586,7 +407,7 @@
         const [bg, fg] = COLORS[i % COLORS.length];
         const d = document.createElement("div"); d.className = "tile"; d.style.background = bg;
         d.innerHTML = `<div class="pic">${pic}</div><div class="big" style="color:${fg}">${ch}</div><div class="sub">${ch} से ${word}</div>`;
-        d.onclick = () => { stars++; document.getElementById("stars").textContent = `⭐ ${stars}`; say(`${ch} से ${word}`, true, "tap"); };
+        d.onclick = () => { stars++; document.getElementById("stars").textContent = `⭐ ${stars}`; say(`${ch} से ${word}`, "tap"); };
         el.appendChild(d);
       });
     }
@@ -600,8 +421,7 @@
     }
 
     function renderTables() {
-      const hiWrap = document.getElementById("sec-tables-hi");
-      const enWrap = document.getElementById("sec-tables-en");
+      const hiWrap = document.getElementById("sec-tables-hi"), enWrap = document.getElementById("sec-tables-en");
       hiWrap.innerHTML = ""; enWrap.innerHTML = "";
       for (let n = 1; n <= 10; n++) {
         const hiCard = document.createElement("div"); hiCard.className = "table-card"; hiCard.innerHTML = `<strong>${n} का पहाड़ा (हिंदी)</strong>`;
@@ -611,11 +431,11 @@
         for (let m = 1; m <= 10; m++) {
           const hb = document.createElement("button"); hb.type = "button"; hb.className = "line-pill";
           hb.textContent = `${HI_NUM[n] || n} × ${HI_NUM[m] || m} = ${n * m}`;
-          hb.onclick = () => { stars++; document.getElementById("stars").textContent = `⭐ ${stars}`; say(`${n} गुना ${m} बराबर ${n * m}`, true, "tap"); };
+          hb.onclick = () => { stars++; document.getElementById("stars").textContent = `⭐ ${stars}`; say(`${n} गुना ${m} बराबर ${n * m}`, "tap"); };
           hiGrid.appendChild(hb);
           const eb = document.createElement("button"); eb.type = "button"; eb.className = "line-pill";
           eb.textContent = `${n} × ${m} = ${n * m}`;
-          eb.onclick = () => { stars++; document.getElementById("stars").textContent = `⭐ ${stars}`; say(`${n} times ${m} is ${n * m}`, true, "tap"); };
+          eb.onclick = () => { stars++; document.getElementById("stars").textContent = `⭐ ${stars}`; say(`${n} times ${m} is ${n * m}`, "tap"); };
           enGrid.appendChild(eb);
         }
         hiCard.appendChild(hiGrid); hiWrap.appendChild(hiCard);
@@ -636,8 +456,8 @@
       }
       opts.sort(() => Math.random() - 0.5);
       const name = (localStorage.getItem("vn_child") || "बेटा").trim();
-      lastQ = `${name} बेटा, इनमें ${ans} कौन सा है?`;
-      document.getElementById("q-text").textContent = `लेवल ${st.stage + 1} • ${lastQ}`;
+      const qText = `${name} बेटा, इनमें ${ans} कौन सा है?`;
+      document.getElementById("q-text").textContent = `लेवल ${st.stage + 1} • ${qText}`;
       document.getElementById("q-fb").textContent = `लगातार सही: ${st.streak}/3`;
       const box = document.getElementById("q-opts"); box.innerHTML = "";
       opts.forEach(o => {
@@ -650,24 +470,21 @@
             else if (qCat === "varnamala" && HI_ITEMS[o]) { pic = HI_ITEMS[o][1]; phrase = `${o} से ${HI_ITEMS[o][0]}`; }
             else if (qCat === "numbers") { const found = NUM_ITEMS.find(x => x[0] === o); if (found) { pic = found[2]; phrase = found[1]; } }
             showReveal(o, pic, phrase);
-
             let msg = `शाबाश ${name} बेटा! ${phrase}।`;
             if (st.streak >= 3 && st.stage < st.ranges.length - 1) { st.stage++; st.streak = 0; msg = `वाह! ${phrase} — लेवल ${st.stage + 1} खुल गया।`; }
-            document.getElementById("q-fb").textContent = msg; say(msg, true, "correct");
+            document.getElementById("q-fb").textContent = msg; say(msg, "correct");
             setTimeout(buildQuiz, 2200);
           } else {
             b.classList.add("opt-err"); st.streak = 0;
-            const msg = `${name} बेटा, आप गलत बोल रहे हो, आप और भी अच्छा कर सकते हो, आप पहचान सकते हो, आप में काबिलियत है!`;
-            document.getElementById("q-fb").textContent = msg; say(msg, false, "wrong");
+            const msg = `${name} बेटा, आप गलत बोल रहे हो, आप और भी अच्छा कर सकते हो, आप पहचान सकते हो!`;
+            document.getElementById("q-fb").textContent = msg; say(msg, "wrong");
           }
         };
         box.appendChild(b);
       });
-      say(lastQ, true);
     }
 
-    const canvas = document.getElementById("trace");
-    const ctx = canvas.getContext("2d");
+    const canvas = document.getElementById("trace"), ctx = canvas.getContext("2d");
     let drawing = false;
     function drawT() {
       const g = T_LIST[tIdx % T_LIST.length];
@@ -678,57 +495,32 @@
       ctx.fillStyle = "#dcfce7"; ctx.fillText(g, canvas.width/2, canvas.height/2 + 8);
     }
     canvas.addEventListener("pointerdown", e => {
-      unlockAudio(); drawing = true;
-      const r = canvas.getBoundingClientRect();
-      ctx.beginPath();
-      ctx.moveTo((e.clientX-r.left)*canvas.width/r.width, (e.clientY-r.top)*canvas.height/r.height);
+      drawing = true; const r = canvas.getBoundingClientRect();
+      ctx.beginPath(); ctx.moveTo((e.clientX-r.left)*canvas.width/r.width, (e.clientY-r.top)*canvas.height/r.height);
       ctx.lineWidth = 16; ctx.lineCap = "round"; ctx.strokeStyle = penColor;
     });
     canvas.addEventListener("pointermove", e => {
-      if (!drawing) return;
-      const r = canvas.getBoundingClientRect();
-      ctx.lineTo((e.clientX-r.left)*canvas.width/r.width, (e.clientY-r.top)*canvas.height/r.height);
-      ctx.stroke();
+      if (!drawing) return; const r = canvas.getBoundingClientRect();
+      ctx.lineTo((e.clientX-r.left)*canvas.width/r.width, (e.clientY-r.top)*canvas.height/r.height); ctx.stroke();
     });
     window.addEventListener("pointerup", () => drawing = false);
     document.querySelectorAll(".pen-dot").forEach(dot => {
-      dot.onclick = () => {
-        penColor = dot.dataset.color;
-        document.querySelectorAll(".pen-dot").forEach(d => d.classList.toggle("active", d === dot));
-      };
+      dot.onclick = () => { penColor = dot.dataset.color; document.querySelectorAll(".pen-dot").forEach(d => d.classList.toggle("active", d === dot)); };
     });
     document.getElementById("t-clear").onclick = drawT;
-    document.getElementById("t-next").onclick = () => { tIdx++; drawT(); say(`${T_LIST[tIdx % T_LIST.length]} पर उंगली फेरें`, true, "tap"); };
+    document.getElementById("t-next").onclick = () => { tIdx++; drawT(); say(`${T_LIST[tIdx % T_LIST.length]} पर उंगली फेरें`, "tap"); };
 
     function openTab(tab) {
       document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
       ["num","abcd","hi","tables-hi","tables-en","quiz","trace"].forEach(k => {
         const el = document.getElementById("sec-" + k);
-        if (!el) return;
-        el.style.display = k === tab ? (["num","abcd","hi"].includes(k) ? "grid" : "block") : "none";
+        if (el) el.style.display = k === tab ? (["num","abcd","hi"].includes(k) ? "grid" : "block") : "none";
       });
       if (tab === "quiz") buildQuiz();
       if (tab === "trace") drawT();
     }
 
-    function handleVoiceCommand(raw) {
-      const t = raw.toLowerCase();
-      if (document.getElementById("app").style.display === "none") {
-        document.getElementById("child-name").value = raw;
-        return say(`नाम सुना: ${raw}`, true, "tap");
-      }
-      if (t.includes("गिनती") || t.includes("count") || t.includes("number")) { openTab("num"); return say("गिनती शुरू हो गई है।", true, "tap"); }
-      if (t.includes("abcd") || t.includes("ए बी सी") || t.includes("इंग्लिश")) { openTab("abcd"); return say("ABCD शुरू हो गई है।", true, "tap"); }
-      if (t.includes("अ") || t.includes("ज्ञानी") || t.includes("हिंदी")) { openTab("hi"); return say("अ से ज्ञानी शुरू हो गया है।", true, "tap"); }
-      if (t.includes("english") || t.includes("table")) { openTab("tables-en"); return say("English tables खुल गए हैं।", true, "tap"); }
-      if (t.includes("पहाड़")) { openTab("tables-hi"); return say("हिंदी पहाड़े खुल गए हैं।", true, "tap"); }
-      if (t.includes("क्विज़") || t.includes("quiz")) { openTab("quiz"); return say("क्विज़ शुरू हो गया है।", true, "tap"); }
-      if (t.includes("ट्रेस") || t.includes("ड्राइंग") || t.includes("draw")) { openTab("trace"); return say("ड्राइंग बोर्ड खुल गया है।", true, "tap"); }
-      say(`आपने कहा "${raw}" — आप गिनती, ABCD, अ-ज्ञानी, पहाड़े, क्विज़ या ड्राइंग बोल सकते हैं।`, true);
-    }
-
-    const nbInput = document.getElementById("nb-file");
-    const nbPrev = document.getElementById("nb-preview");
+    const nbInput = document.getElementById("nb-file"), nbPrev = document.getElementById("nb-preview");
     let nbObjectUrl = "";
     nbInput.onchange = () => {
       const f = nbInput.files && nbInput.files[0]; if (!f) return;
@@ -736,19 +528,18 @@
       nbObjectUrl = URL.createObjectURL(f); nbPrev.src = nbObjectUrl; nbPrev.style.display = "block";
     };
     document.getElementById("nb-check-btn").onclick = () => {
-      unlockAudio();
-      const f = nbInput.files && nbInput.files[0]; if (!f) return say("पहले होमवर्क की फोटो डालें बेटा।", false);
+      const f = nbInput.files && nbInput.files[0]; if (!f) return showErr("पहले होमवर्क की फोटो डालें बेटा।");
       const name = (localStorage.getItem("vn_child") || "बेटा").trim();
       const img = new Image();
       img.onload = () => {
         const c = document.createElement("canvas"); c.width = 200; c.height = 200;
         const x = c.getContext("2d"); x.drawImage(img, 0, 0, 200, 200);
-        const d = x.getImageData(0, 0, 200, 200).data;
+        const d = x.getImageData(0,0,200,200).data;
         let sum = 0, dark = 0, borderDark = 0, total = 200 * 200;
         for (let y = 0; y < 200; y++) {
           for (let px = 0; px < 200; px++) {
             const idx = (y * 200 + px) * 4;
-            const lum = (d[idx] + d[idx + 1] + d[idx + 2]) / 3;
+            const lum = (d[idx] + d[idx+1] + d[idx+2]) / 3;
             sum += lum;
             if (lum < 170) { dark++; if (px < 12 || px > 187 || y < 12 || y > 187) borderDark++; }
           }
@@ -757,14 +548,13 @@
         if (sum / total < 80) issues.push("फोटो बहुत अँधेरी है — रोशनी में दोबारा फोटो लें।");
         if (dark / total < 0.03) issues.push("लिखाई बहुत हल्की है — पेंसिल या पेन से थोड़ा गाढ़ा लिखें।");
         if (borderDark > dark * 0.45) issues.push("कॉपी के किनारे कटे हुए हैं — पूरा पेज फ्रेम में रखें।");
-        const res = document.getElementById("nb-result");
-        const isOk = issues.length === 0;
+        const res = document.getElementById("nb-result"), isOk = issues.length === 0;
         if (isOk) { stars += 2; document.getElementById("stars").textContent = `⭐ ${stars}`; }
         const msg = isOk
           ? `${name} बेटा, आपने जो होमवर्क किया है वह सही किया है! लिखाई साफ़ और संतुलित दिख रही है।`
           : `${name} बेटा, होमवर्क में ये गलतियाँ/सुधार हैं: ${issues.join(" ")}`;
         res.textContent = msg; res.className = "nb-result" + (isOk ? "" : " nb-err"); res.style.display = "block";
-        say(msg, isOk, isOk ? "correct" : "wrong");
+        say(msg, isOk ? "correct" : "wrong");
       };
       img.src = nbObjectUrl || URL.createObjectURL(f);
     };
@@ -777,62 +567,40 @@
       const pack = LANG_PACK[currentLang];
       document.getElementById("gate-title").textContent = pack.ask;
       document.getElementById("sub-title").textContent = `भाषा: ${pack.name} • निर्माता: विमल`;
-      say(`${pack.name} • ${pack.ok}`, true, "tap");
+      say(`भाषा: ${pack.name}`, "tap");
     };
 
     document.getElementById("mute-btn").onclick = () => {
       audioOn = !audioOn;
       document.getElementById("mute-btn").textContent = audioOn ? "🔊 ON" : "🔇 OFF";
       document.getElementById("mute-btn").className = "btn " + (audioOn ? "btn-on" : "btn-soft");
-      if (audioOn) { clearIssue(); say(LANG_PACK[currentLang].ok, true, "tap"); }
-      else { showIssue("आवाज़ बंद (🔇 OFF) है — बोलने के लिए ऊपर 🔊 ON दबाएँ।", "warn"); }
+      if (audioOn) { clearErr(); chime("tap"); }
+      else showErr("आवाज़ बंद (🔇 OFF) है — बोलने/साउंड के लिए ऊपर 🔊 ON दबाएँ।");
     };
-    document.getElementById("voice-toggle-btn").onclick = () => { unlockAudio(); const el = document.getElementById("voice-box"); el.style.display = el.style.display === "block" ? "none" : "block"; };
-    document.getElementById("test-voice-btn").onclick = () => say(LANG_PACK[currentLang].ok, true, "correct");
-    document.getElementById("cmd-mic-btn").onclick = () => listenSpeech(handleVoiceCommand, "बोलिए: गिनती, ABCD, अ-ज्ञानी, पहाड़े, क्विज़ या ड्राइंग...");
-    document.getElementById("mic-child-btn").onclick = () => listenSpeech(t => { document.getElementById("child-name").value = t; say(`${t}`, true, "tap"); }, LANG_PACK[currentLang].ask);
-    document.getElementById("mic-father-btn").onclick = () => listenSpeech(t => { document.getElementById("father-name").value = t; say(`${t}`, true, "tap"); }, "पापा का नाम बोलो...");
-    document.getElementById("q-replay").onclick = () => say(lastQ || LANG_PACK[currentLang].ok, true);
-    document.querySelectorAll(".qcat").forEach(b => b.onclick = () => { unlockAudio(); qCat = b.dataset.qc; document.querySelectorAll(".qcat").forEach(x => x.classList.toggle("active", x === b)); buildQuiz(); });
-    document.querySelectorAll(".tab-btn").forEach(b => b.onclick = () => { unlockAudio(); openTab(b.dataset.tab); });
+    document.querySelectorAll(".qcat").forEach(b => b.onclick = () => { qCat = b.dataset.qc; document.querySelectorAll(".qcat").forEach(x=>x.classList.toggle("active",x===b)); buildQuiz(); });
+    document.querySelectorAll(".tab-btn").forEach(b => b.onclick = () => openTab(b.dataset.tab));
 
     document.getElementById("start-btn").onclick = () => {
-      unlockAudio();
       const child = document.getElementById("child-name").value.trim();
       const father = document.getElementById("father-name").value.trim();
-      if (!child) return say(LANG_PACK[currentLang].ask, false);
+      if (!child) return showErr(LANG_PACK[currentLang].ask);
+      clearErr();
       localStorage.setItem("vn_child", child);
       document.getElementById("badge").textContent = father ? `${child} • पिता: ${father}` : child;
       document.getElementById("gate").style.display = "none";
       document.getElementById("app").style.display = "block";
       fillNumGrid(); fillAbcdGrid(); fillHiGrid(); renderTables(); openTab("num");
-      say(LANG_PACK[currentLang].welcome(child), true, "welcome");
+      say(LANG_PACK[currentLang].welcome(child), "welcome");
     };
 
     document.getElementById("reset-name-btn").onclick = () => {
       localStorage.removeItem("vn_child");
       document.getElementById("app").style.display = "none"; document.getElementById("gate").style.display = "block";
       document.getElementById("child-name").value = ""; document.getElementById("father-name").value = "";
-      say(LANG_PACK[currentLang].ask, true);
+      say(LANG_PACK[currentLang].ask, "tap");
     };
 
-    if ("speechSynthesis" in window) {
-      loadVoices();
-      window.speechSynthesis.onvoiceschanged = () => {
-        loadVoices();
-        if (cachedVoices.length > 0) clearIssue();
-      };
-      setTimeout(() => {
-        loadVoices();
-        if (cachedVoices.length === 0) {
-          showIssue("ब्राउज़र में TTS आवाज़ें अभी नहीं मिलीं — आवाज़ चलने पर यहाँ कारण दिखेगा।", "warn");
-        }
-      }, 1200);
-    } else {
-      showIssue("इस ब्राउज़र में बोलने वाली आवाज़ (speechSynthesis) उपलब्ध नहीं है।", "err");
-    }
     if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
-    renderVoices();
   </script>
 </body>
 </html>
