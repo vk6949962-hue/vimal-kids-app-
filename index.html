@@ -35,6 +35,28 @@
       min-height: 100vh;
       padding-bottom: 72px;
     }
+    .diag-banner {
+      display: none;
+      background: #fef2f2;
+      color: #991b1b;
+      border-bottom: 2px solid #ef4444;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 800;
+      line-height: 1.45;
+    }
+    .diag-banner.warn {
+      display: block;
+      background: #fffbeb;
+      color: #92400e;
+      border-bottom-color: #f59e0b;
+    }
+    .diag-banner.err {
+      display: block;
+      background: #fef2f2;
+      color: #991b1b;
+      border-bottom-color: #ef4444;
+    }
     header {
       background: linear-gradient(135deg, #16a34a, #0d9488);
       color: #fff;
@@ -131,6 +153,8 @@
 </head>
 <body>
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MQRVH8GX" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+  <div id="diag-banner" class="diag-banner" role="alert" aria-live="polite"></div>
 
   <header>
     <div>
@@ -264,6 +288,11 @@
       </div>
 
       <aside class="side-stack">
+        <div class="help-box">
+          <div><strong>💬 WhatsApp हेल्प सेंटर</strong><br />नंबर: <strong>6377593850</strong></div>
+          <a class="wa-btn" href="https://wa.me/916377593850?text=%E0%A4%87%E0%A4%B8%20%E0%A4%8F%E0%A4%AA%20%E0%A4%AE%E0%A5%87%E0%A4%82%20%E0%A4%AF%E0%A4%B9%20%E0%A4%95%E0%A4%AE%E0%A5%80%20%E0%A4%B9%E0%A5%88%3A%20" target="_blank" rel="noopener">कमी लिखें</a>
+        </div>
+
         <div class="nb-box">
           <strong>📸 होमवर्क फोटो जांच</strong><br />
           <span>होमवर्क की फोटो डालें और पूछें: <em>"क्या मैडम यह सही किया है?"</em></span>
@@ -271,11 +300,6 @@
           <img id="nb-preview" class="nb-preview" alt="होमवर्क प्रीव्यू" />
           <button id="nb-check-btn" type="button" class="btn btn-primary" style="width:100%;margin-top:8px;">क्या मैडम यह सही किया है?</button>
           <div id="nb-result" class="nb-result"></div>
-        </div>
-
-        <div class="help-box">
-          <div><strong>💬 WhatsApp हेल्प सेंटर</strong><br />नंबर: <strong>6377593850</strong></div>
-          <a class="wa-btn" href="https://wa.me/916377593850?text=%E0%A4%87%E0%A4%B8%20%E0%A4%8F%E0%A4%AA%20%E0%A4%AE%E0%A5%87%E0%A4%82%20%E0%A4%AF%E0%A4%B9%20%E0%A4%95%E0%A4%AE%E0%A5%80%20%E0%A4%B9%E0%A5%88%3A%20" target="_blank" rel="noopener">कमी लिखें</a>
         </div>
       </aside>
     </div>
@@ -360,6 +384,28 @@
     let cachedVoices = [];
     const T_LIST = ["1","2","3","4","5","6","7","8","9","A","B","C","अ","क","ज्ञ"];
 
+    function showIssue(msg, level = "warn") {
+      const banner = document.getElementById("diag-banner");
+      if (!banner) return;
+      banner.textContent = "⚠️ कमी / त्रुटि: " + msg;
+      banner.className = "diag-banner " + level;
+    }
+
+    function clearIssue() {
+      const banner = document.getElementById("diag-banner");
+      if (!banner) return;
+      banner.textContent = "";
+      banner.className = "diag-banner";
+    }
+
+    window.addEventListener("error", (e) => {
+      showIssue(`पेज में त्रुटि आई है: ${e.message || "अज्ञात त्रुटि"}`, "err");
+    });
+    window.addEventListener("unhandledrejection", (e) => {
+      const reason = e && e.reason && (e.reason.message || String(e.reason)) || "अज्ञात समस्या";
+      showIssue(`ऑडियो/नेटवर्क त्रुटि: ${reason}`, "err");
+    });
+
     function loadVoices() {
       if ("speechSynthesis" in window) cachedVoices = window.speechSynthesis.getVoices() || [];
     }
@@ -399,7 +445,12 @@
     }
 
     function speakWithTTS(text, ok = true) {
-      if (!("speechSynthesis" in window)) return beepFallback(ok);
+      if (!("speechSynthesis" in window)) {
+        document.getElementById("status").textContent = text + " (ब्राउज़र में TTS नहीं है)";
+        showIssue("इस ब्राउज़र में बोलने वाली आवाज़ (TTS) का समर्थन नहीं है।", "err");
+        beepFallback(ok);
+        return;
+      }
       loadVoices();
       const pack = LANG_PACK[currentLang] || LANG_PACK["hi-IN"];
       const cfg = (VOICES.find(v => v[0] === voiceKey) || VOICES[0])[2];
@@ -416,26 +467,49 @@
       u.pitch = cfg.pitch;
       u.rate = cfg.rate;
       u.volume = cfg.vol;
-      u.onerror = () => beepFallback(ok);
+
+      let started = false;
+      u.onstart = () => {
+        started = true;
+        clearIssue();
+      };
+      u.onerror = (ev) => {
+        if (!started) {
+          const reason = ev && ev.error ? ` (${ev.error})` : "";
+          document.getElementById("status").textContent = text + " (आवाज़ ब्लॉक है)";
+          showIssue(`इस ब्राउज़र/पेज पर बोलने की आवाज़ ब्लॉक या अटक रही है${reason}। Chrome Incognito या Site Settings में Sound चेक करें।`, "err");
+          beepFallback(ok);
+        }
+      };
 
       setTimeout(() => {
         try {
           window.speechSynthesis.resume();
           window.speechSynthesis.speak(u);
+          setTimeout(() => {
+            if (!started && audioOn && cachedVoices.length === 0) {
+              showIssue("फ़ोन की TTS आवाज़ें अभी लोड नहीं हुई हैं — कृपया फ़ोन की Text-to-speech सेटिंग में Hindi (India) जांचें।", "warn");
+            }
+          }, 900);
         } catch {
+          document.getElementById("status").textContent = text + " (आवाज़ नहीं चल सकी)";
+          showIssue("आवाज़ चलाने में त्रुटि आई है (speak() नहीं चल सका)।", "err");
           beepFallback(ok);
         }
-      }, 65);
+      }, 80);
     }
 
     function say(text, ok = true, audioKey = "") {
       document.getElementById("status").textContent = text;
-      if (!audioOn) return;
+      if (!audioOn) {
+        showIssue("आवाज़ बंद (🔇 OFF) है — बोलने के लिए ऊपर 🔊 ON दबाएँ।", "warn");
+        return;
+      }
 
       const fileSrc = audioKey && AUDIO_FILES[audioKey];
       if (fileSrc) {
         const audio = new Audio(fileSrc);
-        audio.play().catch(() => speakWithTTS(text, ok));
+        audio.play().then(() => clearIssue()).catch(() => speakWithTTS(text, ok));
         return;
       }
       speakWithTTS(text, ok);
@@ -444,16 +518,24 @@
     function listenSpeech(onResult, promptMsg = "बोलिए...") {
       unlockAudio();
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SR) return say("इस ब्राउज़र में बोलकर लिखने की सुविधा नहीं है, कृपया टाइप करें।", false);
+      if (!SR) {
+        showIssue("इस ब्राउज़र में बोलकर लिखने (माइक) की सुविधा नहीं है, कृपया टाइप करें।", "warn");
+        return say("इस ब्राउज़र में बोलकर लिखने की सुविधा नहीं है, कृपया टाइप करें।", false);
+      }
       const rec = new SR();
       rec.lang = (LANG_PACK[currentLang] || LANG_PACK["hi-IN"]).speech;
       rec.interimResults = false;
       say(promptMsg);
       rec.onresult = (e) => {
+        clearIssue();
         const txt = (e.results[0] && e.results[0][0] && e.results[0][0].transcript || "").trim();
         if (txt) onResult(txt);
       };
-      rec.onerror = () => say("आवाज़ साफ़ नहीं आई, फिर से बोलें या टाइप करें।", false);
+      rec.onerror = (ev) => {
+        const code = ev && ev.error ? ev.error : "unknown";
+        showIssue(`माइक नहीं चल सका (${code}) — माइक्रोफ़ोन अनुमति जांचें।`, "err");
+        say("आवाज़ साफ़ नहीं आई, फिर से बोलें या टाइप करें।", false);
+      };
       rec.start();
     }
 
@@ -702,7 +784,8 @@
       audioOn = !audioOn;
       document.getElementById("mute-btn").textContent = audioOn ? "🔊 ON" : "🔇 OFF";
       document.getElementById("mute-btn").className = "btn " + (audioOn ? "btn-on" : "btn-soft");
-      if (audioOn) say(LANG_PACK[currentLang].ok, true, "tap");
+      if (audioOn) { clearIssue(); say(LANG_PACK[currentLang].ok, true, "tap"); }
+      else { showIssue("आवाज़ बंद (🔇 OFF) है — बोलने के लिए ऊपर 🔊 ON दबाएँ।", "warn"); }
     };
     document.getElementById("voice-toggle-btn").onclick = () => { unlockAudio(); const el = document.getElementById("voice-box"); el.style.display = el.style.display === "block" ? "none" : "block"; };
     document.getElementById("test-voice-btn").onclick = () => say(LANG_PACK[currentLang].ok, true, "correct");
@@ -735,7 +818,18 @@
 
     if ("speechSynthesis" in window) {
       loadVoices();
-      window.speechSynthesis.onvoiceschanged = loadVoices;
+      window.speechSynthesis.onvoiceschanged = () => {
+        loadVoices();
+        if (cachedVoices.length > 0) clearIssue();
+      };
+      setTimeout(() => {
+        loadVoices();
+        if (cachedVoices.length === 0) {
+          showIssue("ब्राउज़र में TTS आवाज़ें अभी नहीं मिलीं — आवाज़ चलने पर यहाँ कारण दिखेगा।", "warn");
+        }
+      }, 1200);
+    } else {
+      showIssue("इस ब्राउज़र में बोलने वाली आवाज़ (speechSynthesis) उपलब्ध नहीं है।", "err");
     }
     if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
     renderVoices();
