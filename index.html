@@ -695,6 +695,81 @@
     const savedFather = localStorage.getItem(FATHER_KEY);
     if (savedChild) document.getElementById("child-name-input").value = savedChild;
     if (savedFather) document.getElementById("father-name-input").value = savedFather;
-  </script>
+ const MANNERS_INDEX_KEY = "vimal_kids_manners_idx";
+
+const MANNERS_SETS = [
+  [
+    "स्कूल जाते टाइम माता-पिता के पैर छूने चाहिए और आशीर्वाद लेना चाहिए।",
+    "स्कूल से आते टाइम घर में किसी से उल्टा नहीं बोलना चाहिए, प्यार से बात करनी चाहिए।"
+  ],
+  [
+    "दादा-दादी और घर के बड़ों को देखकर नमस्ते करना चाहिए।",
+    "खाना खाने से पहले हाथ धोने चाहिए और थाली में खाना जूठा नहीं छोड़ना चाहिए।"
+  ],
+  [
+    "स्कूल में टीचर की बात ध्यान से सुननी चाहिए और क्लास में शोर नहीं मचाना चाहिए।",
+    "दोस्तों के साथ खिलौने बाँटकर खेलना चाहिए, झगड़ा नहीं करना चाहिए।"
+  ],
+  [
+    "कोई चीज़ मिले या मदद हो तो 'धन्यवाद' कहना चाहिए।",
+    "गलती हो जाए तो छिपाने के बजाय 'माफ़ कीजिए' बोलना चाहिए।"
+  ],
+  [
+    "रात को समय पर सोना चाहिए और सुबह जल्दी उठकर ब्रश-स्नान करना चाहिए।",
+    "अपने जूते-चप्पल और बस्ता सही जगह पर रखने चाहिए।"
+  ],
+  [
+    "घर में मेहमान आएँ तो मुस्कुराकर स्वागत करना चाहिए और पानी पूछना चाहिए।",
+    "बड़ों के बीच में काटकर नहीं बोलना चाहिए, अपनी बारी का इंतज़ार करना चाहिए।"
+  ],
+  [
+    "कभी झूठ नहीं बोलना चाहिए और किसी का मज़ाक नहीं उड़ाना चाहिए।",
+    "पशु-पक्षियों और पेड़-पौधों को नुकसान नहीं पहुँचाना चाहिए।"
+  ],
+  [
+    "स्कूल की प्रार्थना और राष्ट्रगान के समय सीधे खड़े होकर आदर करना चाहिए।",
+    "कॉपी-किताबें साफ रखनी चाहिए और पेज नहीं फाड़ने चाहिए।"
+  ],
+  [
+    "मम्मी-पापा थके हों तो छोटा-मोटा काम करके उनकी मदद करनी चाहिए।",
+    "भाई-बहन के साथ मिल-जुलकर रहना चाहिए और चीज़ें छीननी नहीं चाहिए।"
+  ],
+  [
+    "मोबाइल या टीवी ज़रूरत से ज़्यादा नहीं देखना चाहिए, आँखों का ध्यान रखना चाहिए।",
+    "हर दिन कुछ नया सीखने की कोशिश करनी चाहिए और बड़ों की सलाह माननी चाहिए।"
+  ]
+];
+
+let mannersInterval = null;
+let mannersIndex = Number(localStorage.getItem(MANNERS_INDEX_KEY) || "0") || 0;
+
+function speakMannersVoiceOnly() {
+  const childName = (localStorage.getItem(CHILD_KEY) || "तविष").trim() || "तविष";
+  const currentIdx = mannersIndex % MANNERS_SETS.length;
+  const pair = MANNERS_SETS[currentIdx];
+
+  mannersIndex += 1;
+  localStorage.setItem(MANNERS_INDEX_KEY, String(mannersIndex));
+
+  const audioKey = currentIdx % 2 === 0 ? "voice2" : "voice1";
+  playKidsAudio(audioKey, `${childName} बेटा: 1. ${pair[0]} 2. ${pair[1]}`);
+}
+
+function startMannersTimer() {
+  if (mannersInterval) clearInterval(mannersInterval);
+  mannersInterval = setInterval(() => {
+    const appScreen = document.getElementById("app-screen");
+    if (appScreen && appScreen.style.display !== "none") {
+      speakMannersVoiceOnly();
+    }
+  }, 3 * 60 * 1000);
+}
+
+const origOpenAppScreen = openAppScreen;
+openAppScreen = function() {
+  origOpenAppScreen();
+  startMannersTimer();
+};
+ </script>
 </body>
 </html>
