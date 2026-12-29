@@ -63,7 +63,6 @@
     .btn-green { background: #2ed573; color: #fff; }
     .btn-dark { background: #1f2937; color: #fff; }
 
-    /* स्टार्टिंग नाम पूछने का मोडल */
     .name-modal {
       position: fixed;
       inset: 0;
@@ -124,7 +123,6 @@
     .tile span.emoji { font-size: 1.7rem; }
     .tile.span-2 { grid-column: span 2; }
 
-    /* AI टीचर + बच्चे का AI फ़ोटो अवतार */
     .teacher-stage {
       display: flex;
       align-items: center;
@@ -188,6 +186,29 @@
     .speech-bubble small { display: block; font-size: 0.78rem; color: #2563eb; margin-bottom: 3px; }
     .photo-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; align-items: center; }
 
+    /* गुड मैनर्स बैनर (हर 5 सही उत्तर पर) */
+    .manners-banner {
+      background: linear-gradient(135deg, #dcfce7 0%, #fef9c3 100%);
+      border: 2.5px solid #22c55e;
+      border-radius: 18px;
+      padding: 14px;
+      margin-bottom: 12px;
+      text-align: center;
+      display: none;
+    }
+    .manners-banner.show { display: block; animation: fadeIn 0.25s ease; }
+    .manners-banner .tag {
+      display: inline-block;
+      background: #16a34a;
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    .manners-banner .text { font-size: 1.12rem; font-weight: 900; color: #14532d; }
+
     .teach-banner {
       background: #ecfeff;
       border: 2px solid #22d3ee;
@@ -199,7 +220,7 @@
     .teach-num { font-size: 4rem; font-weight: 900; color: #0284c7; line-height: 1.1; }
     .teach-caption { font-size: 1.25rem; font-weight: 800; color: #0f172a; margin-top: 6px; }
 
-    .quiz-meta { display: flex; justify-content: space-between; align-items: center; font-weight: 700; margin-bottom: 10px; }
+    .quiz-meta { display: flex; justify-content: space-between; align-items: center; font-weight: 700; margin-bottom: 10px; flex-wrap: wrap; gap: 6px; }
     .badge { background: #fef3c7; color: #92400e; padding: 4px 10px; border-radius: 999px; font-size: 0.85rem; }
     .q-box {
       font-size: 2.5rem;
@@ -354,7 +375,7 @@
       </div>
 
       <div class="card">
-        <div class="card-title">🎮 अलग-अलग क्विज़ (सही पर अपने आप अगला सवाल)</div>
+        <div class="card-title">🎮 अलग-अलग क्विज़ (5 सही पर 1 गुड मैनर्स)</div>
         <div class="grid-2">
           <button class="tile" type="button" data-quiz="numbers"><span class="emoji">🔢</span><span>गिनती (1–9 सीखें + क्विज़)</span></button>
           <button class="tile" type="button" data-quiz="abcd"><span class="emoji">🔤</span><span>ABCD क्विज़ (A–Z)</span></button>
@@ -402,7 +423,11 @@
           </div>
         </div>
 
-        <!-- गिनती 1 से 9 ऑटो सिखाने वाला हिस्सा -->
+        <div id="mannersBanner" class="manners-banner">
+          <div class="tag">🌟 गुड मैनर्स (5 सही जवाब पूरे!)</div>
+          <div class="text" id="mannersText">बड़ों का सम्मान करें और नमस्ते कहें।</div>
+        </div>
+
         <div id="teachBox" class="teach-banner" style="display:none;">
           <div class="teach-num" id="teachNum">1</div>
           <div class="teach-caption" id="teachCaption">यह एक है बेटा</div>
@@ -411,7 +436,7 @@
         <div id="quizPlayBox">
           <div class="quiz-meta">
             <span class="badge" id="quizBadge">क्विज़</span>
-            <span>स्कोर: <strong id="quizScore">0</strong></span>
+            <span>सही: <strong id="quizScore">0</strong> | मैनर्स के लिए: <strong id="mannersProgress">0/5</strong></span>
           </div>
           <div class="q-box" id="quizQuestion">?</div>
           <div class="opts" id="quizOptions"></div>
@@ -473,6 +498,14 @@
         'O':'Orange','P':'Parrot','Q':'Queen','R':'Rabbit','S':'Sun','T':'Tiger',
         'U':'Umbrella','V':'Van','W':'Watch','X':'X-ray','Y':'Yak','Z':'Zebra'
       };
+      const GOOD_MANNERS = [
+        'बड़ों का सम्मान करें और सुबह नमस्ते कहें।',
+        'खाना खाने से पहले और बाद में हाथ ज़रूर धोएं।',
+        'गलती हो जाए तो प्यार से सॉरी कहें और मदद मिले तो थैंक्यू कहें।',
+        'खिलौने और किताबें खेलकर सही जगह पर रखें।',
+        'झूठ न बोलें, हमेशा सच बोलें और दूसरों की मदद करें।',
+        'पानी और खाना बर्बाद न करें, ज़रूरत भर ही लें।'
+      ];
       const QUIZ_TITLES = {
         numbers: '🔢 गिनती क्विज़ (1–9)',
         abcd: '🔤 ABCD क्विज़',
@@ -566,7 +599,7 @@
         }, durationMs || 2600);
       }
 
-      // बिना माइक बटन दिखाए ऑटो-वॉइस सुनना
+      // बिना माइक बटन दिखाए ऑटो-वॉइस राउटर (टच/बटन हमेशा उपलब्ध)
       let rec = null;
       let shouldListen = false;
       function startSilentVoiceRouter() {
@@ -629,6 +662,7 @@
       let quizType = '';
       let quizAnswer = '';
       let quizScore = 0;
+      let mannersIndex = 0;
       let quizLocked = false;
       let autoNextTimer = null;
       let teachTimers = [];
@@ -638,6 +672,10 @@
         teachTimers.forEach(t => clearTimeout(t));
         teachTimers = [];
         clearTimeout(autoNextTimer);
+      }
+
+      function updateMannersCounter() {
+        document.getElementById('mannersProgress').textContent = `${quizScore % 5}/5`;
       }
 
       document.querySelectorAll('.nav-btn').forEach(btn => {
@@ -663,7 +701,9 @@
 
         quizType = type;
         quizScore = 0;
+        updateMannersCounter();
         document.getElementById('quizScore').textContent = '0';
+        document.getElementById('mannersBanner').classList.remove('show');
         document.getElementById('quizBadge').textContent = QUIZ_TITLES[type] || 'क्विज़';
         showScreen('screen-quiz');
 
@@ -671,7 +711,6 @@
         const quizPlayBox = document.getElementById('quizPlayBox');
 
         if (type === 'numbers') {
-          // पहले 1 से 9 तक ऑटो सिखाए, फिर क्विज़ शुरू हो
           teachBox.style.display = 'block';
           quizPlayBox.style.display = 'none';
           NUMBERS.forEach((num, i) => {
@@ -772,10 +811,26 @@
               btn.classList.add('correct');
               quizScore += 1;
               document.getElementById('quizScore').textContent = String(quizScore);
-              fb.style.color = '#16a34a';
-              fb.textContent = '🎉 शाबाश! सही जवाब — अगला सवाल आ रहा है...';
-              speakAvatar(`बहुत बढ़िया ${who}! अब अगला सवाल देखते हैं।`, 'hi-IN', 1800);
-              autoNextTimer = setTimeout(nextQuestion, 1300);
+              updateMannersCounter();
+
+              if (quizScore % 5 === 0) {
+                const manner = GOOD_MANNERS[mannersIndex % GOOD_MANNERS.length];
+                mannersIndex += 1;
+                document.getElementById('mannersText').textContent = manner;
+                document.getElementById('mannersBanner').classList.add('show');
+                fb.style.color = '#16a34a';
+                fb.textContent = '🌟 5 सही उत्तर पूरे! एक गुड मैनर्स सुना जा रहा है...';
+                speakAvatar(`शाबाश ${who}! 5 सही जवाब पर गुड मैनर्स: ${manner}`, 'hi-IN', 4200);
+                autoNextTimer = setTimeout(() => {
+                  document.getElementById('mannersBanner').classList.remove('show');
+                  nextQuestion();
+                }, 4600);
+              } else {
+                fb.style.color = '#16a34a';
+                fb.textContent = '🎉 शाबाश! सही जवाब — अगला सवाल आ रहा है...';
+                speakAvatar(`बहुत बढ़िया ${who}! अब अगला सवाल देखते हैं।`, 'hi-IN', 1800);
+                autoNextTimer = setTimeout(nextQuestion, 1300);
+              }
             } else {
               btn.classList.add('wrong');
               btn.disabled = true;
