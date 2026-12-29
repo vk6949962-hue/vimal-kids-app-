@@ -2,10 +2,9 @@
 <html lang="hi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>विमल नर्सरी कैंट्स ऐप</title>
-  <link rel="manifest" href="manifest.json" />
-  <meta name="theme-color" content="#16a34a" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>विमल नर्सरी ऐप (Vimal Nursery App)</title>
+  <meta name="theme-color" content="#ff4757" />
 
   <!-- Google Tag Manager -->
   <script>
@@ -15,7 +14,8 @@
     'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
     })(window,document,'script','dataLayer','GTM-MQRVH8GX');
   </script>
-  <!-- Google Analytics 4 -->
+
+  <!-- Google Analytics (GA4) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-4GSEPXQCE2"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -25,637 +25,627 @@
   </script>
 
   <style>
-    * { box-sizing: border-box; }
+    * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-tap-highlight-color: transparent; }
     body {
-      margin: 0;
-      font-family: system-ui, -apple-system, sans-serif;
-      background: #f0fdf4;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans Devanagari', sans-serif;
+      background: linear-gradient(135deg, #fff1f5 0%, #e0f7fa 100%);
       color: #111827;
+      min-height: 100vh;
       padding-bottom: 84px;
     }
-    .container {
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 14px;
-    }
-    .card {
+    .container { max-width: 720px; margin: 0 auto; padding: 14px; }
+    .topbar {
       background: #ffffff;
       border-radius: 18px;
-      padding: 16px;
-      margin-bottom: 14px;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
-      border: 1px solid #dcfce7;
-    }
-    h1, h2, h3 { margin: 0 0 8px 0; }
-    .hero-title {
-      font-size: 24px;
-      color: #15803d;
-      text-align: center;
-    }
-    .sub-text {
-      font-size: 14px;
-      color: #4b5563;
-      text-align: center;
-      margin-bottom: 12px;
-    }
-    input[type="text"] {
-      width: 100%;
-      padding: 12px;
-      border-radius: 12px;
-      border: 1.5px solid #86efac;
-      font-size: 16px;
-      margin-bottom: 10px;
-      outline: none;
-    }
-    .btn-primary {
-      width: 100%;
-      background: #16a34a;
-      color: #fff;
-      border: none;
-      border-radius: 12px;
-      padding: 12px 16px;
-      font-size: 16px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .btn-soft {
-      background: #dcfce7;
-      color: #166534;
-      border: 1px solid #86efac;
-      border-radius: 10px;
-      padding: 9px 12px;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .btn-row {
+      padding: 14px 16px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.08);
       display: flex;
-      gap: 8px;
       flex-wrap: wrap;
-      justify-content: center;
-      margin-bottom: 10px;
-    }
-    .tabs {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      margin-bottom: 12px;
-    }
-    .tab-btn {
-      flex: 1 1 auto;
-      padding: 9px 10px;
-      border-radius: 10px;
-      border: 1px solid #bbf7d0;
-      background: #ffffff;
-      color: #166534;
-      font-weight: 700;
-      font-size: 14px;
-      cursor: pointer;
-    }
-    .tab-btn.active {
-      background: #16a34a;
-      color: #ffffff;
-      border-color: #16a34a;
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
-      gap: 10px;
-    }
-    .tile {
-      background: #f0fdf4;
-      border: 1.5px solid #86efac;
-      border-radius: 14px;
-      padding: 12px 6px;
-      text-align: center;
-      cursor: pointer;
-      user-select: none;
-    }
-    .tile:active { transform: scale(0.96); }
-    .tile-sym {
-      font-size: 28px;
-      font-weight: 800;
-      color: #15803d;
-      line-height: 1.1;
-    }
-    .tile-label {
-      font-size: 12px;
-      color: #374151;
-      margin-top: 4px;
-      font-weight: 600;
-    }
-    .section { display: none; }
-    .section.active { display: block; }
-    #trace-box {
-      font-size: 96px;
-      font-weight: 900;
-      color: #15803d;
-      text-align: center;
-      border: 2px dashed #4ade80;
-      border-radius: 16px;
-      padding: 20px;
-      margin: 10px 0;
-      background: #f8fafc;
-    }
-    .quiz-options {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin-top: 12px;
-    }
-    .status-bar {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background: #14532d;
-      color: #ffffff;
-      padding: 10px 14px;
-      font-size: 13px;
-      line-height: 1.35;
-      z-index: 999;
-      display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
+      margin-bottom: 14px;
     }
-    .footer-links {
+    .brand h1 { font-size: 1.35rem; color: #ff4757; }
+    .brand p { font-size: 0.85rem; color: #4b5563; }
+    .kid-box { display: flex; gap: 6px; align-items: center; }
+    .kid-box input {
+      padding: 7px 10px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      width: 135px;
+      user-select: text;
+    }
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 9px 14px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: transform 0.08s ease;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: #ff4757; color: #fff; }
+    .btn-blue { background: #1e90ff; color: #fff; }
+    .btn-green { background: #2ed573; color: #fff; }
+    .btn-dark { background: #1f2937; color: #fff; }
+
+    .screen { display: none; }
+    .screen.active { display: block; animation: fadeIn 0.2s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    .card {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.07);
+      margin-bottom: 14px;
+    }
+    .card-title { font-size: 1.08rem; font-weight: 800; margin-bottom: 10px; color: #0f172a; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .tile {
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 14px 10px;
       text-align: center;
-      font-size: 13px;
-      color: #4b5563;
-      margin-top: 10px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
     }
-    .footer-links a {
-      color: #15803d;
-      text-decoration: none;
-      font-weight: 600;
-      margin: 0 6px;
+    .tile span.emoji { font-size: 1.7rem; }
+    .tile.span-2 { grid-column: span 2; }
+
+    /* AI टीचर बैठने और बोलने का कार्ड */
+    .teacher-stage {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: linear-gradient(135deg, #eff6ff 0%, #fef9c3 100%);
+      border: 2px solid #bfdbfe;
+      border-radius: 18px;
+      padding: 12px;
+      margin-bottom: 12px;
     }
+    .teacher-avatar {
+      width: 96px;
+      height: 96px;
+      flex: 0 0 96px;
+      border-radius: 16px;
+      background: #ffffff;
+      border: 2px solid #93c5fd;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      animation: teacherSit 2.6s ease-in-out infinite;
+    }
+    .teacher-avatar.speaking {
+      animation: teacherTalk 0.45s ease-in-out infinite;
+      border-color: #22c55e;
+    }
+    .teacher-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    @keyframes teacherSit {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-3px); }
+    }
+    @keyframes teacherTalk {
+      0%, 100% { transform: scale(1) translateY(0); }
+      50% { transform: scale(1.04) translateY(-2px); }
+    }
+    .speech-bubble {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 10px 12px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: #1e293b;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+      flex: 1;
+      line-height: 1.4;
+    }
+    .speech-bubble small {
+      display: block;
+      font-size: 0.78rem;
+      color: #2563eb;
+      margin-bottom: 3px;
+    }
+
+    .quiz-meta { display: flex; justify-content: space-between; align-items: center; font-weight: 700; margin-bottom: 10px; }
+    .badge { background: #fef3c7; color: #92400e; padding: 4px 10px; border-radius: 999px; font-size: 0.85rem; }
+    .q-box {
+      font-size: 2.5rem;
+      font-weight: 900;
+      color: #1d4ed8;
+      text-align: center;
+      padding: 18px 10px;
+      background: #eff6ff;
+      border-radius: 16px;
+      margin-bottom: 12px;
+    }
+    .opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .opt-btn {
+      padding: 16px 10px;
+      font-size: 1.5rem;
+      font-weight: 800;
+      border-radius: 14px;
+      border: 2.5px solid #cbd5e1;
+      background: #f8fafc;
+      cursor: pointer;
+    }
+    .opt-btn.correct { background: #22c55e; color: #fff; border-color: #16a34a; }
+    .opt-btn.wrong { background: #ef4444; color: #fff; border-color: #dc2626; }
+    .feedback { text-align: center; font-weight: 800; font-size: 1.1rem; min-height: 28px; margin-top: 10px; }
+
+    .pills { display: flex; flex-wrap: wrap; gap: 6px; max-height: 112px; overflow-y: auto; margin-bottom: 10px; }
+    .pill {
+      padding: 6px 11px;
+      border-radius: 10px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .pill.active { background: #ff4757; color: #fff; border-color: #ff4757; }
+    .pad-wrap {
+      position: relative;
+      height: 290px;
+      border: 3px dashed #60a5fa;
+      border-radius: 18px;
+      background: #fffdf5;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+    .pad-guide {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 135px;
+      font-weight: 900;
+      color: rgba(15, 23, 42, 0.12);
+      pointer-events: none;
+    }
+    canvas#padCanvas {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      display: block;
+    }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; }
+    .dot { width: 30px; height: 30px; border-radius: 50%; border: 3px solid transparent; cursor: pointer; }
+    .dot.active { border-color: #111827; transform: scale(1.12); }
+
+    .help-box { font-size: 0.92rem; color: #374151; line-height: 1.5; }
+    .help-box a { color: #16a34a; font-weight: 800; text-decoration: none; }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      background: #ffffff;
+      border-top: 1px solid #e5e7eb;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 8px 6px;
+      z-index: 50;
+    }
+    .nav-btn { background: none; border: none; font-weight: 800; font-size: 0.88rem; color: #4b5563; cursor: pointer; padding: 6px; }
+    .nav-btn.active { color: #ff4757; }
   </style>
 </head>
 <body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MQRVH8GX" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
   <div class="container">
-    <!-- स्वागत / नाम स्क्रीन -->
-    <div id="welcome-screen" class="card">
-      <h1 class="hero-title">विमल नर्सरी कैंट्स ऐप</h1>
-      <p class="sub-text">बच्चों के लिए ABCD, गिनती, हिंदी वर्णमाला और हर 100 सेकंड में अच्छे संस्कार</p>
-
-      <div class="btn-row">
-        <button id="test-hi-btn" type="button" class="btn-soft">🔊 हिंदी आवाज़ टेस्ट करें</button>
-        <button id="test-en-btn" type="button" class="btn-soft">🔊 Test English Voice</button>
-        <button id="info-btn" type="button" class="btn-soft">ℹ️ जानकारी सुनें</button>
+    <header class="topbar">
+      <div class="brand">
+        <h1>🎈 विमल नर्सरी ऐप</h1>
+        <p id="welcomeLine">नमस्ते! सीखना शुरू करें</p>
       </div>
-
-      <input id="child-name-input" type="text" maxlength="25" placeholder="बच्चे का नाम लिखें (जैसे: तविष)" />
-      <input id="father-name-input" type="text" maxlength="25" placeholder="पिता का नाम लिखें (वैकल्पिक)" />
-      <button id="start-btn" type="button" class="btn-primary">सीखना शुरू करें ▶️</button>
-
-      <div class="footer-links">
-        <a href="https://wa.me/916377593850" target="_blank" rel="noopener noreferrer">WhatsApp हेल्प (6377593850)</a> |
-        <a href="privacy-policy.html" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
+      <div class="kid-box">
+        <input id="kidNameInput" type="text" placeholder="बच्चे का नाम" aria-label="बच्चे का नाम" />
+        <button class="btn btn-primary" type="button" id="saveKidBtn">सेव</button>
       </div>
-    </div>
+    </header>
 
-    <!-- मुख्य ऐप स्क्रीन -->
-    <div id="app-screen" style="display:none;">
+    <!-- होम स्क्रीन -->
+    <section id="screen-home" class="screen active">
       <div class="card">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-          <div id="profile-badge" style="font-weight:800;color:#15803d;font-size:16px;">स्वागत है!</div>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;">
-            <button id="manners-now-btn" type="button" class="btn-soft">🌸 संस्कार सुनें</button>
-            <button id="change-name-btn" type="button" class="btn-soft">नाम बदलें</button>
+        <div class="card-title">🎮 अलग-अलग क्विज़ (हर क्विज़ में सिर्फ़ उसी विषय के सवाल)</div>
+        <div class="grid-2">
+          <button class="tile" type="button" data-quiz="numbers"><span class="emoji">🔢</span><span>गिनती क्विज़ (1–9)</span></button>
+          <button class="tile" type="button" data-quiz="abcd"><span class="emoji">🔤</span><span>ABCD क्विज़ (A–Z)</span></button>
+          <button class="tile" type="button" data-quiz="hindi"><span class="emoji">🍎</span><span>अ से अनार क्विज़</span></button>
+          <button class="tile" type="button" data-quiz="add"><span class="emoji">➕</span><span>आसान जोड़</span></button>
+          <button class="tile" type="button" data-quiz="sub"><span class="emoji">➖</span><span>आसान बाकी</span></button>
+          <button class="tile" type="button" data-quiz="mul"><span class="emoji">✖️</span><span>आसान गुणा</span></button>
+          <button class="tile span-2" type="button" data-quiz="div"><span class="emoji">➗</span><span>आसान भाग (बच्चों के लिए)</span></button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">✏️ अलग-अलग ड्राइंग स्लेट (एक ही में नहीं)</div>
+        <div class="grid-2">
+          <button class="tile" type="button" data-draw="numbers"><span class="emoji">1️⃣</span><span>गिनती लिखें (1–9)</span></button>
+          <button class="tile" type="button" data-draw="hindi"><span class="emoji">अ</span><span>अनार लिखें (अ–अः)</span></button>
+          <button class="tile span-2" type="button" data-draw="abcd"><span class="emoji">🅰️</span><span>ABCD लिखें (A–Z)</span></button>
+        </div>
+      </div>
+
+      <div class="card help-box">
+        <strong>सहायता (विमल कुमार):</strong> WhatsApp हेल्पलाइन
+        <a href="https://wa.me/916377593850" target="_blank" rel="noopener">6377593850</a>
+      </div>
+    </section>
+
+    <!-- क्विज़ स्क्रीन -->
+    <section id="screen-quiz" class="screen">
+      <div style="margin-bottom:10px;">
+        <button class="btn btn-dark" type="button" id="quizBackBtn">⬅️ वापस होम</button>
+      </div>
+      <div class="card">
+        <div class="teacher-stage">
+          <div class="teacher-avatar" id="teacherAvatar">
+            <!-- चाहें तो नीचे src में अपनी AI टीचर इमेज लगा दें: src="./teacher.png" -->
+            <img
+              id="teacherImg"
+              alt="AI टीचर"
+              src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 160'%3E%3Crect width='160' height='160' fill='%23eef6ff'/%3E%3Cpath d='M30 158 C34 114, 56 102, 80 102 C104 102, 126 114, 130 158 Z' fill='%232563eb'/%3E%3Crect x='66' y='86' width='28' height='24' rx='10' fill='%23f1c29b'/%3E%3Cellipse cx='80' cy='62' rx='32' ry='36' fill='%23f5cba7'/%3E%3Cpath d='M48 56 C48 26, 112 26, 112 56 C104 40, 56 40, 48 56 Z' fill='%231f2937'/%3E%3Ccircle cx='67' cy='64' r='4.5' fill='%23111827'/%3E%3Ccircle cx='93' cy='64' r='4.5' fill='%23111827'/%3E%3Cpath d='M67 79 Q80 90 93 79' stroke='%23991b1b' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3Crect x='46' y='124' width='68' height='34' rx='8' fill='%23ffffff' stroke='%23cbd5e1' stroke-width='2'/%3E%3C/svg%3E"
+            />
+          </div>
+          <div class="speech-bubble">
+            <small>👨‍🏫 AI टीचर (प्यार से पूछते हुए)</small>
+            <span id="teacherLine">आओ बेटा, मिलकर सवाल हल करते हैं!</span>
           </div>
         </div>
-      </div>
 
-      <div class="tabs">
-        <button type="button" class="tab-btn active" data-tab="sec-abcd">ABCD</button>
-        <button type="button" class="tab-btn" data-tab="sec-numbers">गिनती (1–10)</button>
-        <button type="button" class="tab-btn" data-tab="sec-varnamala">वर्णमाला</button>
-        <button type="button" class="tab-btn" data-tab="sec-trace">अक्षर देखो</button>
-        <button type="button" class="tab-btn" data-tab="sec-quiz">क्विज़</button>
-      </div>
-
-      <div id="sec-abcd" class="card section active">
-        <h3>ABCD — दबाकर सुनें</h3>
-        <div id="grid-abcd" class="grid"></div>
-      </div>
-
-      <div id="sec-numbers" class="card section">
-        <h3>गिनती (1–10) — दबाकर सुनें</h3>
-        <div id="grid-numbers" class="grid"></div>
-      </div>
-
-      <div id="sec-varnamala" class="card section">
-        <h3>स्वर (अ–अः)</h3>
-        <div id="grid-swar" class="grid" style="margin-bottom:14px;"></div>
-        <h3>व्यंजन (क–ह)</h3>
-        <div id="grid-vyanjan" class="grid"></div>
-      </div>
-
-      <div id="sec-trace" class="card section">
-        <h3>अक्षर पहचानें और बोलें</h3>
-        <div class="btn-row">
-          <button type="button" class="btn-soft" id="trace-mode-abcd">ABCD</button>
-          <button type="button" class="btn-soft" id="trace-mode-num">123</button>
-          <button type="button" class="btn-soft" id="trace-mode-hi">अ आ</button>
+        <div class="quiz-meta">
+          <span class="badge" id="quizBadge">क्विज़</span>
+          <span>स्कोर: <strong id="quizScore">0</strong></span>
         </div>
-        <div id="trace-box">A</div>
-        <div class="btn-row">
-          <button type="button" class="btn-soft" id="trace-speak-btn">🔊 सुनें</button>
-          <button type="button" class="btn-primary" id="trace-next-btn" style="width:auto;">अगला अक्षर ➡️</button>
+        <div class="q-box" id="quizQuestion">?</div>
+        <div class="opts" id="quizOptions"></div>
+        <div class="feedback" id="quizFeedback"></div>
+        <div style="text-align:center;margin-top:10px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+          <button class="btn btn-green" type="button" id="repeatQuestionBtn">🔊 फिर से पूछें</button>
+          <button class="btn btn-blue" type="button" id="quizNextBtn" style="display:none;">अगला सवाल ➡️</button>
         </div>
       </div>
+    </section>
 
-      <div id="sec-quiz" class="card section">
-        <h3>बच्चों का क्विज़</h3>
-        <div id="quiz-question" style="font-size:18px;font-weight:700;margin-bottom:8px;">सवाल लोड हो रहा है...</div>
-        <div class="btn-row" style="justify-content:flex-start;">
-          <button type="button" class="btn-soft" id="replay-btn">🔊 सवाल फिर सुनें</button>
+    <!-- ड्राइंग स्क्रीन -->
+    <section id="screen-draw" class="screen">
+      <div style="margin-bottom:10px;">
+        <button class="btn btn-dark" type="button" id="drawBackBtn">⬅️ वापस होम</button>
+      </div>
+      <div class="card">
+        <div class="card-title" id="drawTitle">ड्राइंग स्लेट</div>
+        <div class="pills" id="drawPills"></div>
+        <div class="pad-wrap">
+          <div class="pad-guide" id="drawGuide">1</div>
+          <canvas id="padCanvas"></canvas>
         </div>
-        <div id="quiz-options" class="quiz-options"></div>
+        <div class="toolbar">
+          <button class="dot active" type="button" data-color="#ff4757" style="background:#ff4757;" aria-label="लाल"></button>
+          <button class="dot" type="button" data-color="#1e90ff" style="background:#1e90ff;" aria-label="नीला"></button>
+          <button class="dot" type="button" data-color="#2ed573" style="background:#2ed573;" aria-label="हरा"></button>
+          <button class="dot" type="button" data-color="#111827" style="background:#111827;" aria-label="काला"></button>
+          <button class="btn btn-green" type="button" id="speakCharBtn">🔊 बोलो</button>
+          <button class="btn btn-primary" type="button" id="clearPadBtn">🧹 मिटाओ</button>
+        </div>
       </div>
-
-      <div class="footer-links">
-        <a href="https://wa.me/916377593850" target="_blank" rel="noopener noreferrer">WhatsApp हेल्प (6377593850)</a> |
-        <a href="privacy-policy.html" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
-      </div>
-    </div>
+    </section>
   </div>
 
-  <!-- नीचे स्टेटस बार -->
-  <div class="status-bar">
-    <span id="voice-status-bar">आवाज़ तैयार है — किसी भी बटन को दबाकर सुनें।</span>
-    <button id="stop-voice-btn" type="button" class="btn-soft" style="padding:4px 8px;font-size:12px;">रोकें</button>
-  </div>
+  <nav class="bottom-nav" aria-label="मुख्य नेविगेशन">
+    <button class="nav-btn active" type="button" data-nav="screen-home">🏠 होम</button>
+    <button class="nav-btn" type="button" data-nav="screen-quiz">🎮 क्विज़</button>
+    <button class="nav-btn" type="button" data-nav="screen-draw">✏️ ड्राइंग</button>
+  </nav>
 
   <script>
-    const CHILD_KEY = "vimal_kids_child_name";
-    const FATHER_KEY = "vimal_kids_father_name";
-    const MANNERS_INDEX_KEY = "vimal_kids_manners_line_idx";
-    const MANNERS_INTERVAL_MS = 100 * 1000; // 1 मिनट 40 सेकंड = 100 सेकंड
+    (function () {
+      const NUMBERS = ['1','2','3','4','5','6','7','8','9'];
+      const ABCD = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+      const HINDI_SWAR = ['अ','आ','इ','ई','उ','ऊ','ए','ऐ','ओ','औ','अं','अः'];
+      const HINDI_WORDS = {
+        'अ':'अ से अनार','आ':'आ से आम','इ':'इ से इमली','ई':'ई से ईख',
+        'उ':'उ से उल्लू','ऊ':'ऊ से ऊन','ए':'ए से एड़ी','ऐ':'ऐ से ऐनक',
+        'ओ':'ओ से ओखली','औ':'औ से औरत','अं':'अं से अंगूर','अः':'अः खाली'
+      };
+      const ABCD_WORDS = {
+        'A':'Apple','B':'Ball','C':'Cat','D':'Dog','E':'Elephant','F':'Fish','G':'Grapes',
+        'H':'Hen','I':'Ice cream','J':'Jug','K':'Kite','L':'Lion','M':'Mango','N':'Nest',
+        'O':'Orange','P':'Parrot','Q':'Queen','R':'Rabbit','S':'Sun','T':'Tiger',
+        'U':'Umbrella','V':'Van','W':'Watch','X':'X-ray','Y':'Yak','Z':'Zebra'
+      };
+      const QUIZ_TITLES = {
+        numbers: '🔢 गिनती क्विज़ (1–9)',
+        abcd: '🔤 ABCD क्विज़',
+        hindi: '🍎 अ से अनार क्विज़',
+        add: '➕ आसान जोड़',
+        sub: '➖ आसान बाकी',
+        mul: '✖️ आसान गुणा',
+        div: '➗ आसान भाग'
+      };
 
-    const ABCD = [
-      ["A", "Apple"], ["B", "Ball"], ["C", "Cat"], ["D", "Dog"],
-      ["E", "Elephant"], ["F", "Fish"], ["G", "Grapes"], ["H", "Hen"],
-      ["I", "Ice Cream"], ["J", "Jug"], ["K", "Kite"], ["L", "Lion"],
-      ["M", "Mango"], ["N", "Nest"], ["O", "Orange"], ["P", "Parrot"],
-      ["Q", "Queen"], ["R", "Rabbit"], ["S", "Sun"], ["T", "Tiger"],
-      ["U", "Umbrella"], ["V", "Van"], ["W", "Watch"], ["X", "X-mas"],
-      ["Y", "Yak"], ["Z", "Zebra"]
-    ];
+      const kidInput = document.getElementById('kidNameInput');
+      const welcomeLine = document.getElementById('welcomeLine');
+      const teacherAvatar = document.getElementById('teacherAvatar');
+      const teacherLine = document.getElementById('teacherLine');
 
-    const NUMBERS = [
-      ["1", "एक"], ["2", "दो"], ["3", "तीन"], ["4", "चार"], ["5", "पाँच"],
-      ["6", "छह"], ["7", "सात"], ["8", "आठ"], ["9", "नौ"], ["10", "दस"]
-    ];
+      let kidName = (localStorage.getItem('vimal_kid_name') || 'तबिश कुमार').trim();
+      kidInput.value = kidName;
+      updateWelcome(kidName);
 
-    const SWAR = [
-      ["अ", "अनार"], ["आ", "आम"], ["इ", "इमली"], ["ई", "ईख"],
-      ["उ", "उल्लू"], ["ऊ", "ऊन"], ["ऋ", "ऋषि"], ["ए", "एड़ी"],
-      ["ऐ", "ऐनक"], ["ओ", "ओखली"], ["औ", "औरत"], ["अं", "अंगूर"], ["अः", "खाली"]
-    ];
-
-    const VYANJAN = [
-      ["क", "कबूतर"], ["ख", "खरगोश"], ["ग", "गमला"], ["घ", "घर"],
-      ["च", "चम्मच"], ["छ", "छतरी"], ["ज", "जहाज"], ["झ", "झंडा"],
-      ["ट", "टमाटर"], ["ठ", "ठठेरा"], ["ड", "डमरू"], ["ढ", "ढोलक"],
-      ["त", "तरबूज"], ["थ", "थर्मस"], ["द", "दवात"], ["ध", "धनुष"],
-      ["न", "नल"], ["प", "पतंग"], ["फ", "फल"], ["ब", "बकरी"],
-      ["भ", "भालू"], ["म", "मछली"], ["य", "यज्ञ"], ["र", "रथ"],
-      ["ल", "लट्टू"], ["व", "वन"], ["श", "शलगम"], ["स", "सपेरा"], ["ह", "हल"]
-    ];
-
-    // 1 घंटे के लिए 36 अलग-अलग संस्कार (3600s / 100s = 36)
-    const MANNERS_LINES = [
-      "स्कूल जाते टाइम माता-पिता के पैर छूने चाहिए और आशीर्वाद लेना चाहिए।",
-      "स्कूल से आते टाइम घर में किसी से उल्टा नहीं बोलना चाहिए, प्यार से बात करनी चाहिए।",
-      "दादा-दादी और घर के बड़ों को देखकर नमस्ते करना चाहिए।",
-      "खाना खाने से पहले हाथ धोने चाहिए और थाली में खाना जूठा नहीं छोड़ना चाहिए।",
-      "स्कूल में टीचर की बात ध्यान से सुननी चाहिए और क्लास में शोर नहीं मचाना चाहिए।",
-      "दोस्तों के साथ खिलौने बाँटकर खेलना चाहिए, झगड़ा नहीं करना चाहिए।",
-      "कोई चीज़ मिले या मदद हो तो धन्यवाद कहना चाहिए।",
-      "गलती हो जाए तो छिपाने के बजाय माफ़ कीजिए बोलना चाहिए।",
-      "रात को समय पर सोना चाहिए और सुबह जल्दी उठकर ब्रश और स्नान करना चाहिए।",
-      "अपने जूते-चप्पल और बस्ता सही जगह पर रखने चाहिए।",
-      "घर में मेहमान आएँ तो मुस्कुराकर स्वागत करना चाहिए और पानी पूछना चाहिए।",
-      "बड़ों के बीच में काटकर नहीं बोलना चाहिए, अपनी बारी का इंतज़ार करना चाहिए।",
-      "कभी झूठ नहीं बोलना चाहिए और किसी का मज़ाक नहीं उड़ाना चाहिए।",
-      "पशु-पक्षियों और पेड़-पौधों को नुकसान नहीं पहुँचाना चाहिए।",
-      "स्कूल की प्रार्थना और राष्ट्रगान के समय सीधे खड़े होकर आदर करना चाहिए।",
-      "कॉपी-किताबें साफ रखनी चाहिए और पेज नहीं फाड़ने चाहिए।",
-      "मम्मी-पापा थके हों तो छोटा-मोटा काम करके उनकी मदद करनी चाहिए।",
-      "भाई-बहन के साथ मिल-जुलकर रहना चाहिए और चीज़ें छीननी नहीं चाहिए।",
-      "मोबाइल या टीवी ज़रूरत से ज़्यादा नहीं देखना चाहिए, आँखों का ध्यान रखना चाहिए।",
-      "हर दिन कुछ नया सीखने की कोशिश करनी चाहिए और बड़ों की सलाह माननी चाहिए।",
-      "खाना चबा-चबाकर और मुंह बंद करके खाना चाहिए।",
-      "खेलने के बाद खिलौने वापस उनकी जगह पर रखने चाहिए।",
-      "बाथरूम और नल इस्तेमाल करने के बाद पानी खुला नहीं छोड़ना चाहिए।",
-      "छोटे बच्चों को मारना या धमकाना नहीं चाहिए, उनकी मदद करनी चाहिए।",
-      "सड़क पार करते समय पहले दाएँ-बाएँ देखना चाहिए और मम्मी-पापा का हाथ पकड़ना चाहिए।",
-      "अपना होमवर्क रोज़ समय पर पूरा करना चाहिए।",
-      "किसी की चीज़ बिना पूछे नहीं लेनी चाहिए।",
-      "छींकते या खांसते समय मुंह पर रुमाल या हाथ रखना चाहिए।",
-      "गंदगी हमेशा कूड़ेदान में ही डालनी चाहिए, इधर-उधर नहीं फेंकनी चाहिए।",
-      "माता-पिता की डाँट का बुरा नहीं मानना चाहिए, उसमें हमारी भलाई होती है।",
-      "सच्चा दोस्त वही है जो मुश्किल में साथ दे और अच्छी बातें सिखाए।",
-      "पढ़ाई के बीच में ध्यान भटकाने वाली चीज़ों से दूर रहना चाहिए।",
-      "घर के काम में मम्मी-पापा की छोटी मदद करने में शर्म नहीं करनी चाहिए।",
-      "त्योहारों और खास मौकों पर बड़ों से मिलकर शुभकामनाएँ देनी चाहिए।",
-      "अगर कोई बीमार हो तो उसका हालचाल पूछना चाहिए और शोर नहीं करना चाहिए।",
-      "दिन के आखिर में सोते समय भगवान और माता-पिता का धन्यवाद करना चाहिए।"
-    ];
-
-    function sanitizeName(raw, fallback = "तविष") {
-      const cleaned = String(raw || "")
-        .replace(/[<>]/g, "")
-        .replace(/\s+/g, " ")
-        .trim()
-        .slice(0, 25);
-      return cleaned || fallback;
-    }
-
-    function setStatus(msg) {
-      const el = document.getElementById("voice-status-bar");
-      if (el) el.textContent = msg;
-    }
-
-    function getChildName() {
-      return sanitizeName(localStorage.getItem(CHILD_KEY), "तविष");
-    }
-
-    function loadVoicesSafe() {
-      if ("speechSynthesis" in window) {
-        window.speechSynthesis.getVoices();
-      }
-    }
-    if ("speechSynthesis" in window) {
-      window.speechSynthesis.onvoiceschanged = loadVoicesSafe;
-      loadVoicesSafe();
-    }
-
-    function speakText(text, lang = "hi-IN", statusLabel = "") {
-      if (statusLabel) setStatus(statusLabel);
-
-      if (!("speechSynthesis" in window)) {
-        setStatus("इस ब्राउज़र में आवाज़ (TTS) सपोर्ट नहीं है।");
-        return;
+      function updateWelcome(name) {
+        const clean = (name || 'बच्चे').trim();
+        welcomeLine.textContent = `नमस्ते ${clean}! विमल नर्सरी ऐप में स्वागत है`;
       }
 
-      try {
-        window.speechSynthesis.cancel();
-        window.speechSynthesis.resume();
-
-        const utter = new SpeechSynthesisUtterance(text);
-        utter.lang = lang;
-        utter.rate = 0.92;
-        utter.pitch = 1.05;
-        utter.volume = 1;
-
-        const voices = window.speechSynthesis.getVoices();
-        const prefix = lang.slice(0, 2).toLowerCase();
-        const match = voices.find(v => v.lang && v.lang.toLowerCase().startsWith(prefix));
-        if (match) utter.voice = match;
-
-        utter.onerror = () => setStatus("आवाज़ नहीं चल पाई — फ़ोन का वॉल्यूम व TTS चेक करें।");
-        window.speechSynthesis.speak(utter);
-      } catch (e) {
-        setStatus("आवाज़ चलाने में समस्या आई।");
+      function setTeacherSpeech(text, lang, durationMs) {
+        teacherLine.textContent = text;
+        teacherAvatar.classList.add('speaking');
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(text);
+          u.lang = lang || 'hi-IN';
+          u.rate = 0.92;
+          u.onend = () => teacherAvatar.classList.remove('speaking');
+          u.onerror = () => teacherAvatar.classList.remove('speaking');
+          window.speechSynthesis.speak(u);
+        }
+        window.clearTimeout(setTeacherSpeech._t);
+        setTeacherSpeech._t = window.setTimeout(() => {
+          teacherAvatar.classList.remove('speaking');
+        }, durationMs || 2600);
       }
-    }
 
-    function renderGrid(containerId, items, mode) {
-      const container = document.getElementById(containerId);
-      if (!container) return;
-      container.innerHTML = "";
-
-      items.forEach(([sym, label]) => {
-        const div = document.createElement("div");
-        div.className = "tile";
-
-        const symEl = document.createElement("div");
-        symEl.className = "tile-sym";
-        symEl.textContent = sym;
-
-        const lblEl = document.createElement("div");
-        lblEl.className = "tile-label";
-        lblEl.textContent = label;
-
-        div.appendChild(symEl);
-        div.appendChild(lblEl);
-
-        div.addEventListener("click", () => {
-          if (mode === "abcd") {
-            speakText(`${sym} for ${label}`, "en-US", `बोल रहा है: ${sym} for ${label}`);
-          } else {
-            speakText(`${sym}, ${label}`, "hi-IN", `बोल रहा है: ${sym} — ${label}`);
-          }
-        });
-
-        container.appendChild(div);
+      document.getElementById('saveKidBtn').addEventListener('click', () => {
+        kidName = (kidInput.value || 'तबिश कुमार').trim();
+        localStorage.setItem('vimal_kid_name', kidName);
+        updateWelcome(kidName);
+        setTeacherSpeech(`प्यारे ${kidName}, घबराना नहीं, मैं साथ हूँ!`, 'hi-IN', 2500);
       });
-    }
 
-    const TRACE_SETS = {
-      abcd: ABCD,
-      num: NUMBERS,
-      hi: SWAR.concat(VYANJAN)
-    };
-    let traceMode = "abcd";
-    let traceIndex = 0;
+      function showScreen(id) {
+        document.querySelectorAll('.screen').forEach(el => el.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.nav === id);
+        });
+      }
 
-    function updateTraceView(shouldSpeak = true) {
-      const arr = TRACE_SETS[traceMode];
-      const [sym, label] = arr[traceIndex % arr.length];
-      document.getElementById("trace-box").textContent = sym;
-      if (shouldSpeak) {
-        if (traceMode === "abcd") {
-          speakText(`${sym} for ${label}`, "en-US", `अक्षर: ${sym} for ${label}`);
+      let quizType = '';
+      let quizAnswer = '';
+      let quizScore = 0;
+      let lastQuestionSpeech = { text: 'आओ बेटा, सवाल पूछते हैं!', lang: 'hi-IN' };
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = btn.dataset.nav;
+          if (target === 'screen-quiz' && !quizType) startQuiz('numbers');
+          else if (target === 'screen-draw') openDraw(drawCat || 'numbers');
+          else showScreen(target);
+        });
+      });
+
+      const rand = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+      const shuffle = arr => arr.slice().sort(() => Math.random() - 0.5);
+
+      function startQuiz(type) {
+        quizType = type;
+        quizScore = 0;
+        document.getElementById('quizScore').textContent = '0';
+        document.getElementById('quizBadge').textContent = QUIZ_TITLES[type] || 'क्विज़';
+        showScreen('screen-quiz');
+        nextQuestion();
+      }
+
+      function makeOptions(correct, pool) {
+        const set = new Set([String(correct)]);
+        while (set.size < 4) set.add(String(pool[rand(0, pool.length - 1)]));
+        return shuffle(Array.from(set));
+      }
+
+      function nextQuestion() {
+        document.getElementById('quizFeedback').textContent = '';
+        document.getElementById('quizNextBtn').style.display = 'none';
+
+        let prompt = '';
+        let options = [];
+
+        if (quizType === 'numbers') {
+          quizAnswer = NUMBERS[rand(0, NUMBERS.length - 1)];
+          prompt = quizAnswer;
+          options = makeOptions(quizAnswer, NUMBERS);
+          lastQuestionSpeech = { text: `${kidName}, प्यार से बताओ ${quizAnswer} कहाँ है?`, lang: 'hi-IN' };
+        } else if (quizType === 'abcd') {
+          quizAnswer = ABCD[rand(0, ABCD.length - 1)];
+          prompt = quizAnswer;
+          options = makeOptions(quizAnswer, ABCD);
+          lastQuestionSpeech = { text: `${kidName}, find ${quizAnswer} for ${ABCD_WORDS[quizAnswer]}`, lang: 'en-US' };
+        } else if (quizType === 'hindi') {
+          quizAnswer = HINDI_SWAR[rand(0, HINDI_SWAR.length - 1)];
+          prompt = quizAnswer;
+          options = makeOptions(quizAnswer, HINDI_SWAR);
+          lastQuestionSpeech = { text: `${kidName}, बताओ ${HINDI_WORDS[quizAnswer]} कौन सा है?`, lang: 'hi-IN' };
+        } else if (quizType === 'add') {
+          const a = rand(1, 5), b = rand(1, 4);
+          quizAnswer = String(a + b);
+          prompt = `${a} + ${b} = ?`;
+          options = makeOptions(quizAnswer, ['1','2','3','4','5','6','7','8','9']);
+          lastQuestionSpeech = { text: `${kidName}, ${a} और ${b} मिलाकर कितने होते हैं?`, lang: 'hi-IN' };
+        } else if (quizType === 'sub') {
+          const a = rand(2, 9), b = rand(1, a - 1);
+          quizAnswer = String(a - b);
+          prompt = `${a} - ${b} = ?`;
+          options = makeOptions(quizAnswer, ['1','2','3','4','5','6','7','8']);
+          lastQuestionSpeech = { text: `${kidName}, ${a} में से ${b} गया तो कितना बचा?`, lang: 'hi-IN' };
+        } else if (quizType === 'mul') {
+          const a = rand(1, 4), b = rand(1, 3);
+          quizAnswer = String(a * b);
+          prompt = `${a} × ${b} = ?`;
+          options = makeOptions(quizAnswer, ['1','2','3','4','6','8','9','12']);
+          lastQuestionSpeech = { text: `${kidName}, ${a} गुणा ${b} कितना होता है?`, lang: 'hi-IN' };
         } else {
-          speakText(`${sym}, ${label}`, "hi-IN", `अक्षर: ${sym} — ${label}`);
+          const b = rand(1, 3), ans = rand(1, 4);
+          quizAnswer = String(ans);
+          prompt = `${b * ans} ÷ ${b} = ?`;
+          options = makeOptions(quizAnswer, ['1','2','3','4','5','6']);
+          lastQuestionSpeech = { text: `${kidName}, ${b * ans} को ${b} से भाग देने पर क्या आएगा?`, lang: 'hi-IN' };
         }
-      }
-    }
 
-    let currentQuizAnswer = null;
-    let currentQuizSpeech = "";
+        document.getElementById('quizQuestion').textContent = prompt;
+        setTeacherSpeech(lastQuestionSpeech.text, lastQuestionSpeech.lang, 3200);
 
-    function loadQuizQuestion() {
-      const pool = ABCD.concat(NUMBERS);
-      const target = pool[Math.floor(Math.random() * pool.length)];
-      currentQuizAnswer = target[0];
+        const optWrap = document.getElementById('quizOptions');
+        optWrap.innerHTML = '';
 
-      const isEn = /^[A-Z]$/.test(target[0]);
-      currentQuizSpeech = isEn
-        ? `Find ${target[0]} for ${target[1]}`
-        : `${target[1]} (${target[0]}) को पहचानें`;
-
-      document.getElementById("quiz-question").textContent = `${target[0]} (${target[1]}) कहाँ है?`;
-
-      const options = [target];
-      while (options.length < 4) {
-        const pick = pool[Math.floor(Math.random() * pool.length)];
-        if (!options.some(o => o[0] === pick[0])) options.push(pick);
-      }
-      options.sort(() => Math.random() - 0.5);
-
-      const box = document.getElementById("quiz-options");
-      box.innerHTML = "";
-      options.forEach(([sym, lbl]) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "btn-soft";
-        btn.style.fontSize = "22px";
-        btn.style.padding = "14px";
-        btn.textContent = sym;
-        btn.addEventListener("click", () => {
-          const name = getChildName();
-          if (sym === currentQuizAnswer) {
-            speakText(`शाबाश ${name} बेटा! सही जवाब है।`, "hi-IN", `शाबाश ${name} बेटा! सही जवाब: ${sym} (${lbl})`);
-            setTimeout(loadQuizQuestion, 1400);
-          } else {
-            speakText(`कोई बात नहीं ${name} बेटा, फिर से कोशिश करो।`, "hi-IN", `गलत जवाब (${sym}), फिर से कोशिश करें।`);
-          }
+        options.forEach(opt => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'opt-btn';
+          btn.textContent = opt;
+          btn.addEventListener('click', () => {
+            optWrap.querySelectorAll('.opt-btn').forEach(b => { b.disabled = true; });
+            const fb = document.getElementById('quizFeedback');
+            if (opt === quizAnswer) {
+              btn.classList.add('correct');
+              quizScore += 1;
+              document.getElementById('quizScore').textContent = String(quizScore);
+              fb.style.color = '#16a34a';
+              fb.textContent = '🎉 शाबाश! बिल्कुल सही जवाब!';
+              setTeacherSpeech(`बहुत बढ़िया ${kidName}! तुमने बिल्कुल सही बताया।`, 'hi-IN', 2600);
+            } else {
+              btn.classList.add('wrong');
+              fb.style.color = '#dc2626';
+              fb.textContent = `सही जवाब: ${quizAnswer}`;
+              setTeacherSpeech(`कोई बात नहीं ${kidName}, डरना नहीं। सही जवाब ${quizAnswer} है।`, 'hi-IN', 3200);
+              optWrap.querySelectorAll('.opt-btn').forEach(b => {
+                if (b.textContent === quizAnswer) b.classList.add('correct');
+              });
+            }
+            document.getElementById('quizNextBtn').style.display = 'inline-block';
+          });
+          optWrap.appendChild(btn);
         });
-        box.appendChild(btn);
-      });
-    }
-
-    let mannersTimeout = null;
-    let mannersLineIndex = Number(localStorage.getItem(MANNERS_INDEX_KEY) || "0") || 0;
-
-    function speakMannersVoiceOnly() {
-      const childName = getChildName();
-      const line = MANNERS_LINES[mannersLineIndex % MANNERS_LINES.length];
-
-      mannersLineIndex += 1;
-      localStorage.setItem(MANNERS_INDEX_KEY, String(mannersLineIndex));
-
-      const msg = `${childName} बेटा, ${line}`;
-      speakText(msg, "hi-IN", msg);
-    }
-
-    function scheduleNextManners() {
-      if (mannersTimeout) clearTimeout(mannersTimeout);
-      mannersTimeout = setTimeout(() => {
-        const appScreen = document.getElementById("app-screen");
-        const isVisible = appScreen && appScreen.style.display !== "none" && !document.hidden;
-        if (isVisible) {
-          speakMannersVoiceOnly();
-        }
-        scheduleNextManners();
-      }, MANNERS_INTERVAL_MS);
-    }
-
-    function startMannersTimer() {
-      scheduleNextManners();
-    }
-
-    document.addEventListener("visibilitychange", () => {
-      const appScreen = document.getElementById("app-screen");
-      if (!document.hidden && appScreen && appScreen.style.display !== "none") {
-        if ("speechSynthesis" in window) {
-          window.speechSynthesis.resume();
-        }
       }
-    });
 
-    function openAppScreen() {
-      const childName = getChildName();
-      const fatherName = sanitizeName(localStorage.getItem(FATHER_KEY), "");
-      const badge = document.getElementById("profile-badge");
-      badge.textContent = fatherName
-        ? `नमस्ते ${childName} (पिता: ${fatherName})`
-        : `नमस्ते ${childName} बेटा!`;
-
-      document.getElementById("welcome-screen").style.display = "none";
-      document.getElementById("app-screen").style.display = "block";
-      speakText(`विमल नर्सरी ऐप में स्वागत है, ${childName} बेटा!`, "hi-IN", `स्वागत है ${childName} बेटा!`);
-      loadQuizQuestion();
-      startMannersTimer();
-    }
-
-    document.getElementById("test-hi-btn").addEventListener("click", () => {
-      speakText("नमस्ते, विमल नर्सरी ऐप की हिंदी आवाज़ बिल्कुल सही चल रही है।", "hi-IN", "हिंदी आवाज़ टेस्ट चल रहा है...");
-    });
-
-    document.getElementById("test-en-btn").addEventListener("click", () => {
-      speakText("Hello, A for Apple, B for Ball. English voice is working.", "en-US", "English voice test running...");
-    });
-
-    document.getElementById("info-btn").addEventListener("click", () => {
-      speakText("विमल नर्सरी कैंट्स ऐप में आप एबीसीडी, गिनती, हिंदी वर्णमाला और हर 100 सेकंड पर अच्छे संस्कार सुन सकते हैं।", "hi-IN", "जानकारी सुन रहे हैं...");
-    });
-
-    document.getElementById("start-btn").addEventListener("click", () => {
-      const cName = sanitizeName(document.getElementById("child-name-input").value, "तविष");
-      const fName = sanitizeName(document.getElementById("father-name-input").value, "");
-      localStorage.setItem(CHILD_KEY, cName);
-      localStorage.setItem(FATHER_KEY, fName);
-      openAppScreen();
-    });
-
-    document.getElementById("change-name-btn").addEventListener("click", () => {
-      if (mannersTimeout) {
-        clearTimeout(mannersTimeout);
-        mannersTimeout = null;
-      }
-      document.getElementById("app-screen").style.display = "none";
-      document.getElementById("welcome-screen").style.display = "block";
-    });
-
-    document.getElementById("manners-now-btn").addEventListener("click", () => {
-      speakMannersVoiceOnly();
-      scheduleNextManners();
-    });
-
-    document.getElementById("stop-voice-btn").addEventListener("click", () => {
-      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-      setStatus("आवाज़ रोक दी गई।");
-    });
-
-    document.querySelectorAll(".tab-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-        document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
-        btn.classList.add("active");
-        const target = btn.getAttribute("data-tab");
-        document.getElementById(target).classList.add("active");
-        if (target === "sec-quiz") {
-          const isEn = /^[A-Z]$/.test(currentQuizAnswer || "");
-          speakText(currentQuizSpeech, isEn ? "en-US" : "hi-IN", "क्विज़ सवाल सुनें");
-        }
+      document.querySelectorAll('[data-quiz]').forEach(btn => {
+        btn.addEventListener('click', () => startQuiz(btn.dataset.quiz));
       });
-    });
+      document.getElementById('repeatQuestionBtn').addEventListener('click', () => {
+        setTeacherSpeech(lastQuestionSpeech.text, lastQuestionSpeech.lang, 3200);
+      });
+      document.getElementById('quizNextBtn').addEventListener('click', nextQuestion);
+      document.getElementById('quizBackBtn').addEventListener('click', () => showScreen('screen-home'));
 
-    document.getElementById("trace-mode-abcd").addEventListener("click", () => {
-      traceMode = "abcd"; traceIndex = 0; updateTraceView(true);
-    });
-    document.getElementById("trace-mode-num").addEventListener("click", () => {
-      traceMode = "num"; traceIndex = 0; updateTraceView(true);
-    });
-    document.getElementById("trace-mode-hi").addEventListener("click", () => {
-      traceMode = "hi"; traceIndex = 0; updateTraceView(true);
-    });
-    document.getElementById("trace-speak-btn").addEventListener("click", () => updateTraceView(true));
-    document.getElementById("trace-next-btn").addEventListener("click", () => {
-      traceIndex += 1; updateTraceView(true);
-    });
-    document.getElementById("replay-btn").addEventListener("click", () => {
-      const isEn = /^[A-Z]$/.test(currentQuizAnswer || "");
-      speakText(currentQuizSpeech, isEn ? "en-US" : "hi-IN", "सवाल फिर सुन रहे हैं...");
-    });
+      // ड्राइंग स्टेट
+      const canvas = document.getElementById('padCanvas');
+      const ctx = canvas.getContext('2d');
+      let drawCat = 'numbers';
+      let currentChar = '1';
+      let penColor = '#ff4757';
+      let drawing = false;
 
-    renderGrid("grid-abcd", ABCD, "abcd");
-    renderGrid("grid-numbers", NUMBERS, "numbers");
-    renderGrid("grid-swar", SWAR, "varnamala");
-    renderGrid("grid-vyanjan", VYANJAN, "varnamala");
-    updateTraceView(false);
+      function sizeCanvas() {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        canvas.width = Math.max(240, Math.floor(rect.width));
+        canvas.height = Math.max(200, Math.floor(rect.height));
+      }
 
-    const savedChild = localStorage.getItem(CHILD_KEY);
-    const savedFather = localStorage.getItem(FATHER_KEY);
-    if (savedChild) document.getElementById("child-name-input").value = sanitizeName(savedChild, "");
-    if (savedFather) document.getElementById("father-name-input").value = sanitizeName(savedFather, "");
+      function openDraw(cat) {
+        drawCat = cat;
+        const items = cat === 'numbers' ? NUMBERS : cat === 'hindi' ? HINDI_SWAR : ABCD;
+        const titleMap = {
+          numbers: '1️⃣ गिनती लिखें (1–9)',
+          hindi: 'अ अनार लिखें (स्वर)',
+          abcd: '🅰️ ABCD लिखें (A–Z)'
+        };
+        document.getElementById('drawTitle').textContent = titleMap[cat] || 'ड्राइंग स्लेट';
+
+        const pills = document.getElementById('drawPills');
+        pills.innerHTML = '';
+        items.forEach((ch, idx) => {
+          const p = document.createElement('button');
+          p.type = 'button';
+          p.className = 'pill' + (idx === 0 ? ' active' : '');
+          p.textContent = ch;
+          p.addEventListener('click', () => selectDrawChar(ch, p));
+          pills.appendChild(p);
+        });
+
+        showScreen('screen-draw');
+        sizeCanvas();
+        selectDrawChar(items[0], pills.firstChild);
+      }
+
+      function selectDrawChar(ch, pillEl) {
+        currentChar = ch;
+        document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+        if (pillEl) pillEl.classList.add('active');
+        document.getElementById('drawGuide').textContent = ch;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        speakCurrentChar();
+      }
+
+      function speakCurrentChar() {
+        if (drawCat === 'hindi') setTeacherSpeech(HINDI_WORDS[currentChar] || currentChar, 'hi-IN', 2000);
+        else if (drawCat === 'abcd') setTeacherSpeech(`${currentChar} for ${ABCD_WORDS[currentChar] || ''}`, 'en-US', 2000);
+        else setTeacherSpeech(`${currentChar} लिखकर दिखाओ`, 'hi-IN', 1800);
+      }
+
+      function getPoint(e) {
+        const rect = canvas.getBoundingClientRect();
+        const x = (e.clientX - rect.left) * (canvas.width / rect.width);
+        const y = (e.clientY - rect.top) * (canvas.height / rect.height);
+        return { x, y };
+      }
+
+      canvas.addEventListener('pointerdown', e => {
+        drawing = true;
+        canvas.setPointerCapture(e.pointerId);
+        const pt = getPoint(e);
+        ctx.beginPath();
+        ctx.moveTo(pt.x, pt.y);
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.lineWidth = 10;
+        ctx.strokeStyle = penColor;
+      });
+      canvas.addEventListener('pointermove', e => {
+        if (!drawing) return;
+        const pt = getPoint(e);
+        ctx.lineTo(pt.x, pt.y);
+        ctx.stroke();
+      });
+      canvas.addEventListener('pointerup', () => { drawing = false; ctx.closePath(); });
+      canvas.addEventListener('pointercancel', () => { drawing = false; ctx.closePath(); });
+
+      document.querySelectorAll('.dot').forEach(d => {
+        d.addEventListener('click', () => {
+          penColor = d.dataset.color;
+          document.querySelectorAll('.dot').forEach(x => x.classList.remove('active'));
+          d.classList.add('active');
+        });
+      });
+
+      document.getElementById('speakCharBtn').addEventListener('click', speakCurrentChar);
+      document.getElementById('clearPadBtn').addEventListener('click', () => ctx.clearRect(0, 0, canvas.width, canvas.height));
+      document.querySelectorAll('[data-draw]').forEach(btn => {
+        btn.addEventListener('click', () => openDraw(btn.dataset.draw));
+      });
+      document.getElementById('drawBackBtn').addEventListener('click', () => showScreen('screen-home'));
+    })();
   </script>
 </body>
 </html>
